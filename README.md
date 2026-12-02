@@ -1,7 +1,13 @@
 # La Tour d'Alex — portfolio 3D
 
 Étape 1 du brief (`BRIEF.md`) : le prototype porté à l'identique dans un projet Vite.
-Three.js est figé en **0.128.0** (même version que le prototype). Les réglages de rendu (luminosité, lumières, reflets) sont en tête de `src/main.js` : `EXPOSURE`, `LIGHT`, `ENV`.
+Three.js 0.187, rendu physique. Réglages de lumière en tête de `src/main.js` (`EXPOSURE`, `LIGHT`).
+
+- `src/realism.js` : éclairage HDRI (CC0, paquet `@pmndrs/assets`), matières PBR, post-traitement,
+  niveau de qualité (`?q=low` / `?q=high` pour forcer).
+- `src/photo.js` : **mode photo**. À l'arrêt, l'image est recalculée en path tracing et devient
+  photo-réaliste en quelques secondes (ordinateurs seulement ; `?photo=0` pour couper, `?photo=1` pour forcer).
+- `npm run textures` régénère les textures de matières (`public/tex/`, procédurales, sans droits).
 
 ## Lancer
 ```bash

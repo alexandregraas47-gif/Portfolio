@@ -18,9 +18,13 @@ export function qualityTier() {
   return mobile || weak ? 'low' : 'high';
 }
 
-const hdris = import.meta.glob('/node_modules/@pmndrs/assets/hdri/*.exr.js');
+// Seuls les HDRI utilisés sont empaquetés (chargés à la demande, ~150-250 Ko chacun).
+const hdris = {
+  studio: () => import('@pmndrs/assets/hdri/studio.exr.js'),
+  sky: () => import('@pmndrs/assets/hdri/sky.exr.js'),
+};
 export async function loadHDR(name) {
-  const mod = await hdris[`/node_modules/@pmndrs/assets/hdri/${name}.exr.js`]();
+  const mod = await hdris[name]();
   const t = await new EXRLoader().loadAsync(mod.default);
   t.mapping = THREE.EquirectangularReflectionMapping;
   return t;
