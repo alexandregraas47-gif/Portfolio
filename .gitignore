@@ -1,9 +1,4 @@
-node_modules/
-dist/
-.DS_Store
-*.log
-# Les sources brutes (exports Canva, photos) restent hors du dépôt si elles sont lourdes :
-# retirer la ligne suivante pour les versionner.
+node_modules
+dist
 raw/**/*
 !raw/README.md
-dist-single/

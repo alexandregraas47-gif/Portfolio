@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 /**
- * Préparation des images : raw/<slug>/*.{png,jpg,jpeg,webp,tif} → public/img/<slug>/
+ * Prépare les images du site : raw/<slug>/<fichier> → public/img/<slug>/<nom>-1600.webp (galerie)
+ *                                                   + public/img/<slug>/<nom>-1024.webp (cadre mural)
+ * <slug> = champ "slug" du projet dans src/content.json. Formats : png, jpg, jpeg, webp, tif, avif.
  *
- *   <nom>-1600.webp  + <nom>-1600.avif   (galerie, chargées à la demande)
- *   <nom>-1024.webp                      (texture murale dans la salle 3D)
+ * Vérifie aussi src/content.json : signale les images listées mais absentes de raw/,
+ * et les fichiers présents dans raw/ mais pas encore listés dans "images".
  *
- * Écrit aussi src/generated/images.json (manifeste lu par le site).
- * L'ordre des images = l'ordre alphabétique des fichiers : préfixer par 01-, 02-…
- *
- * Usage : npm run images            (ne régénère que ce qui a changé)
- *         npm run images -- --force (tout régénérer)
+ *   npm run images            ne refait que ce qui a changé
+ *   npm run images -- --force tout refaire
  */
-import { readdir, mkdir, stat, writeFile, rm } from 'node:fs/promises';
+import { readdir, mkdir, stat, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,98 +19,40 @@ import sharp from 'sharp';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = path.join(root, 'raw');
 const OUT = path.join(root, 'public', 'img');
-const MANIFEST = path.join(root, 'src', 'generated', 'images.json');
 const FORCE = process.argv.includes('--force');
 const EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.tif', '.tiff', '.avif']);
+const base = (f) => path.parse(f).name;
 
-const slugify = (s) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+const content = JSON.parse(await readFile(path.join(root, 'src', 'content.json'), 'utf8'));
+const listed = Object.fromEntries(content.projects.map((p) => [p.slug, (p.images || []).filter((n) => !/^(https?:|data:|\/)/.test(n)).map(base)]));
 
-async function newer(src, dst) {
-  if (FORCE || !existsSync(dst)) return true;
-  const [a, b] = await Promise.all([stat(src), stat(dst)]);
-  return a.mtimeMs > b.mtimeMs;
-}
+let done = 0, warn = 0;
+for (const slug of Object.keys(listed)) {
+  const dir = path.join(RAW, slug);
+  const files = existsSync(dir) ? (await readdir(dir)).filter((f) => EXT.has(path.extname(f).toLowerCase())) : [];
+  const byName = new Map(files.map((f) => [base(f), f]));
 
-async function main() {
-  if (!existsSync(RAW)) {
-    console.log('Aucun dossier raw/ : rien à faire.');
-    return;
+  for (const name of listed[slug]) {
+    if (!byName.has(name)) { console.warn(`  ⚠ ${slug} : "${name}" est listée dans content.json mais absente de raw/${slug}/`); warn++; }
   }
-  const manifest = {};
-  const dirs = (await readdir(RAW, { withFileTypes: true })).filter((d) => d.isDirectory());
-  let count = 0;
+  const extra = files.filter((f) => !listed[slug].includes(base(f)));
+  if (extra.length) { console.warn(`  ⚠ ${slug} : pas encore dans "images" de content.json → ${extra.map(base).map((n) => `"${n}"`).join(', ')}`); warn++; }
 
-  for (const dir of dirs) {
-    const slug = dir.name;
-    const files = (await readdir(path.join(RAW, slug)))
-      .filter((f) => EXT.has(path.extname(f).toLowerCase()))
-      .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
-    if (!files.length) continue;
-
+  for (const f of files) {
+    const src = path.join(dir, f);
     const outDir = path.join(OUT, slug);
+    const big = path.join(outDir, `${base(f)}-1600.webp`);
+    const wall = path.join(outDir, `${base(f)}-1024.webp`);
+    if (!FORCE && existsSync(big) && existsSync(wall) && (await stat(src)).mtimeMs <= (await stat(big)).mtimeMs) continue;
     await mkdir(outDir, { recursive: true });
-    manifest[slug] = [];
-
-    for (const file of files) {
-      const src = path.join(RAW, slug, file);
-      const name = slugify(path.parse(file).name);
-      const base = (w, ext) => path.join(outDir, `${name}-${w}.${ext}`);
-      const img = sharp(src, { failOn: 'none' }).rotate(); // respecte l'orientation EXIF
-      const meta = await img.metadata();
-      const w0 = meta.autoOrient?.width ?? meta.width;
-      const h0 = meta.autoOrient?.height ?? meta.height;
-
-      if (await newer(src, base(1600, 'webp'))) {
-        const big = img.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
-        await big.clone().webp({ quality: 80, effort: 5 }).toFile(base(1600, 'webp'));
-        await big.clone().avif({ quality: 55, effort: 4 }).toFile(base(1600, 'avif'));
-        // Texture murale : bornée à 1024 px (le cadre fait un "cover").
-        // Capture de page très haute : on garde le haut de la page, en pleine largeur.
-        const tall = h0 / w0 > 1.4;
-        await img
-          .clone()
-          .resize(
-            tall
-              ? { width: 1024, height: 640, fit: 'cover', position: 'top' }
-              : { width: 1024, height: 1024, fit: 'inside', withoutEnlargement: true },
-          )
-          .webp({ quality: 78, effort: 5 })
-          .toFile(base(1024, 'webp'));
-        count++;
-        console.log(`  ✓ ${slug}/${file}`);
-      }
-      const scale = Math.min(1, 1600 / Math.max(w0, h0));
-      manifest[slug].push({
-        name,
-        w: Math.round(w0 * scale),
-        h: Math.round(h0 * scale),
-        full: `img/${slug}/${name}-1600.webp`,
-        avif: `img/${slug}/${name}-1600.avif`,
-        wall: `img/${slug}/${name}-1024.webp`,
-      });
-    }
+    const img = sharp(src, { failOn: 'none' }).rotate(); // respecte l'orientation des photos
+    await img.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(big);
+    await img.clone().resize({ width: 1024, height: 1024, fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 }).toFile(wall);
+    console.log(`  ✓ ${slug}/${f}`);
+    done++;
   }
-
-  // Nettoyage des dossiers de sortie dont la source a disparu.
-  if (existsSync(OUT)) {
-    for (const d of await readdir(OUT, { withFileTypes: true })) {
-      if (d.isDirectory() && !manifest[d.name]) await rm(path.join(OUT, d.name), { recursive: true });
-    }
-  }
-
-  await mkdir(path.dirname(MANIFEST), { recursive: true });
-  await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
-  const total = Object.values(manifest).reduce((n, l) => n + l.length, 0);
-  console.log(`${count} image(s) convertie(s), ${total} au total. Manifeste : src/generated/images.json`);
 }
-
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+for (const d of existsSync(RAW) ? await readdir(RAW, { withFileTypes: true }) : []) {
+  if (d.isDirectory() && !(d.name in listed)) { console.warn(`  ⚠ raw/${d.name}/ ne correspond à aucun "slug" de content.json`); warn++; }
+}
+console.log(`${done} image(s) préparée(s)${warn ? `, ${warn} avertissement(s)` : ''}.`);
