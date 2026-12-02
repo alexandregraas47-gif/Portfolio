@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import './style.css';
 import CONTENT from './content.json';
 
@@ -23,6 +25,11 @@ import CONTENT from './content.json';
   }
   function images(s,size){return (s.images||[]).filter(Boolean).map(function(n){return imgUrl(s,n,size)})}
   var N=STEPS.length,GAP=30;
+  // Numéro d'étage = numéro du projet (comme dans le brief) : 00 bureau, 01…10, RDC.
+  // Avant, l'ascenseur comptait les étages de l'immeuble (11…1) : « 10 » en arrivant chez DUO (01).
+  function floorLabel(k){return k===N-1?'RDC':(STEPS[k].n||'00')}
+  var EXPOSURE=1.0; // luminosité générale (tone mapping)
+  var LIGHT={hemi:.6,dir:.55,point:.45},ENV=.45; // intensités (prototype : .95 / .9 / 1.1, trop fort : les teintes claires saturaient)
 
   /* ---------- HUD text panels ---------- */
   var hud=$('#hud'),els=[],dotsEl=$('#dots');
@@ -50,6 +57,16 @@ import CONTENT from './content.json';
     dotsEl.appendChild(b);
   });
   var dotBtns=Array.prototype.slice.call(dotsEl.children);
+  /* Titres trop longs pour leur panneau (PRINTEMPS, CHILD'N'FUN…) : on réduit la taille jusqu'à ce qu'ils tiennent. */
+  function fitTitles(){
+    els.forEach(function(sec){
+      var h=sec.querySelector('h2.big');if(!h||sec.classList.contains('intro')||sec.classList.contains('end'))return;
+      h.style.fontSize='';var size=parseFloat(getComputedStyle(h).fontSize),n=20;
+      while(h.scrollWidth>h.clientWidth+1&&size>18&&n--){size*=.92;h.style.fontSize=size+'px'}
+    });
+  }
+  fitTitles();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitles);
+  var fitT=0;addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitTitles,150)});
 
   var STEP=1,sp=$('#sp');
   function layout(){STEP=Math.max(640,innerHeight*1.5);sp.style.height=((N-1)*STEP+innerHeight)+'px'}
@@ -62,6 +79,11 @@ import CONTENT from './content.json';
   var canvas=$('#gl'),renderer;
   try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){fail();return}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  // Couleurs justes : sortie sRGB + tone mapping (sans ça, les teintes claires saturaient en blanc).
+  // Les couleurs des matériaux sont converties en linéaire après la construction (voir linearize()).
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=EXPOSURE;
   var scene=new THREE.Scene();
   scene.fog=new THREE.FogExp2(0x2a3a9a,.0035);
   (function(){
@@ -86,22 +108,23 @@ import CONTENT from './content.json';
   function box(w,h,d,mat,x,y,z,parent){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);if(parent)parent.add(m);return m}
   function makeEnv(){
     var es=new THREE.Scene(),geo=new THREE.SphereGeometry(10,32,16),cols=[],pos=geo.attributes.position;
-    var c1=new THREE.Color(0x2230F5),c2=new THREE.Color(0xFFC3E6);
+    var c1=new THREE.Color(0x2230F5).convertSRGBToLinear(),c2=new THREE.Color(0xFFC3E6).convertSRGBToLinear();
     for(var i=0;i<pos.count;i++){var c=c1.clone().lerp(c2,(pos.getY(i)/10+1)/2);cols.push(c.r,c.g,c.b)}
     geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
     es.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
     function panel(x,y,z,w,h,col){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)}
-    panel(5,6,5,5,5,new THREE.Color(3,3,3));
-    panel(-7,2,3,3,6,new THREE.Color(2.4,1.5,2.1));
-    panel(0,-6,4,8,2,new THREE.Color(1.2,1.3,3));
-    panel(0,3,-8,10,4,new THREE.Color(1.6,1.6,2.4));
+    // ENV règle la force des reflets/de la lumière ambiante (prototype : 1 → les teintes claires saturaient)
+    panel(5,6,5,5,5,new THREE.Color(3,3,3).multiplyScalar(ENV));
+    panel(-7,2,3,3,6,new THREE.Color(2.4,1.5,2.1).multiplyScalar(ENV));
+    panel(0,-6,4,8,2,new THREE.Color(1.2,1.3,3).multiplyScalar(ENV));
+    panel(0,3,-8,10,4,new THREE.Color(1.6,1.6,2.4).multiplyScalar(ENV));
     var pm=new THREE.PMREMGenerator(renderer),rt=pm.fromScene(es,.04);
     pm.dispose();return rt.texture;
   }
   try{scene.environment=makeEnv()}catch(e){}
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8a94ff,.95));
-  var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,4,2);camera.add(dl);dl.target.position.set(6,0,0);camera.add(dl.target);
-  var pl=new THREE.PointLight(0xfff4e8,1.1,34);pl.position.set(0,.6,0);camera.add(pl);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a94ff,LIGHT.hemi));
+  var dl=new THREE.DirectionalLight(0xffffff,LIGHT.dir);dl.position.set(2,4,2);camera.add(dl);dl.target.position.set(6,0,0);camera.add(dl.target);
+  var pl=new THREE.PointLight(0xfff4e8,LIGHT.point,34);pl.position.set(0,.6,0);camera.add(pl);
 
   /* ---------- exhibits ---------- */
   function buildContact(scene){
@@ -136,9 +159,9 @@ import CONTENT from './content.json';
     var c=document.createElement('canvas');c.width=1024;c.height=576;var x=c.getContext('2d'),tex=new THREE.CanvasTexture(c);
     function draw(){
       x.fillStyle='#2230F5';x.fillRect(0,0,1024,576);
-      x.fillStyle='#FFC3E6';x.font='800 64px Archivo, Arial, sans-serif';x.fillText('ALEX',60,150);
-      x.fillStyle='#F1EDFA';x.font='700 40px Archivo, Arial, sans-serif';x.fillText('Brand & marketing',60,215);
-      x.font='600 26px Archivo, Arial, sans-serif';x.fillText('Portfolio 2026 · ICN Business School',60,520);
+      x.fillStyle='#FFC3E6';x.font='800 64px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText('ALEX',60,150);
+      x.fillStyle='#F1EDFA';x.font='700 40px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText('Brand & marketing',60,215);
+      x.font='600 26px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText('Portfolio 2026 · ICN Business School',60,520);
       x.strokeStyle='rgba(241,237,250,.5)';x.lineWidth=3;x.strokeRect(560,90,380,380);x.beginPath();x.arc(750,280,110,0,6.283);x.stroke();
       tex.needsUpdate=true;
     }
@@ -281,14 +304,14 @@ import CONTENT from './content.json';
       x.strokeStyle='rgba(10,14,51,.16)';x.lineWidth=2;
       for(var i=0;i<=1024;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,640);x.stroke()}
       for(var j=0;j<=640;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(1024,j);x.stroke()}
-      x.fillStyle='#0A0E33';x.font='700 30px Archivo, Arial, sans-serif';x.fillText(num+' · PROJET',48,76);
-      x.font='800 84px Archivo, Arial, sans-serif';
+      x.fillStyle='#0A0E33';x.font='700 30px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText(num+' · PROJET',48,76);
+      x.font='800 84px "Archivo Variable", Archivo, Arial, sans-serif';
       var words=title.toUpperCase().split(' '),line='',y=170;
       words.forEach(function(w){var test=line?line+' '+w:w;if(x.measureText(test).width>900&&line){x.fillText(line,48,y);y+=88;line=w}else line=test});
       x.fillText(line,48,y);
       x.setLineDash([16,12]);x.lineWidth=4;x.strokeStyle='#0A0E33';x.strokeRect(48,360,928,224);
       x.beginPath();x.moveTo(48,360);x.lineTo(976,584);x.moveTo(976,360);x.lineTo(48,584);x.stroke();x.setLineDash([]);
-      x.fillStyle=hex;x.fillRect(372,448,280,48);x.fillStyle='#0A0E33';x.font='700 30px Archivo, Arial, sans-serif';x.textAlign='center';x.fillText('TON VISUEL ICI',512,482);x.textAlign='left';
+      x.fillStyle=hex;x.fillRect(372,448,280,48);x.fillStyle='#0A0E33';x.font='700 30px "Archivo Variable", Archivo, Arial, sans-serif';x.textAlign='center';x.fillText('TON VISUEL ICI',512,482);x.textAlign='left';
       tex.needsUpdate=true;
     }
     draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
@@ -303,9 +326,9 @@ import CONTENT from './content.json';
     var x=c.getContext('2d'),tex=new THREE.CanvasTexture(c),hex=hexStr(col);
     function draw(){
       x.fillStyle=hex;x.fillRect(0,0,2048,480);
-      x.fillStyle='#0A0E33';x.font='700 44px Archivo, Arial, sans-serif';x.fillText((tag||'').toUpperCase(),90,100);
-      x.font='850 250px Archivo, Arial, sans-serif';x.fillText(num||'',90,370);
-      x.font='850 130px Archivo, Arial, sans-serif';
+      x.fillStyle='#0A0E33';x.font='700 44px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText((tag||'').toUpperCase(),90,100);
+      x.font='850 250px "Archivo Variable", Archivo, Arial, sans-serif';x.fillText(num||'',90,370);
+      x.font='850 130px "Archivo Variable", Archivo, Arial, sans-serif';
       var words=(title||'').toUpperCase().split(' '),line='',y=270,xs=num?600:90;
       words.forEach(function(w){var test=line?line+' '+w:w;if(x.measureText(test).width>1350&&line){x.fillText(line,xs,y);y+=130;line=w}else line=test});
       x.fillText(line,xs,y);
@@ -316,7 +339,7 @@ import CONTENT from './content.json';
   }
   function numTex(txt){
     var c=document.createElement('canvas');c.width=128;c.height=64;var x=c.getContext('2d');
-    x.fillStyle='#0A0E33';x.fillRect(0,0,128,64);x.fillStyle='#FFC3E6';x.font='800 44px Archivo, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,34);
+    x.fillStyle='#0A0E33';x.fillRect(0,0,128,64);x.fillStyle='#FFC3E6';x.font='800 44px "Archivo Variable", Archivo, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,34);
     return new THREE.CanvasTexture(c);
   }
   var carpetTex=(function(){
@@ -343,8 +366,8 @@ import CONTENT from './content.json';
 
   /* ---------- the tower ---------- */
   var H=6,RX=7.5,EX=.4,floors=[],carFloorY=0,framePlanes=[];
-  var plinthMat=glossy(0xF1EDFA,.25),wallWhite=matte(0xF4F1FA,.2),ceilMat=matte(0xFFFFFF,.1),doorMat=metal(0xC9CEE6),frameMat=metal(0x0A0E33);
-  var lightMat=new THREE.MeshBasicMaterial({color:0xffffff}),pinkGlow=new THREE.MeshBasicMaterial({color:0xFFC3E6});
+  var plinthMat=glossy(0xF1EDFA,.25),wallWhite=matte(0xF4F1FA,.2),ceilMat=matte(0xFFFFFF,.1),doorMat=new THREE.MeshStandardMaterial({color:0x8E94B8,roughness:.32,metalness:.9,envMapIntensity:.55}),frameMat=metal(0x0A0E33);
+  var lightMat=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),pinkGlow=new THREE.MeshBasicMaterial({color:0xFFC3E6,toneMapped:false});
   var carpetMat=new THREE.MeshStandardMaterial({map:carpetTex,roughness:.95,envMapIntensity:.1});
 
   STEPS.forEach(function(s,k){
@@ -401,7 +424,7 @@ import CONTENT from './content.json';
     // landing doors + frame + floor plates
     var dLeft=box(.05,2.4,1.02,doorMat,1.48,1.2,-.5,fg),dRight=box(.05,2.4,1.02,doorMat,1.48,1.2,.5,fg);
     box(.1,2.4,.1,frameMat,1.9,1.2,-1.05,fg);box(.1,2.4,.1,frameMat,1.9,1.2,1.05,fg);box(.1,.12,2.2,frameMat,1.9,2.46,0,fg);
-    var lbl=(N-1-k)===0?'RDC':String(N-1-k);
+    var lbl=floorLabel(k);
     var plIn=new THREE.Mesh(new THREE.PlaneGeometry(.7,.35),new THREE.MeshBasicMaterial({map:numTex(lbl)}));plIn.position.set(1.53,2.75,0);plIn.rotation.y=-Math.PI/2;fg.add(plIn);
     var plOut=new THREE.Mesh(new THREE.PlaneGeometry(.9,.45),new THREE.MeshBasicMaterial({map:numTex(lbl)}));plOut.position.set(1.86,2.95,0);plOut.rotation.y=Math.PI/2;fg.add(plOut);
     rec.api=api;rec.dL=dLeft;rec.dR=dRight;rec.oz=oz;floors.push(rec);
@@ -420,11 +443,37 @@ import CONTENT from './content.json';
   box(3,3,.1,carWall,0,1.5,-1.6,car);box(3,3,.1,carWall,0,1.5,1.6,car);
   box(.04,1.6,.9,metal(0x0A0E33),-1.43,1.5,0,car);
   var panelDots=new THREE.Mesh(new THREE.PlaneGeometry(.5,1.2),new THREE.MeshBasicMaterial({color:0xFFC3E6}));panelDots.position.set(-1.4,1.5,0);panelDots.rotation.y=Math.PI/2;car.add(panelDots);
+  // Portes de la cabine (absentes du prototype : pendant la descente on voyait défiler la cage, un mur blanc)
+  var carDoorMat=new THREE.MeshStandardMaterial({color:0x6A7099,roughness:.38,metalness:.85,envMapIntensity:.6});
+  var cdL=box(.04,2.4,.82,carDoorMat,1.4,1.2,-.41,car),cdR=box(.04,2.4,.82,carDoorMat,1.4,1.2,.41,car);
+  box(.08,.6,3.2,carWall,1.44,2.7,0,car);        // linteau au-dessus des portes
+  box(.08,2.4,.4,carWall,1.44,1.2,-1.4,car);box(.08,2.4,.4,carWall,1.44,1.2,1.4,car); // montants
+
+  /* ---------- couleurs : tout passer en espace linéaire, une seule fois par matériau ---------- */
+  (function linearize(){
+    var seen=new Set();
+    function tex(t){if(t&&!t.isDataTexture&&t.encoding!==THREE.sRGBEncoding){t.encoding=THREE.sRGBEncoding;t.needsUpdate=true}}
+    scene.traverse(function(o){
+      if(!o.material)return;
+      [].concat(o.material).forEach(function(m){
+        if(seen.has(m))return;seen.add(m);
+        if(m.color)m.color.convertSRGBToLinear();
+        if(m.emissive)m.emissive.convertSRGBToLinear();
+        tex(m.map);m.needsUpdate=true;
+      });
+    });
+    tex(scene.background);
+    if(scene.fog)scene.fog.color.convertSRGBToLinear();
+  })();
 
   /* ---------- size ---------- */
   var aspect=1;
+  var baseFov=55,lookDrop=0,zAim=.45;
   function resize(){
     var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;aspect=w/h;camera.updateProjectionMatrix();layout();
+    // Écran en portrait : champ de vision plus large (sinon l'objet est coupé) et regard un peu plus bas,
+    // pour que l'objet se place au-dessus du panneau de texte.
+    var pk=clamp((1-aspect)/.55,0,1);baseFov=lerp(55,76,pk);lookDrop=lerp(0,.85,pk);zAim=lerp(.45,.85,pk);
   }
   addEventListener('resize',resize);resize();
 
@@ -522,13 +571,13 @@ import CONTENT from './content.json';
     var camX=f<.5?lerp(RX,EX,walk):lerp(EX,RX,fwd);
     var shake=(f>.45&&f<.75)?Math.sin(t*.05)*.008:0;
     var camY=carY+1.6+shake;
-    var fl=floors[carFloor],tgtZ=fl.oz*.45;
+    var fl=floors[carFloor],tgtZ=fl.oz*zAim;
     var w=f<.5?walk:(f<.78?1:1-fwd);
     var nx=hasPointer?px:Math.sin(t*.0004)*.3,ny=hasPointer?py:Math.cos(t*.0005)*.2;
     if(reduce){nx=0;ny=0}
     lx+=(nx-lx)*.05;ly+=(ny-ly)*.05;
     camera.position.set(camX,camY,0);
-    var tx=lerp(14,camX+10,w),ty=lerp((N-1-carFloor)*H+1.7,camY,w),tz=lerp(tgtZ,0,w);
+    var tx=lerp(14,camX+10,w),ty=lerp((N-1-carFloor)*H+1.7-lookDrop,camY,w),tz=lerp(tgtZ,0,w);
     camera.lookAt(tx,ty+ly*1.4,tz+lx*3.2);
     t360+=((m360?1:0)-t360)*.09;
     if(t360>.002){
@@ -540,9 +589,10 @@ import CONTENT from './content.json';
       camera.position.set(lerp(camera.position.x,p3x,t360),lerp(camera.position.y,gy,t360),lerp(camera.position.z,p3z,t360));
       camera.quaternion.slerp(q360,t360);
     }
-    var tf=55+Math.min(10,Math.abs(smoothP-prev)*700);fovNow+=(tf-fovNow)*.1;
+    var tf=baseFov+Math.min(10,Math.abs(smoothP-prev)*700);fovNow+=(tf-fovNow)*.1;
     if(Math.abs(camera.fov-fovNow)>.01){camera.fov=fovNow;camera.updateProjectionMatrix()}
     car.position.y=carY;
+    cdL.position.z=-(.41+doorAmt*.8);cdR.position.z=.41+doorAmt*.8;
 
     var camF=camY/H,p={x:lx,y:ly,sc:0,aspect:aspect};
     floors.forEach(function(r,i){
@@ -563,8 +613,8 @@ import CONTENT from './content.json';
     // elevator display
     var lo=sm(sg(f,.28,.4))*(1-sm(sg(f,.8,.92)));
     lift.style.opacity=lo;
-    var shown=Math.round(lerp(seg,seg+1,ride)),flNum=N-1-shown;
-    liftNum.textContent=flNum===0?'RDC':String(flNum);
+    var shown=Math.round(lerp(seg,seg+1,ride));
+    liftNum.textContent=floorLabel(shown);
     liftName.textContent=STEPS[shown].title||STEPS[shown].label||'';
     liftArr.textContent='▼';
 

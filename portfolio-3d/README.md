@@ -1,7 +1,7 @@
 # La Tour d'Alex — portfolio 3D
 
 Étape 1 du brief (`BRIEF.md`) : le prototype porté à l'identique dans un projet Vite.
-Three.js est volontairement figé en **0.128.0** (même version que le prototype) pour garder exactement le même rendu.
+Three.js est figé en **0.128.0** (même version que le prototype). Les réglages de rendu (luminosité, lumières, reflets) sont en tête de `src/main.js` : `EXPOSURE`, `LIGHT`, `ENV`.
 
 ## Lancer
 ```bash

@@ -4,7 +4,7 @@
   --cobalt:#2230F5;
   --paper:#F1EDFA;
   --pink:#FFC3E6;
-  --disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --disp:"Archivo Variable","Archivo","Helvetica Neue",Arial,sans-serif;
   --serif:"Instrument Serif",Georgia,serif;
   color-scheme: dark;
 }
@@ -67,12 +67,18 @@ body{background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:
 .pill{display:inline-block;margin-top:14px;background:var(--pink);color:var(--ink);font-weight:800;padding:.9rem 1.6rem;border-radius:99px;pointer-events:auto;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
 
 @media (max-aspect-ratio:1/1){
-  .st{align-items:flex-end;padding-bottom:clamp(40px,7vh,70px)}
+  /* le panneau s'arrête au-dessus du bouton 360°, plus opaque pour rester lisible */
+  .st{align-items:flex-end;padding:56px 26px calc(76px + env(safe-area-inset-bottom,0px)) 14px}
+  .st .box{background:rgba(10,14,51,.8)}
+  .st.intro,.st.end{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  .b360{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:.75rem 1.2rem}
+  .hint{bottom:calc(68px + env(safe-area-inset-bottom,0px));width:max-content}
+  .hint .long,.top .long{display:none}
   .st .num{font-size:3.4rem;margin-bottom:4px}
   .st.l,.st.r{justify-content:center;text-align:left}
   .st.r .chips{justify-content:flex-start}
-  .dots{right:6px}
-  .dots button{width:9px;height:9px}
+  .dots{right:6px;gap:7px}
+  .dots button{width:8px;height:8px}
 }
 
 /* fallback when WebGL is missing */
