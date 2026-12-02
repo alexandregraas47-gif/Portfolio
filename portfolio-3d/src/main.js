@@ -142,8 +142,7 @@ import './style.css';
     }
     draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
     box(3.3,1.9,.12,metal(0x0A0E33),0,.3,-.2,g);
-    var scr=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.74),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.set(0,.3,-.13);scr.rotation.y=Math.PI;
-    scr.position.z=-.13;g.add(scr);
+    var scr=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.74),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.set(0,.3,-.27);scr.rotation.y=Math.PI;g.add(scr); // z=-.27 : devant le cadre (à -.13 il était caché derrière)
     box(.18,.7,.18,metal(0x0A0E33),0,-.5,-.2,g);
     box(1.1,.05,.5,metal(0x0A0E33),0,-.84,-.2,g);
     // laptop-free: a small sculpture on the desk
@@ -524,9 +523,11 @@ import './style.css';
       var amt=(i===carFloor)?doorAmt:0;
       r.dL.position.z=-(.5+amt*1.0);r.dR.position.z=.5+amt*1.0;
       if(Math.abs(fi-camF)<1.1)r.api.update(reduce?0:t,p);
+    });
+    // panneaux de texte : calculés pour TOUS les étages (avant, un panneau quitté trop vite restait affiché)
+    els.forEach(function(el,i){
       var d=u-i,o;
       if(d>=0)o=1-sg(d,.05,.17);else o=sg(d,-.12,-.02);
-      var el=els[i];
       el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';
       el.style.transform='translateY('+((1-o)*26)+'px)';
     });
@@ -550,6 +551,5 @@ import './style.css';
     renderer.render(scene,camera);
     requestAnimationFrame(frame);
   }
-  $('#top').addEventListener('click',function(){});
   requestAnimationFrame(frame);
 })();
