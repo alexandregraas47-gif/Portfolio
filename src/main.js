@@ -3,6 +3,8 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './style.css';
 import CONTENT from './content.json';
+import { qualityTier, loadHDR, makeMaterials, makeComposer } from './realism.js';
+import { makePhoto } from './photo.js';
 
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)};
@@ -29,7 +31,7 @@ import CONTENT from './content.json';
   // Avant, l'ascenseur comptait les étages de l'immeuble (11…1) : « 10 » en arrivant chez DUO (01).
   function floorLabel(k){return k===N-1?'RDC':(STEPS[k].n||'00')}
   var EXPOSURE=1.0; // luminosité générale (tone mapping)
-  var LIGHT={hemi:.6,dir:.55,point:.45},ENV=.45; // intensités (prototype : .95 / .9 / 1.1, trop fort : les teintes claires saturaient)
+  var LIGHT={hemi:.7,sun:1.7,spot:22,env:.55,sky:.55,car:3,panel:6},ENV=.45; // intensités (unités physiques) // intensités (prototype : .95 / .9 / 1.1, trop fort : les teintes claires saturaient)
 
   /* ---------- HUD text panels ---------- */
   var hud=$('#hud'),els=[],dotsEl=$('#dots');
@@ -79,13 +81,16 @@ import CONTENT from './content.json';
   var canvas=$('#gl'),renderer;
   try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){fail();return}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  // Couleurs justes : sortie sRGB + tone mapping (sans ça, les teintes claires saturaient en blanc).
-  // Les couleurs des matériaux sont converties en linéaire après la construction (voir linearize()).
-  renderer.outputEncoding=THREE.sRGBEncoding;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  var TIER=qualityTier();
+  if(TIER==='low')renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  // Rendu physique : sortie sRGB, tone mapping neutre (garde les couleurs de la charte), ombres douces.
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.NeutralToneMapping;
   renderer.toneMappingExposure=EXPOSURE;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+  var M=makeMaterials(renderer,TIER);
   var scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x2a3a9a,.0035);
+  scene.fog=new THREE.FogExp2(0xbfc8de,.0045); // brume légère sur la ville
   (function(){
     var c=document.createElement('canvas');c.width=8;c.height=512;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);
     g.addColorStop(0,'#0A0E33');g.addColorStop(.55,'#2230F5');g.addColorStop(.85,'#8A7BE8');g.addColorStop(1,'#FFC3E6');
@@ -108,7 +113,7 @@ import CONTENT from './content.json';
   function box(w,h,d,mat,x,y,z,parent){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);if(parent)parent.add(m);return m}
   function makeEnv(){
     var es=new THREE.Scene(),geo=new THREE.SphereGeometry(10,32,16),cols=[],pos=geo.attributes.position;
-    var c1=new THREE.Color(0x2230F5).convertSRGBToLinear(),c2=new THREE.Color(0xFFC3E6).convertSRGBToLinear();
+    var c1=new THREE.Color(0x2230F5),c2=new THREE.Color(0xFFC3E6);
     for(var i=0;i<pos.count;i++){var c=c1.clone().lerp(c2,(pos.getY(i)/10+1)/2);cols.push(c.r,c.g,c.b)}
     geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
     es.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
@@ -122,9 +127,23 @@ import CONTENT from './content.json';
     pm.dispose();return rt.texture;
   }
   try{scene.environment=makeEnv()}catch(e){}
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8a94ff,LIGHT.hemi));
-  var dl=new THREE.DirectionalLight(0xffffff,LIGHT.dir);dl.position.set(2,4,2);camera.add(dl);dl.target.position.set(6,0,0);camera.add(dl.target);
-  var pl=new THREE.PointLight(0xfff4e8,LIGHT.point,34);pl.position.set(0,.6,0);camera.add(pl);
+  /* Lumières : un ciel/studio HDRI (reflets + lumière d'ambiance), le soleil qui entre par la baie,
+     un projecteur sur l'objet. Soleil et projecteur suivent l'étage courant : leur nombre reste fixe. */
+  var hemi=new THREE.HemisphereLight(0xe6ebff,0xc9c2b8,LIGHT.hemi) /* lumière renvoyée par le sol : éclaire le plafond */;scene.add(hemi);
+  var sun=new THREE.DirectionalLight(0xfff0dc,LIGHT.sun);sun.castShadow=true;
+  sun.shadow.mapSize.set(TIER==='high'?2048:1024,TIER==='high'?2048:1024);
+  var sc=sun.shadow.camera;sc.left=-14;sc.right=14;sc.top=10;sc.bottom=-10;sc.near=1;sc.far=60;
+  sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=4;
+  scene.add(sun,sun.target);
+  var spot=new THREE.SpotLight(0xfff6ee,LIGHT.spot,0,.42,.65,2);spot.castShadow=true;
+  spot.shadow.mapSize.set(1024,1024);spot.shadow.bias=-.0003;spot.shadow.normalBias=.02;spot.shadow.radius=6;
+  scene.add(spot,spot.target);
+  // HDRI chargés en différé : studio photo pour les reflets, vrai ciel derrière les vitres.
+  (function(){
+    // image HDRI d'origine (équirectangulaire) : Three la précalcule lui-même, et le mode photo l'utilise telle quelle
+    loadHDR('studio').then(function(t){scene.environment=t;scene.environmentIntensity=LIGHT.env}).catch(function(){});
+    loadHDR('sky').then(function(t){scene.background=t;scene.backgroundIntensity=LIGHT.sky}).catch(function(){});
+  })();
 
   /* ---------- exhibits ---------- */
   function buildContact(scene){
@@ -152,7 +171,7 @@ import CONTENT from './content.json';
   function office(scene){
     var g0=new THREE.Group();scene.add(g0);
     var g=new THREE.Group();g.rotation.y=Math.PI/2;g0.add(g);
-    var wood=matte(0xC9A27A,.3),dark=matte(0x1c1f45,.2);
+    var wood=M.oak(1,.5),dark=M.anodized(0x1c1f2e);
     box(4,.14,2,wood,0,-.9,0,g);
     [[-1.8,-.9],[1.8,-.9],[-1.8,.9],[1.8,.9]].forEach(function(l){box(.1,1.6,.1,dark,l[0],-1.7,l[1]*.9,g)});
     // monitor with live-drawn screen
@@ -167,7 +186,7 @@ import CONTENT from './content.json';
     }
     draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
     box(3.3,1.9,.12,metal(0x0A0E33),0,.3,-.2,g);
-    var scr=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.74),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.set(0,.3,-.27);scr.rotation.y=Math.PI;g.add(scr); // z=-.27 : devant le cadre (à -.13 il était caché derrière)
+    var scr=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.74),new THREE.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:1.3,roughness:.15}));tex.colorSpace=THREE.SRGBColorSpace;scr.position.set(0,.3,-.27);scr.rotation.y=Math.PI;g.add(scr); // z=-.27 : devant le cadre (à -.13 il était caché derrière)
     box(.18,.7,.18,metal(0x0A0E33),0,-.5,-.2,g);
     box(1.1,.05,.5,metal(0x0A0E33),0,-.84,-.2,g);
     // laptop-free: a small sculpture on the desk
@@ -177,7 +196,11 @@ import CONTENT from './content.json';
   var cardBuilders=[
     function duo(scene){
       var g=new THREE.Group();scene.add(g);
-      var rose=glossy(0xE5B8C0,.12,{transparent:true,opacity:.93}),slate=glossy(0x7F93AE,.12,{transparent:true,opacity:.93}),cap=chrome(0x2b2b33),red=glossy(0xB5403A,.3);
+      // verre épais teinté (réfraction réelle), bouchons en métal brossé
+      function glassOf(tint){return TIER==='high'
+        ?new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:1.4,ior:1.5,roughness:.04,attenuationColor:tint,attenuationDistance:.9,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.2,specularIntensity:1})
+        :glossy(tint,.08,{transparent:true,opacity:.85})}
+      var rose=glassOf(0xE5A9B8),slate=glassOf(0x7F93AE),cap=new THREE.MeshStandardMaterial({color:0x2b2b33,metalness:1,roughness:.25}),red=glossy(0xB5403A,.3);
       var b1=new THREE.Group(),b2=new THREE.Group();
       b1.add(new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,2.6,48),rose));
       var n1=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.6,24),rose);n1.position.y=1.6;b1.add(n1);
@@ -342,54 +365,49 @@ import CONTENT from './content.json';
     x.fillStyle='#0A0E33';x.fillRect(0,0,128,64);x.fillStyle='#FFC3E6';x.font='800 44px "Archivo Variable", Archivo, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,34);
     return new THREE.CanvasTexture(c);
   }
-  var carpetTex=(function(){
-    var c=document.createElement('canvas');c.width=256;c.height=256;var x=c.getContext('2d');
-    x.fillStyle='#262a52';x.fillRect(0,0,256,256);x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=3;x.strokeRect(0,0,256,256);
-    for(var i=0;i<900;i++){x.fillStyle='rgba(255,255,255,'+(Math.random()*.04)+')';x.fillRect(Math.random()*256,Math.random()*256,2,2)}
-    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(7,4);return t;
-  })();
-
   /* ---------- skyline ---------- */
   (function(){
     var c=document.createElement('canvas');c.width=64;c.height=64;var x=c.getContext('2d');
-    x.fillStyle='#0d1250';x.fillRect(0,0,64,64);
-    var cols=['#FFC3E6','#ffe9a8','#8A94FF'];
-    for(var i=0;i<8;i++)for(var j=0;j<8;j++)if(Math.random()<.38){x.fillStyle=cols[(Math.random()*3)|0];x.fillRect(i*8+2,j*8+2,4,5)}
-    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
-    var mat=new THREE.MeshBasicMaterial({map:t});
+    // façades vitrées de jour : bandeaux de verre sombre et allèges claires
+    x.fillStyle='#b8c0d4';x.fillRect(0,0,64,64);
+    for(var j=0;j<8;j++){x.fillStyle=['#5b6886','#66748f','#4f5c7a'][j%3];x.fillRect(0,j*8+1,64,5)}
+    for(var i=0;i<8;i++){x.fillStyle='rgba(30,34,50,.35)';x.fillRect(i*8,0,1,64)}
+    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;
+    var mat=new THREE.MeshStandardMaterial({map:t,roughness:.35,metalness:.4,envMapIntensity:1});
     for(var n=0;n<150;n++){
       var w=4+Math.random()*9,h=16+Math.random()*48,d=4+Math.random()*9,g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv;
       for(var i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/6,uv.getY(i)*h/6);
-      var m=new THREE.Mesh(g,mat);m.position.set(36+Math.random()*150,h/2-14,(Math.random()-.5)*300);scene.add(m);
+      var m=new THREE.Mesh(g,mat);m.position.set(36+Math.random()*150,h/2-14,(Math.random()-.5)*300);m.userData.sky=true;scene.add(m);
     }
   })();
 
   /* ---------- the tower ---------- */
   var H=6,RX=7.5,EX=.4,floors=[],carFloorY=0,framePlanes=[];
-  var plinthMat=glossy(0xF1EDFA,.25),wallWhite=matte(0xF4F1FA,.2),ceilMat=matte(0xFFFFFF,.1),doorMat=new THREE.MeshStandardMaterial({color:0x8E94B8,roughness:.32,metalness:.9,envMapIntensity:.55}),frameMat=metal(0x0A0E33);
-  var lightMat=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),pinkGlow=new THREE.MeshBasicMaterial({color:0xFFC3E6,toneMapped:false});
-  var carpetMat=new THREE.MeshStandardMaterial({map:carpetTex,roughness:.95,envMapIntensity:.1});
+  var plinthMat=M.marble(1.5,.5),wallWhite=M.plaster(0xF4F2F7),ceilMat=M.plaster(0xFFFFFF,5,3),doorMat=M.steel(0xC4C8D4,.28),mullionMat=M.anodized(0x23263a),frameMat=M.anodized(0x15172a);
+  var glassMat=M.glass(),floorMat=M.concrete(5,3);
+  var lightMat=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveIntensity:LIGHT.panel}) /* très lumineux : seules les lampes déclenchent le halo */,pinkGlow=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xFFC3E6,emissiveIntensity:2.5});
+
 
   STEPS.forEach(function(s,k){
     s.objRight=(k===0||k===N-1)?true:(k%2===1);
     var fg=new THREE.Group();fg.position.y=(N-1-k)*H;scene.add(fg);
     var rec={g:fg,k:k};
     // slabs
-    box(20.4,.3,12.4,carpetMat,11.95,-.15,0,fg);
+    box(20.4,.3,12.4,floorMat,11.95,-.15,0,fg);
     box(20.4,.3,12.4,ceilMat,11.95,4.55,0,fg);
     // walls: accent (north), white (south), lobby wall with door opening
     var accent=s.bg||0x2230F5;
-    box(20.4,4.4,.2,matte(accent,.2),11.95,2.2,-6.1,fg);
+    box(20.4,4.4,.2,M.plaster(accent),11.95,2.2,-6.1,fg);
     box(20.4,4.4,.2,wallWhite,11.95,2.2,6.1,fg);
     box(.3,4.4,5,wallWhite,1.7,2.2,-3.5,fg);
     box(.3,4.4,5,wallWhite,1.7,2.2,3.5,fg);
     box(.3,2,2,wallWhite,1.7,3.4,0,fg);
     box(.3,1.6,4,matte(0x10132e,.1),1.7,5.2,0,fg);
     // glass wall (east) with mullions
-    var glass=new THREE.Mesh(new THREE.PlaneGeometry(12,4.4),new THREE.MeshBasicMaterial({color:0xBFD0FF,transparent:true,opacity:.07,side:THREE.DoubleSide}));
+    var glass=new THREE.Mesh(new THREE.PlaneGeometry(12,4.4),glassMat);glass.userData.noShadow=true;
     glass.position.set(22.1,2.2,0);glass.rotation.y=Math.PI/2;fg.add(glass);
-    for(var z=-6;z<=6;z+=3)box(.14,4.4,.14,doorMat,22.1,2.2,z,fg);
-    box(.2,.14,12.2,doorMat,22.1,0.07,0,fg);box(.2,.14,12.2,doorMat,22.1,4.4,0,fg);
+    for(var z=-6;z<=6;z+=3)box(.14,4.4,.14,mullionMat,22.1,2.2,z,fg);
+    box(.2,.14,12.2,mullionMat,22.1,0.07,0,fg);box(.2,.14,12.2,mullionMat,22.1,4.4,0,fg);
     // ceiling light panels
     for(var lx=0;lx<4;lx++)for(var lz=-1;lz<=1;lz++)box(2.2,.04,1.3,lightMat,6+lx*5.2,4.38,lz*3.6,fg);
     // north sign + south frames
@@ -404,11 +422,6 @@ import CONTENT from './content.json';
       // textures murales (1024 px) : chargées quand l'étage approche, voir loadImages()
       rec.wall=images(s,1024).slice(0,2);rec.loaded=false;
     }
-    // plants
-    [[3.2,-5],[3.2,5],[20.5,-5],[20.5,5]].forEach(function(p){
-      var pot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.28,.55,24),matte(0x1c1f45,.2));pot.position.set(p[0],.28,p[1]);fg.add(pot);
-      var leaf=new THREE.Mesh(new THREE.SphereGeometry(.6,24,18),matte(0x2f8f6a,.2));leaf.position.set(p[0],1.1,p[1]);leaf.scale.y=1.2;fg.add(leaf);
-    });
     // plinth + exhibit
     var oz=s.objRight?2.2:-2.2;
     var ex=new THREE.Group();ex.position.set(14,2.5,oz);ex.scale.setScalar(.66);fg.add(ex);
@@ -443,39 +456,40 @@ import CONTENT from './content.json';
   box(3,3,.1,carWall,0,1.5,-1.6,car);box(3,3,.1,carWall,0,1.5,1.6,car);
   box(.04,1.6,.9,metal(0x0A0E33),-1.43,1.5,0,car);
   var panelDots=new THREE.Mesh(new THREE.PlaneGeometry(.5,1.2),new THREE.MeshBasicMaterial({color:0xFFC3E6}));panelDots.position.set(-1.4,1.5,0);panelDots.rotation.y=Math.PI/2;car.add(panelDots);
+  var carLight=new THREE.PointLight(0xfff2e4,LIGHT.car,7,2);carLight.position.set(0,2.6,0);car.add(carLight);
   // Portes de la cabine (absentes du prototype : pendant la descente on voyait défiler la cage, un mur blanc)
   var carDoorMat=new THREE.MeshStandardMaterial({color:0x6A7099,roughness:.38,metalness:.85,envMapIntensity:.6});
   var cdL=box(.04,2.4,.82,carDoorMat,1.4,1.2,-.41,car),cdR=box(.04,2.4,.82,carDoorMat,1.4,1.2,.41,car);
   box(.08,.6,3.2,carWall,1.44,2.7,0,car);        // linteau au-dessus des portes
   box(.08,2.4,.4,carWall,1.44,1.2,-1.4,car);box(.08,2.4,.4,carWall,1.44,1.2,1.4,car); // montants
 
-  /* ---------- couleurs : tout passer en espace linéaire, une seule fois par matériau ---------- */
-  (function linearize(){
-    var seen=new Set();
-    function tex(t){if(t&&!t.isDataTexture&&t.encoding!==THREE.sRGBEncoding){t.encoding=THREE.sRGBEncoding;t.needsUpdate=true}}
-    scene.traverse(function(o){
-      if(!o.material)return;
-      [].concat(o.material).forEach(function(m){
-        if(seen.has(m))return;seen.add(m);
-        if(m.color)m.color.convertSRGBToLinear();
-        if(m.emissive)m.emissive.convertSRGBToLinear();
-        tex(m.map);m.needsUpdate=true;
-      });
-    });
-    tex(scene.background);
-    if(scene.fog)scene.fog.color.convertSRGBToLinear();
-  })();
+  /* ---------- textures dessinées (enseignes, cadres, écrans) en sRGB ; ombres ---------- */
+  scene.traverse(function(o){
+    if(o.material){[].concat(o.material).forEach(function(m){if(m.map&&m.map.isCanvasTexture&&m.map.colorSpace!==THREE.SRGBColorSpace){m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true}})}
+    if(!o.isMesh)return;
+    var m=[].concat(o.material)[0],emissive=m.isMeshBasicMaterial;
+    o.castShadow=!emissive&&!m.transparent&&!o.userData.noShadow;
+    o.receiveShadow=!emissive;
+  });
+  if(scene.background&&scene.background.isCanvasTexture)scene.background.colorSpace=THREE.SRGBColorSpace;
 
   /* ---------- size ---------- */
   var aspect=1;
   var baseFov=55,lookDrop=0,zAim=.45;
+  var post=null;
   function resize(){
-    var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;aspect=w/h;camera.updateProjectionMatrix();layout();
+    var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);if(post)post.setSize(w,h);camera.aspect=w/h;aspect=w/h;camera.updateProjectionMatrix();layout();
     // Écran en portrait : champ de vision plus large (sinon l'objet est coupé) et regard un peu plus bas,
     // pour que l'objet se place au-dessus du panneau de texte.
     var pk=clamp((1-aspect)/.55,0,1);baseFov=lerp(55,76,pk);lookDrop=lerp(0,.85,pk);zAim=lerp(.45,.85,pk);
   }
   addEventListener('resize',resize);resize();
+  post=makeComposer(renderer,scene,camera,TIER);post.setSize(innerWidth,innerHeight);
+  // Mode photo (path tracing à l'arrêt) : ordinateurs seulement ; ?photo=0 pour le couper, ?photo=1 pour le forcer.
+  var photoFlag=new URLSearchParams(location.search).get('photo');
+  var photo=(photoFlag==='1'||(photoFlag!=='0'&&TIER==='high'))?makePhoto(renderer,scene,camera):null;
+  var stillT=0,animT=0,lastT=0;
+  addEventListener('resize',function(){if(photo)photo.stop();stillT=0});
 
   /* ---------- loop ---------- */
   var smoothP=0,lx=0,ly=0,barEl=$('#bar'),lab=$('#lab'),hint=$('#hint'),fovNow=55,lift=$('#lift'),liftNum=$('#liftNum'),liftName=$('#liftName'),liftArr=$('#liftArr');
@@ -561,6 +575,9 @@ import CONTENT from './content.json';
   var x360=document.createElement('button');x360.type='button';x360.className='b360';x360.id='x360';x360.textContent='✕ Quitter la vue 360°';$('#hud').appendChild(x360);
   x360.addEventListener('click',exit360);
   function frame(t){
+    var dt=Math.min(.1,Math.max(0,(t-lastT)/1000));lastT=t;
+    var frozen=photo&&photo.state!=='off'; // photo en cours : scène et caméra figées
+    if(!frozen)animT+=dt*1000;
     var tgt=clamp(scrollY/((N-1)*STEP),0,1);
     var prev=smoothP;smoothP=reduce?tgt:smoothP+(tgt-smoothP)*.08;
     var u=smoothP*(N-1),seg=Math.min(N-2,Math.floor(u)),f=u-seg;
@@ -573,9 +590,9 @@ import CONTENT from './content.json';
     var camY=carY+1.6+shake;
     var fl=floors[carFloor],tgtZ=fl.oz*zAim;
     var w=f<.5?walk:(f<.78?1:1-fwd);
-    var nx=hasPointer?px:Math.sin(t*.0004)*.3,ny=hasPointer?py:Math.cos(t*.0005)*.2;
+    var nx=hasPointer?px:Math.sin(animT*.0004)*.3,ny=hasPointer?py:Math.cos(animT*.0005)*.2;
     if(reduce){nx=0;ny=0}
-    lx+=(nx-lx)*.05;ly+=(ny-ly)*.05;
+    if(!frozen){lx+=(nx-lx)*.05;ly+=(ny-ly)*.05}
     camera.position.set(camX,camY,0);
     var tx=lerp(14,camX+10,w),ty=lerp((N-1-carFloor)*H+1.7-lookDrop,camY,w),tz=lerp(tgtZ,0,w);
     camera.lookAt(tx,ty+ly*1.4,tz+lx*3.2);
@@ -601,7 +618,7 @@ import CONTENT from './content.json';
       if(!near)return;
       var amt=(i===carFloor)?doorAmt:0;
       r.dL.position.z=-(.5+amt*1.0);r.dR.position.z=.5+amt*1.0;
-      if(Math.abs(fi-camF)<1.1)r.api.update(reduce?0:t,p);
+      if(Math.abs(fi-camF)<1.1)r.api.update(reduce?0:animT,p);
     });
     // panneaux de texte : calculés pour TOUS les étages (avant, un panneau quitté trop vite restait affiché)
     els.forEach(function(el,i){
@@ -627,7 +644,23 @@ import CONTENT from './content.json';
     b360.classList.toggle('show',!m360&&Math.abs(u-nearK2)<.035&&scrollY>=0);
     x360.classList.toggle('show',m360&&!lb.classList.contains('on'));
     walkEl.classList.toggle('show',m360&&!lb.classList.contains('on'));
-    renderer.render(scene,camera);
+    // soleil et projecteur : placés sur l'étage le plus proche de la caméra
+    var lfi=m360?N-1-k360:Math.round(clamp(camera.position.y/H,0,N-1)),fy=lfi*H,lf=floors[N-1-lfi];
+    sun.target.position.set(12,fy+1,0);sun.position.set(12+16,fy+11,-7);
+    spot.target.position.set(14,fy+1.6,lf.oz);spot.position.set(12.6,fy+4.3,lf.oz*.6);
+    sun.target.updateMatrixWorld();spot.target.updateMatrixWorld();
+    post.render();
+    if(photo){
+      // immobile = plus de scroll, arrêté dans une salle (ou en 360° sans bouger), galerie fermée
+      var still=Math.abs(tgt-smoothP)<1e-4&&!lb.classList.contains('on')&&
+        (m360?(!drag&&!mvF&&!mvS&&t360>.998&&Math.abs(yaw-yawS)<1e-3&&Math.abs(pit-pitS)<1e-3):Math.abs(u-Math.round(u))<.002);
+      if(still){stillT+=dt}else{stillT=0;if(photo.state!=='off')photo.stop()}
+      if(stillT>.8&&photo.state==='off'){
+        var keepG=floors[m360?k360:Math.round(clamp(u,0,N-1))].g;
+        photo.start(function(o){return o===keepG||o.userData.sky});
+      }
+      photo.render();
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
