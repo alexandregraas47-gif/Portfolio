@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
+import CONTENT from './content.json';
 
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)};
@@ -8,23 +9,19 @@ import './style.css';
   var px=0,py=0,hasPointer=false;
   addEventListener('pointermove',function(e){px=(e.clientX/innerWidth)*2-1;py=-((e.clientY/innerHeight)*2-1);hasPointer=true},{passive:true});
 
-  /* ---------- content ---------- */
-  var STEPS=[
-    {type:'intro',label:'Mon bureau',title:'Mon bureau'},
-    {n:'01',tag:'Brand Management · Projet final',title:'DUO by UNSEEN',bg:0xFFC3E6,text:"Un duo de parfums premium inspiré des Amants de Magritte. Deux flacons complémentaires qui forment une seule sculpture, le mantra « Feel What You Cannot See », une persona de créatif urbain, une musique de Satie et une publicité imprimée.",chips:['Positionnement','Identité de marque','Storytelling','Extensions de gamme']},
-    {n:'02',tag:'Branding · Campagne ICN',title:'The Accessible Dream',bg:0xFFE3A3,text:"Campagne de notoriété internationale pour ICN Business School : l'étudiant est le héros, ICN est la rampe de lancement. Trois piliers (Prove it, Live it, Reach it), un court-métrage, des Future Talks et la signature « Dream Big. Start Here. ».",chips:['Stratégie de campagne','Réseaux sociaux','Gestion de crise']},
-    {n:'03',tag:'Business Models & Entrepreneurship',title:'Fashion Lab',bg:0xE4D2FF,text:"Une app de styliste personnel IA qui transforme sa garde-robe en tenues, avec revente en un geste et récompenses. Sondage de 28 réponses, business model canvas, analyse de valeur durable, seuil de rentabilité, et un site web sur Wix.",chips:['App IA','Business model','Étude utilisateurs','Site Wix']},
-    {n:'04',tag:'Étude de marché · 2025',title:'Umami Bento',bg:0xD8F3E6,text:"Étude de marché de la marque Umami Bento : marché du bento en Europe, offre, SWOT, PESTEL, segmentation avec persona, plan de communication et extensions de gamme (bento chauffant, gourdes).",chips:['Étude de marché','SWOT & PESTEL','Persona','Extension de gamme']},
-    {n:'05',tag:'Étude qualitative · 2024',title:'MAZIC',bg:0xC9D4FF,text:"Étude qualitative de MAZIC, une entreprise qui utilise la musique pour améliorer le bien-être au travail : ses offres, ses concurrents, ses clients, un guide d'entretien, un SWOT et une revue de littérature.",chips:['Entretiens','Concurrence','SWOT']},
-    {n:'06',tag:'Engagement · Association · 2024',title:"Child'N'Fun",bg:0xFFD0BF,text:"Rapport final d'un mandat dans l'association d'ICN qui aide des enfants en situation de handicap : visite d'un IME, visioconférence de sensibilisation, projet d'escape game, bilan et pistes pour l'avenir.",chips:['Inclusion','Gestion de projet','Partenariats']},
-    {n:'07',tag:'Entrepreneuriat · Compagnie fictive',title:'Celestia Airways',bg:0xF3E2B3,text:"Une compagnie aérienne haut de gamme fictive, avec son hub à Los Angeles, et deux sites web créés pour l'incarner.",chips:['Branding','Sites web','Wix']},
-    {n:'08',tag:'Expérience professionnelle',title:'Printemps',bg:0xE6E6F5,text:"Mon expérience chez Printemps : missions et visuels à compléter.",chips:['À compléter']},
-    {n:'09',tag:'Expérience professionnelle',title:'Bandai',bg:0xFFE3A3,text:"Mon expérience chez Bandai : missions et visuels à compléter.",chips:['À compléter']},
-    {n:'10',type:'aus',tag:'Volontariat · 2 mois',title:'Port Douglas',bg:0xC9D4FF,text:"Wildlife Habitat, en Australie : nettoyage des enclos, préparation de la nourriture, accueil des visiteurs et logistique. Un terrain où l'on apprend la rigueur et le contact avec le public.",chips:['Australie','Terrain','Accueil du public']},
-    {type:'end',label:'Contact',title:'Accueil'}
-  ];
-  /* Images par projet : ajouter des URLs ou data: URIs, ex. IMAGES['01']=['https://…/a.jpg','…/b.jpg'] */
-  var IMAGES={'01':[],'02':[],'03':[],'04':[],'05':[],'06':[],'07':[],'08':[],'09':[],'10':[]};
+  /* ---------- contenu : src/content.json ---------- */
+  var SITE=CONTENT.site||{},BASE=import.meta.env.BASE_URL;
+  var STEPS=[{type:'intro',label:CONTENT.office.title,title:CONTENT.office.title,tag:CONTENT.office.tag}]
+    .concat(CONTENT.projects.map(function(p){return Object.assign({},p,{bg:parseInt(String(p.bg).replace('#',''),16)})}))
+    .concat([{type:'end',label:'Contact',title:CONTENT.contact.title,tag:CONTENT.contact.tag}]);
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  /* Images d'un projet. Un nom simple ("affiche") renvoie aux fichiers produits par `npm run images`
+     dans public/img/<slug>/ ; une URL complète (https://…, /…) est utilisée telle quelle. */
+  function imgUrl(s,name,size){
+    if(/^(https?:|data:|\/)/.test(name))return name;
+    return BASE+'img/'+s.slug+'/'+String(name).replace(/\.[a-z0-9]+$/i,'')+'-'+size+'.webp';
+  }
+  function images(s,size){return (s.images||[]).filter(Boolean).map(function(n){return imgUrl(s,n,size)})}
   var N=STEPS.length,GAP=30;
 
   /* ---------- HUD text panels ---------- */
@@ -37,10 +34,15 @@ import './style.css';
       sec.innerHTML='<div class="box"><span class="tag" style="color:var(--pink)">Alexandre Graas · ICN Business School · Nancy → Berlin</span><h1 class="big">Alex</h1><h2 class="big"><span class="serif" style="color:var(--pink)">Brand</span> &amp; marketing</h2></div>';
     }else if(s.type==='end'){
       sec.classList.add('end');
-      sec.innerHTML='<div class="box"><span class="tag" style="color:var(--pink)">Une idée, un projet ?</span><h2 class="big">Parlons-en.</h2><div class="links"><span>[email à ajouter]</span><span>[LinkedIn à ajouter]</span></div><button class="pill" id="top" type="button">Revenir au début ↑</button></div>';
+      var links=(SITE.email?'<a href="mailto:'+esc(SITE.email)+'">'+esc(SITE.email)+'</a>':'<span>[email à ajouter]</span>')
+        +(SITE.linkedin?'<a href="'+esc(SITE.linkedin)+'" target="_blank" rel="noopener">LinkedIn ↗</a>':'<span>[LinkedIn à ajouter]</span>')
+        +(SITE.pdf?'<a href="'+esc(BASE+SITE.pdf)+'" download>Portfolio PDF ↓</a>':'');
+      sec.innerHTML='<div class="box"><span class="tag" style="color:var(--pink)">Une idée, un projet ?</span><h2 class="big">Parlons-en.</h2><div class="links">'+links+'</div><button class="pill" id="top" type="button">Revenir au début ↑</button></div>';
     }else{
       sec.classList.add(right?'l':'r');
-      sec.innerHTML='<div class="box"><span class="num big" aria-hidden="true">'+s.n+'</span><span class="tag">'+s.tag+'</span><h2 class="big">'+s.title+'</h2><p>'+s.text+'</p><ul class="chips">'+s.chips.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul></div>';
+      var extra=(s.role?'<p class="role"><b>Mon rôle :</b> '+esc(s.role)+'</p>':'')
+        +(s.team&&s.team.length?'<p class="team"><span class="serif">avec</span> '+s.team.map(esc).join(', ')+'</p>':'');
+      sec.innerHTML='<div class="box"><span class="num big" aria-hidden="true">'+esc(s.n)+'</span><span class="tag">'+esc(s.tag)+'</span><h2 class="big">'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p>'+extra+'<ul class="chips">'+(s.chips||[]).map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
     }
     hud.insertBefore(sec,$('#hint'));els.push(sec);
     var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Aller à : '+(s.title||s.label));
@@ -374,8 +376,10 @@ import './style.css';
     if(s.n){
       fp=framePanel(s.n,s.title,s.bg);fp.scale.setScalar(1.25);fp.position.set(11,2.2,5.95);fp.rotation.y=Math.PI;fg.add(fp);
       var fp2=framePanel(s.n,s.title,s.bg);fp2.scale.setScalar(1.25);fp2.position.set(17,2.2,5.95);fp2.rotation.y=Math.PI;fg.add(fp2);
-      rec.frames=[fp,fp2];fp.userData.plane.userData.k=k;fp2.userData.plane.userData.k=k;framePlanes.push(fp.userData.plane,fp2.userData.plane);
-      (IMAGES[s.n]||[]).slice(0,2).forEach(function(u,ix){var im=new Image();im.crossOrigin='anonymous';im.onload=function(){[fp,fp2][ix].userData.setImage(im)};im.src=u});
+      rec.frames=[fp,fp2];
+      [fp,fp2].forEach(function(f,ix){f.userData.plane.userData.k=k;f.userData.plane.userData.ix=ix;framePlanes.push(f.userData.plane)});
+      // textures murales (1024 px) : chargées quand l'étage approche, voir loadImages()
+      rec.wall=images(s,1024).slice(0,2);rec.loaded=false;
     }
     // plants
     [[3.2,-5],[3.2,5],[20.5,-5],[20.5,5]].forEach(function(p){
@@ -390,9 +394,9 @@ import './style.css';
     else{
       var pl=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.6,.5,48),plinthMat);pl.position.set(14,.25,oz);fg.add(pl);
       var halo=new THREE.Mesh(new THREE.TorusGeometry(1.62,.03,8,64),pinkGlow);halo.rotation.x=Math.PI/2;halo.position.set(14,.52,oz);fg.add(halo);
-      if(k===N-1)api=buildContact(ex);
-      else if(s.type==='aus')api=globe(ex);
-      else api=cardBuilders[k-1](ex);
+      // objet choisi par son nom (champ "exhibit" de content.json), plus par la position de l'étage
+      var B={duo:cardBuilders[0],dream:cardBuilders[1],closet:cardBuilders[2],bento:cardBuilders[3],mazic:cardBuilders[4],heart:cardBuilders[5],plane:cardBuilders[6],bag:cardBuilders[7],blocks:cardBuilders[8],globe:globe,contact:buildContact};
+      api=(k===N-1?buildContact:(B[s.exhibit]||buildContact))(ex);
     }
     // landing doors + frame + floor plates
     var dLeft=box(.05,2.4,1.02,doorMat,1.48,1.2,-.5,fg),dRight=box(.05,2.4,1.02,doorMat,1.48,1.2,.5,fg);
@@ -438,11 +442,16 @@ import './style.css';
     document.body.classList.add('v360');document.documentElement.style.overflow='hidden';b360.classList.remove('show');
   }
   function exit360(){m360=false;document.body.classList.remove('v360');document.documentElement.style.overflow='';closeLb()}
-  function openLb(k){
-    var n=STEPS[k].n,l=(IMAGES[n]||[]).filter(Boolean);if(!l.length)return;
-    lbList=l;lbI=0;showLb();lb.classList.add('on');
+  var lbTitle='';
+  function openLb(k,start){
+    var l=images(STEPS[k],1600);if(!l.length)return;
+    lbList=l;lbTitle=STEPS[k].title||'';lbI=Math.min(start||0,l.length-1);showLb();lb.classList.add('on');
   }
-  function showLb(){lbImg.src=lbList[lbI];lbCap.textContent=(lbI+1)+' / '+lbList.length}
+  function showLb(){
+    lbImg.src=lbList[lbI];lbImg.alt=lbTitle+', visuel '+(lbI+1);
+    lbCap.textContent=lbTitle+' · '+(lbI+1)+' / '+lbList.length;
+    if(lbList.length>1){var nx=new Image();nx.src=lbList[(lbI+1)%lbList.length]} // précharge la suivante
+  }
   function closeLb(){lb.classList.remove('on')}
   $('#lbX').addEventListener('click',closeLb);
   $('#lbPrev').addEventListener('click',function(){lbI=(lbI+lbList.length-1)%lbList.length;showLb()});
@@ -459,8 +468,8 @@ import './style.css';
     if(!m360||!drag)return;drag=false;
     if(moved<6){
       var r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1),camera);
-      var hit=ray.intersectObjects(framePlanes.filter(function(pl){return pl.userData.k===k360}),false);
-      if(hit.length)openLb(k360);
+      var hit=pickFrame(e,k360);
+      if(hit)openLb(k360,hit.userData.ix);
     }
   });
   addEventListener('keydown',function(e){
@@ -475,6 +484,25 @@ import './style.css';
   addEventListener('keyup',function(e){var kk=e.key.toLowerCase();
     if(['arrowup','w','z','arrowdown','s'].indexOf(kk)>-1)mvF=0;if(['a','q','d'].indexOf(kk)>-1)mvS=0});
   canvas.addEventListener('wheel',function(e){if(m360){e.preventDefault();p3x=clamp(p3x+(-Math.sin(yaw))*(-e.deltaY*.01),3.2,20.4);p3z=clamp(p3z+(-Math.cos(yaw))*(-e.deltaY*.01),-5,5)}},{passive:false});
+  /* clic sur un cadre : aussi hors 360°, quand on est arrêté dans une salle */
+  function pickFrame(e,k){
+    var r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1),camera);
+    var hit=ray.intersectObjects(framePlanes.filter(function(pl){return pl.userData.k===k}),false);
+    return hit.length?hit[0].object:null;
+  }
+  function stoppedAt(){var u=smoothP*(N-1),k=Math.round(clamp(u,0,N-1));return Math.abs(u-k)<.035?k:-1}
+  var downX=0,downY=0;
+  canvas.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY});
+  canvas.addEventListener('click',function(e){
+    if(m360||Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>6)return;
+    var k=stoppedAt();if(k<0)return;
+    var hit=pickFrame(e,k);if(hit)openLb(k,hit.userData.ix);
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(m360||e.pointerType!=='mouse')return;
+    var k=stoppedAt(),hit=k>=0&&images(STEPS[k],1600).length?pickFrame(e,k):null;
+    canvas.style.cursor=hit?'pointer':'';
+  });
   var walkEl=document.createElement('div');walkEl.className='walk';walkEl.id='walk';
   walkEl.innerHTML='<button type="button" data-d="1" aria-label="Avancer">▲</button><button type="button" data-d="-1" aria-label="Reculer">▼</button>';
   $('#hud').appendChild(walkEl);
@@ -519,6 +547,7 @@ import './style.css';
     var camF=camY/H,p={x:lx,y:ly,sc:0,aspect:aspect};
     floors.forEach(function(r,i){
       var fi=N-1-i,near=Math.abs(fi-camF)<1.7;r.g.visible=near;
+      if(r.wall&&!r.loaded&&Math.abs(fi-camF)<2.6){r.loaded=true;r.wall.forEach(function(u,ix){var im=new Image();im.onload=function(){r.frames[ix].userData.setImage(im)};im.src=u})}
       if(!near)return;
       var amt=(i===carFloor)?doorAmt:0;
       r.dL.position.z=-(.5+amt*1.0);r.dR.position.z=.5+amt*1.0;

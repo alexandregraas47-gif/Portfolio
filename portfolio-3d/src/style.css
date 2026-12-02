@@ -84,3 +84,6 @@ body{background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:
 .nogl .top{position:static;padding:16px}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.st .role{margin-top:10px}
+.st .team{margin-top:8px;font-size:.92rem;color:var(--pink)}
+.links a{color:inherit;pointer-events:auto;text-underline-offset:4px}

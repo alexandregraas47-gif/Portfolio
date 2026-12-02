@@ -1,0 +1,191 @@
+{
+  "_comment": "Contenu du site. Un projet = une entrée de 'projects' (ordre = étages, du haut vers le bas). images : noms des fichiers déposés dans raw/<slug>/ (voir README).",
+  "site": {
+    "email": "",
+    "linkedin": "",
+    "pdf": ""
+  },
+  "office": {
+    "title": "Mon bureau",
+    "tag": "Dernier étage"
+  },
+  "projects": [
+    {
+      "slug": "duo",
+      "n": "01",
+      "tag": "Brand Management · Projet final",
+      "title": "DUO by UNSEEN",
+      "bg": "#FFC3E6",
+      "exhibit": "duo",
+      "text": "Un duo de parfums premium inspiré des Amants de Magritte. Deux flacons complémentaires qui forment une seule sculpture, le mantra « Feel What You Cannot See », une persona de créatif urbain, une musique de Satie et une publicité imprimée.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Positionnement",
+        "Identité de marque",
+        "Storytelling",
+        "Extensions de gamme"
+      ],
+      "images": []
+    },
+    {
+      "slug": "accessible-dream",
+      "n": "02",
+      "tag": "Branding · Campagne ICN",
+      "title": "The Accessible Dream",
+      "bg": "#FFE3A3",
+      "exhibit": "dream",
+      "text": "Campagne de notoriété internationale pour ICN Business School : l'étudiant est le héros, ICN est la rampe de lancement. Trois piliers (Prove it, Live it, Reach it), un court-métrage, des Future Talks et la signature « Dream Big. Start Here. ».",
+      "role": "",
+      "team": [
+        "Axelle Thomas",
+        "Adrita Dam",
+        "Gerardo Hidalgo"
+      ],
+      "chips": [
+        "Stratégie de campagne",
+        "Réseaux sociaux",
+        "Gestion de crise"
+      ],
+      "images": []
+    },
+    {
+      "slug": "fashion-lab",
+      "n": "03",
+      "tag": "Business Models & Entrepreneurship",
+      "title": "Fashion Lab",
+      "bg": "#E4D2FF",
+      "exhibit": "closet",
+      "text": "Une app de styliste personnel IA qui transforme sa garde-robe en tenues, avec revente en un geste et récompenses. Sondage de 28 réponses, business model canvas, analyse de valeur durable, seuil de rentabilité, et un site web sur Wix.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "App IA",
+        "Business model",
+        "Étude utilisateurs",
+        "Site Wix"
+      ],
+      "images": []
+    },
+    {
+      "slug": "umami-bento",
+      "n": "04",
+      "tag": "Étude de marché · 2025",
+      "title": "Umami Bento",
+      "bg": "#D8F3E6",
+      "exhibit": "bento",
+      "text": "Étude de marché de la marque Umami Bento : marché du bento en Europe, offre, SWOT, PESTEL, segmentation avec persona, plan de communication et extensions de gamme (bento chauffant, gourdes).",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Étude de marché",
+        "SWOT & PESTEL",
+        "Persona",
+        "Extension de gamme"
+      ],
+      "images": []
+    },
+    {
+      "slug": "mazic",
+      "n": "05",
+      "tag": "Étude qualitative · 2024",
+      "title": "MAZIC",
+      "bg": "#C9D4FF",
+      "exhibit": "mazic",
+      "text": "Étude qualitative de MAZIC, une entreprise qui utilise la musique pour améliorer le bien-être au travail : ses offres, ses concurrents, ses clients, un guide d'entretien, un SWOT et une revue de littérature.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Entretiens",
+        "Concurrence",
+        "SWOT"
+      ],
+      "images": []
+    },
+    {
+      "slug": "child-n-fun",
+      "n": "06",
+      "tag": "Engagement · Association · 2024",
+      "title": "Child'N'Fun",
+      "bg": "#FFD0BF",
+      "exhibit": "heart",
+      "text": "Rapport final d'un mandat dans l'association d'ICN qui aide des enfants en situation de handicap : visite d'un IME, visioconférence de sensibilisation, projet d'escape game, bilan et pistes pour l'avenir.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Inclusion",
+        "Gestion de projet",
+        "Partenariats"
+      ],
+      "images": []
+    },
+    {
+      "slug": "celestia-airways",
+      "n": "07",
+      "tag": "Entrepreneuriat · Compagnie fictive",
+      "title": "Celestia Airways",
+      "bg": "#F3E2B3",
+      "exhibit": "plane",
+      "text": "Une compagnie aérienne haut de gamme fictive, avec son hub à Los Angeles, et deux sites web créés pour l'incarner.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Branding",
+        "Sites web",
+        "Wix"
+      ],
+      "images": []
+    },
+    {
+      "slug": "printemps",
+      "n": "08",
+      "tag": "Expérience professionnelle",
+      "title": "Printemps",
+      "bg": "#E6E6F5",
+      "exhibit": "bag",
+      "text": "Mon expérience chez Printemps : missions et visuels à compléter.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "À compléter"
+      ],
+      "images": []
+    },
+    {
+      "slug": "bandai",
+      "n": "09",
+      "tag": "Expérience professionnelle",
+      "title": "Bandai",
+      "bg": "#FFE3A3",
+      "exhibit": "blocks",
+      "text": "Mon expérience chez Bandai : missions et visuels à compléter.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "À compléter"
+      ],
+      "images": []
+    },
+    {
+      "slug": "port-douglas",
+      "n": "10",
+      "tag": "Volontariat · 2 mois",
+      "title": "Port Douglas",
+      "bg": "#C9D4FF",
+      "exhibit": "globe",
+      "text": "Wildlife Habitat, en Australie : nettoyage des enclos, préparation de la nourriture, accueil des visiteurs et logistique. Un terrain où l'on apprend la rigueur et le contact avec le public.",
+      "role": "",
+      "team": [],
+      "chips": [
+        "Australie",
+        "Terrain",
+        "Accueil du public"
+      ],
+      "images": []
+    }
+  ],
+  "contact": {
+    "title": "Accueil",
+    "tag": "Rez-de-chaussée"
+  }
+}

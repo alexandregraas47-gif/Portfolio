@@ -8,11 +8,31 @@ Three.js est volontairement figé en **0.128.0** (même version que le prototype
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # sortie dans dist/
+npm run images   # prépare les images (voir plus bas)
 ```
 
+## Modifier le contenu
+
+Tout le contenu est dans [`src/content.json`](src/content.json) : textes, tags, chips, teinte
+de l'étage (`bg`), objet 3D (`exhibit`), rôle, coéquipiers, images, et en haut l'email,
+le LinkedIn et le PDF (`site`).
+
+**Ajouter un projet** = ajouter une entrée dans `projects` (l'ordre du tableau = l'ordre des
+étages, du haut vers le bas). Objets disponibles pour `exhibit` : `duo`, `dream`, `closet`,
+`bento`, `mazic`, `heart`, `plane`, `bag`, `blocks`, `globe`, `contact`.
+
 ## Ajouter des images
-Dans `src/main.js`, objet `IMAGES` : `IMAGES['01'] = ['/img/duo-1.jpg', '/img/duo-2.jpg']`
-(fichiers à mettre dans `public/img/`). Les 2 premières images remplissent les 2 cadres de la salle, toutes servent à la galerie (clic sur un cadre en mode 360°).
+
+1. Déposer les fichiers (PNG, JPG… exports Canva, photos) dans `raw/<slug>/`, où `<slug>`
+   est le champ `slug` du projet (ex. `raw/duo/affiche.png`).
+2. Les lister dans `images` du projet, sans extension, dans l'ordre voulu :
+   `"images": ["affiche", "flacons", "persona"]`.
+3. `npm run images` : crée `public/img/<slug>/<nom>-1600.webp` (galerie) et `-1024.webp`
+   (cadre mural), et signale les oublis (image listée mais absente, ou l'inverse).
+
+Les 2 premières images vont sur les cadres de la salle ; toutes sont dans la galerie, qui
+s'ouvre d'un clic sur un cadre (à l'arrêt dans la salle ou en mode 360°).
+Les fichiers de `raw/` ne sont pas versionnés ; ceux de `public/img/` le sont.
 
 ## Prochaines étapes
 Voir la section 10 de `BRIEF.md`.
