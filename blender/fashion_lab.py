@@ -109,6 +109,46 @@ def dress_form():
     return o
 form = dress_form()
 
+# veste de laine camel portée sur le mannequin : coque légèrement plus large que le buste + manches tombantes
+def jacket():
+    prof = [(0.10, .185, .148), (0.18, .168, .132), (0.27, .146, .115), (0.36, .16, .126),
+            (0.45, .174, .134), (0.53, .172, .126), (0.60, .152, .106), (0.64, .105, .082), (0.665, .066, .062)]
+    wool, wb = principled('laine bordeaux', (0.16, 0.012, 0.022), 0.8, **{'Sheen Weight': 0.8, 'Sheen Roughness': 0.5})
+    noise_bump(wool, wb, scale=420, strength=0.07, detail=2)
+    bm = bmesh.new(); seg = 48; rings = []
+    for z, rx, ry in prof:
+        ring = []
+        for i in range(seg):
+            t = i / seg * math.pi * 2
+            if abs(math.sin(t)) < 0.12 and math.cos(t) > 0 and z < 0.55:   # ouverture devant (veste ouverte)
+                k = 0.97
+            else:
+                k = 1.0
+            ring.append(bm.verts.new((math.cos(t) * rx * 1.04 * k, math.sin(t) * ry * 1.06, z)))
+        rings.append(ring)
+    for k in range(len(rings) - 1):
+        for i in range(seg):
+            bm.faces.new((rings[k][i], rings[k][(i + 1) % seg], rings[k + 1][(i + 1) % seg], rings[k + 1][i]))
+    for side in (-1, 1):   # manches
+        sl = []
+        for j in range(14):
+            v = j / 13; ring = []
+            cy = side * (0.175 + 0.02 * v); cz = 0.60 - v * 0.52; r = 0.05 - 0.008 * v
+            for i in range(18):
+                t = i / 18 * math.pi * 2
+                ring.append(bm.verts.new((math.cos(t) * r + 0.01 * v, cy + math.sin(t) * r * 0.85, cz)))
+            sl.append(ring)
+        for j in range(len(sl) - 1):
+            for i in range(18):
+                bm.faces.new((sl[j][i], sl[j][(i + 1) % 18], sl[j + 1][(i + 1) % 18], sl[j + 1][i]))
+    o = mesh_obj('veste', bm); o.data.materials.append(wool)
+    for p in o.data.polygons: p.use_smooth = True
+    o.scale = form.scale; o.location = form.location; o.rotation_euler = form.rotation_euler
+    sol = o.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.008
+    m = o.modifiers.new('sub', 'SUBSURF'); m.levels = 2; m.render_levels = 2
+    return o
+jacket()
+
 # écharpe de soie bordeaux posée sur l'épaule : ruban modélisé (devant -> épaule -> dos)
 def scarf():
     K = 1.25
