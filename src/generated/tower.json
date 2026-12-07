@@ -1,0 +1,22 @@
+{
+  "elevator": {
+    "count": 24
+  },
+  "rooms": [
+    {
+      "slug": "office",
+      "count": 2,
+      "focus": 0.62
+    },
+    {
+      "slug": "duo",
+      "count": 2,
+      "focus": 0.55
+    },
+    {
+      "slug": "fashion-lab",
+      "count": 2,
+      "focus": 0.7
+    }
+  ]
+}
