@@ -33,7 +33,7 @@ async function convert(name) {
 }
 
 const manifest = { elevator: { count: await convert('elevator') }, rooms: [] };
-for (const r of tower) manifest.rooms.push({ slug: r.slug, count: await convert(r.slug), focus: r.focus ?? 0.5 });
+for (const r of tower) manifest.rooms.push({ slug: r.slug, count: await convert(r.slug), focus: r.focus ?? 0.5, panel: r.panel ?? 'l' });
 await mkdir(path.join(root, 'src', 'generated'), { recursive: true });
 await writeFile(path.join(root, 'src', 'generated', 'tower.json'), JSON.stringify(manifest, null, 2) + '\n');
 console.log('Manifeste : src/generated/tower.json');

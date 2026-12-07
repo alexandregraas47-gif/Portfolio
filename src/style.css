@@ -105,3 +105,12 @@ body{background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:
 .loader-track{height:4px;background:rgba(255,195,230,.2);border-radius:4px;overflow:hidden}
 .loader-bar{height:100%;background:var(--pink);transform-origin:left;transform:scaleX(0);transition:transform .3s}
 .st.intro .box,.st.end .box{text-shadow:0 2px 30px rgba(10,14,51,.6)}
+
+/* panneau compact sur téléphone : titre + bouton, le texte s'ouvre à la demande */
+.st .toggle{display:none}
+@media (max-aspect-ratio:1/1){
+  .st .box{pointer-events:auto}
+  .st:not(.open) .more{display:none}
+  .st .num{font-size:2.4rem}
+  .st .toggle{display:inline-block;margin-top:12px;background:none;border:1.5px solid var(--pink);color:var(--pink);font:inherit;font-weight:700;font-size:.8rem;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+}

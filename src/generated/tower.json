@@ -5,18 +5,21 @@
   "rooms": [
     {
       "slug": "office",
-      "count": 2,
-      "focus": 0.62
+      "count": 36,
+      "focus": 0.6,
+      "panel": "l"
     },
     {
       "slug": "duo",
-      "count": 2,
-      "focus": 0.55
+      "count": 36,
+      "focus": 0.62,
+      "panel": "l"
     },
     {
       "slug": "fashion-lab",
-      "count": 2,
-      "focus": 0.7
+      "count": 36,
+      "focus": 0.62,
+      "panel": "l"
     }
   ]
 }

@@ -191,15 +191,17 @@
   "tower": [
     {
       "slug": "office",
-      "focus": 0.62
+      "focus": 0.6
     },
     {
       "slug": "duo",
-      "focus": 0.55
+      "focus": 0.62,
+      "panel": "l"
     },
     {
       "slug": "fashion-lab",
-      "focus": 0.7
+      "focus": 0.62,
+      "panel": "l"
     }
   ]
 }
