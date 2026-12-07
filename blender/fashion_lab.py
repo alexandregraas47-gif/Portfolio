@@ -23,16 +23,17 @@ ceiling, _ = principled('plafond', (0.04, 0.03, 0.025), 0.9)
 oak = C.materials.new('parquet chêne'); oak.use_nodes = True
 nt = oak.node_tree; n = nt.nodes; L = nt.links; ob = n['Principled BSDF']
 ob.inputs['Roughness'].default_value = 0.35; ob.inputs['Coat Weight'].default_value = 0.25; ob.inputs['Coat Roughness'].default_value = 0.2
-tc = n.new('ShaderNodeTexCoord'); mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.6, 4.5, 1)
+tc = n.new('ShaderNodeTexCoord'); mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 1)
 L.new(tc.outputs['Object'], mp.inputs['Vector'])
 br = n.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1.0; br.inputs['Mortar Size'].default_value = 0.004
-br.inputs['Brick Width'].default_value = 1.6; br.inputs['Row Height'].default_value = 0.25; br.offset = 0.37
+br.inputs['Brick Width'].default_value = 1.8; br.inputs['Row Height'].default_value = 0.18; br.offset = 0.37; br.inputs['Bias'].default_value = 0.2
 br.inputs['Color1'].default_value = (0.36, 0.22, 0.13, 1); br.inputs['Color2'].default_value = (0.28, 0.16, 0.09, 1)
 br.inputs['Mortar'].default_value = (0.08, 0.05, 0.03, 1)
 L.new(mp.outputs['Vector'], br.inputs['Vector'])
-wv = n.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 3; wv.inputs['Distortion'].default_value = 6; wv.inputs['Detail'].default_value = 4
-L.new(mp.outputs['Vector'], wv.inputs['Vector'])
-mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.35
+mg = n.new('ShaderNodeMapping'); mg.inputs['Scale'].default_value = (1.5, 70, 1); L.new(tc.outputs['Object'], mg.inputs['Vector'])
+wv = n.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value = 1.0; wv.inputs['Detail'].default_value = 6
+L.new(mg.outputs['Vector'], wv.inputs['Vector'])  # fil du bois étiré dans le sens des lames
+mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.45
 L.new(br.outputs['Color'], mx.inputs['A']); L.new(wv.outputs['Color'], mx.inputs['B'])
 L.new(mx.outputs['Result'], ob.inputs['Base Color'])
 bmp = n.new('ShaderNodeBump'); bmp.inputs['Strength'].default_value = 0.15; bmp.invert = True
@@ -133,7 +134,7 @@ def scarf():
     sol = o.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.004
     smooth(o, 2)
     return o
-scarf()
+# (écharpe retirée : rendu peu crédible)
 
 # ---------------------------------------------------------------- portant de vêtements (mur du fond)
 RAIL_Y, RAIL_Z, R0, R1 = RY1 - 0.55, 1.75, 10.6, 13.3
@@ -146,39 +147,56 @@ for x in (R0, R1):
 palette = [(0.86, 0.80, 0.70), (0.55, 0.38, 0.24), (0.18, 0.10, 0.07), (0.33, 0.02, 0.04), (0.04, 0.035, 0.035),
            (0.74, 0.64, 0.50), (0.62, 0.50, 0.38), (0.30, 0.20, 0.14), (0.88, 0.85, 0.80), (0.45, 0.05, 0.07)]
 def garment(i, x, color):
-    length = 0.82 + 0.25 * noise.noise(Vector((i * 1.7, 0, 0))) + (0.25 if i % 4 == 1 else 0)
-    bm = bmesh.new(); nu, nv = 18, 26; rows = []
-    for j in range(nv + 1):
-        v = j / nv; row = []
-        half = 0.23 + 0.03 * v + (0.05 if v > 0.08 else -0.12 * (1 - v / 0.08))  # épaules puis tombé
-        for k in range(nu + 1):
-            u = k / nu
-            y = (u - 0.5) * 2 * half
-            fold = math.sin(u * math.pi * 6 + i) * 0.012 * v + noise.noise(Vector((u * 3, v * 3, i))) * 0.025 * v
-            row.append(bm.verts.new(((u - 0.5) * 0.06 + fold, y, RAIL_Z - 0.06 - v * length)))
-        rows.append(row)
-    for j in range(nv):
-        for k in range(nu):
-            bm.faces.new((rows[j][k], rows[j][k + 1], rows[j + 1][k + 1], rows[j + 1][k]))
+    """Vêtement sur cintre : corps en volume (section elliptique, plis) + deux manches qui tombent."""
+    L_ = 0.78 + 0.18 * noise.noise(Vector((i * 1.7, 0, 0))) + (0.28 if i % 4 == 1 else 0)
+    top = RAIL_Z - 0.07; seg = 28; rings = []
+    bm = bmesh.new()
+    for j in range(25):
+        v = j / 24
+        w = 0.07 + 0.16 * min(1, v / 0.07) if v < 0.07 else 0.225 - 0.02 * math.sin(v * math.pi) + 0.03 * v
+        d = 0.03 + 0.05 * min(1, v / 0.12) + 0.01 * math.sin(v * 3)
+        ring = []
+        for k in range(seg):
+            t = k / seg * math.pi * 2
+            fold = 1 + (0.05 * math.sin(t * 7 + i * 1.9) + 0.04 * noise.noise(Vector((t, v * 4, i)))) * v
+            ring.append(bm.verts.new((math.cos(t) * d * fold, math.sin(t) * w * fold, top - v * L_)))
+        rings.append(ring)
+    for j in range(len(rings) - 1):
+        for k in range(seg):
+            bm.faces.new((rings[j][k], rings[j][(k + 1) % seg], rings[j + 1][(k + 1) % seg], rings[j + 1][k]))
+    bm.faces.new(list(reversed(rings[0])))
+    # manches
+    for side in (-1, 1):
+        sl = []; SL = 0.62 * L_ / 0.9 if i % 3 else 0.35
+        for j in range(12):
+            v = j / 11; ring = []
+            cy = side * (0.215 + 0.03 * v); cz = top - 0.06 - v * SL; r = 0.045 + 0.012 * v
+            for k in range(16):
+                t = k / 16 * math.pi * 2
+                ring.append(bm.verts.new((math.cos(t) * r * 0.8 + 0.01, cy + math.sin(t) * r * 0.6, cz)))
+            sl.append(ring)
+        for j in range(len(sl) - 1):
+            for k in range(16):
+                bm.faces.new((sl[j][k], sl[j][(k + 1) % 16], sl[j + 1][(k + 1) % 16], sl[j + 1][k]))
     o = mesh_obj('vêtement', bm)
-    m, b = principled('tissu %d' % i, color, 0.85, **{'Sheen Weight': 0.6})
-    noise_bump(m, b, scale=260, strength=0.06, detail=2)
+    m, b = principled('tissu %d' % i, color, 0.88, **{'Sheen Weight': 0.7, 'Sheen Roughness': 0.4})
+    noise_bump(m, b, scale=300, strength=0.05, detail=2)
     o.data.materials.append(m)
-    sol = o.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.05; sol.offset = 0
     smooth(o, 1)
-    # cintre
-    o.location = (x, RAIL_Y, 0); o.rotation_euler = (0, 0, math.radians(10 * math.sin(i * 1.3)))
-    h = cylinder('cintre', 0.006, 0.42, (x, RAIL_Y, RAIL_Z - 0.06), brass); h.rotation_euler = (math.radians(90), 0, 0)
+    o.location = (x, RAIL_Y, 0); o.rotation_euler = (0, 0, math.radians(12 * math.sin(i * 1.3)))
+    # cintre (crochet + barre)
+    h = cylinder('cintre', 0.006, 0.42, (x, RAIL_Y, top + 0.01), brass); h.rotation_euler = (math.radians(90), 0, 0)
+    cylinder('crochet', 0.004, 0.07, (x, RAIL_Y, RAIL_Z - 0.03), brass)
     return o
 # vêtements suspendus perpendiculairement à la barre, comme sur un vrai portant
 for i in range(11):
-    x = R0 + 0.18 + i * 0.27
+    x = R0 + 0.2 + i * 0.25
     garment(i, x, palette[i % len(palette)])
 
 # ---------------------------------------------------------------- mur du fond : lettrage + miroir connecté
 y_wall = RY1 - 0.02
 text('FASHION', J('archivo-black.ttf'), 0.30, (10.75, y_wall, 2.45), brass, 0.012, spacing=1.05)
-text('Lab', J('allura.ttf'), 0.52, (12.05, y_wall - 0.01, 2.2), brass, 0.008)
+text('Lab', J('allura.ttf'), 0.6, (11.9, y_wall - 0.012, 2.12), brass, 0.008)
 text('03', J('archivo-black.ttf'), 0.16, (10.75, y_wall, 2.2), brass, 0.008)
 SW, SH = 2.3, 2.3 * 452 / 1052
 box('cadre écran', (SW + 0.08, 0.05, SH + 0.08), (16.6, RY1 - 0.03, 1.75), bezel, bevel=0.01)
