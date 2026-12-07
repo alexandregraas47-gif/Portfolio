@@ -84,8 +84,6 @@ PX, PY = 14.0, 2.2
 box('socle bas', (1.15, 1.15, 0.32), (PX, PY, 0.16), travertine, bevel=0.01)
 box('socle haut', (0.8, 0.8, 0.3), (PX, PY, 0.47), travertine, bevel=0.01)
 TOP = 0.62
-cylinder('pied', 0.16, 0.03, (PX, PY, TOP + 0.015), brass)
-cylinder('tige', 0.014, 0.62, (PX, PY, TOP + 0.31), brass)
 
 def dress_form():
     prof = [(0.00, .17, .13), (0.08, .176, .136), (0.18, .16, .122), (0.27, .137, .105), (0.36, .152, .116),
@@ -107,7 +105,7 @@ def dress_form():
     o.scale = (1.25, 1.25, 1.25); o.location = (PX, PY, TOP + 0.62); o.rotation_euler = (0, 0, math.radians(-35))
     m = o.modifiers.new('sub', 'SUBSURF'); m.levels = 2; m.render_levels = 2
     return o
-form = dress_form()
+# (mannequin de couture abandonné : peu crédible habillé par code)
 
 # veste de laine camel portée sur le mannequin : coque légèrement plus large que le buste + manches tombantes
 def jacket():
@@ -147,7 +145,6 @@ def jacket():
     sol = o.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.008
     m = o.modifiers.new('sub', 'SUBSURF'); m.levels = 2; m.render_levels = 2
     return o
-jacket()
 
 # écharpe de soie bordeaux posée sur l'épaule : ruban modélisé (devant -> épaule -> dos)
 def scarf():
@@ -175,6 +172,36 @@ def scarf():
     smooth(o, 2)
     return o
 # (écharpe retirée : rendu peu crédible)
+
+# ---------------------------------------------------------------- objet de la salle : pulls pliés + smartphone géant
+# (Fashion Lab = la garde-robe dans le téléphone)
+knit_cols = [(0.09, 0.004, 0.012), (0.30, 0.15, 0.06), (0.72, 0.64, 0.52), (0.06, 0.03, 0.018), (0.40, 0.24, 0.12)]
+def knit(color, i):
+    m, b = principled('maille %d' % i, color, 0.9, **{'Sheen Weight': 1.0, 'Sheen Roughness': 0.6})
+    nt = m.node_tree; tc_ = nt.nodes.new('ShaderNodeTexCoord'); wv_ = nt.nodes.new('ShaderNodeTexWave')
+    wv_.inputs['Scale'].default_value = 140; wv_.inputs['Distortion'].default_value = 0.6; wv_.bands_direction = 'X'
+    nt.links.new(tc_.outputs['Object'], wv_.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35
+    nt.links.new(wv_.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+SX, SY = PX - 0.17, PY + 0.12
+z = TOP
+for i, col in enumerate(knit_cols):
+    hgt = 0.085 + 0.012 * (i % 2)
+    o = box('pull plié', (0.5, 0.4, hgt), (SX + 0.012 * math.sin(i * 2.1), SY + 0.01 * math.cos(i * 1.7), z + hgt / 2), knit(col, i), bevel=0.03, segments=4)
+    o.rotation_euler = (0, 0, math.radians(4 * math.sin(i * 1.9)))
+    smooth(o, 1)
+    z += hgt - 0.004
+# smartphone géant posé debout, écran vers le visiteur
+cam_xy = Vector((9.3, -1.6)); ph = Vector((PX + 0.2, PY - 0.2))
+dvec = (cam_xy - ph).normalized(); ang = math.atan2(dvec.x, -dvec.y)
+titanium, _ = principled('titane', (0.08, 0.075, 0.07), 0.3, 1.0)
+PHW, PHH = 0.34, 0.34 * 896 / 420
+phone = box('téléphone', (PHW + 0.025, 0.022, PHH + 0.03), (ph.x, ph.y, TOP + (PHH + 0.03) / 2 + 0.02), titanium, bevel=0.022, segments=6)
+phone.rotation_euler = (math.radians(-8), 0, ang)
+scr = plane('écran téléphone', PHW, PHH, (0, -0.0115, 0), (math.radians(90), 0, 0), image_mat('appli mobile', J('phone.jpg'), emissive=1.6, rough=0.08))
+scr.parent = phone
+box('support', (0.12, 0.08, 0.02), (ph.x, ph.y - 0.04, TOP + 0.01), brass, bevel=0.004).rotation_euler = (0, 0, ang)
 
 # ---------------------------------------------------------------- portant de vêtements (mur du fond)
 RAIL_Y, RAIL_Z, R0, R1 = RY1 - 0.55, 1.75, 10.6, 13.3
@@ -244,7 +271,7 @@ plane('écran', SW, SH, (16.6, RY1 - 0.06, 1.75), (math.radians(90), 0, 0), imag
 
 # ---------------------------------------------------------------- lumières (chaudes, boutique)
 WARM = (1.0, 0.76, 0.52)
-spot('spot mannequin', (PX - 1.2, PY - 1.4, RH - 0.05), (PX, PY, TOP + 1.1), 850, WARM, angle=24, soft=0.08)
+spot('spot objet', (PX - 1.2, PY - 1.4, RH - 0.05), (PX, PY, TOP + 0.3), 480, WARM, angle=24, soft=0.08)
 spot('spot portant', ((R0 + R1) / 2, RAIL_Y - 2.0, RH - 0.05), ((R0 + R1) / 2, RAIL_Y, 1.2), 650, WARM, angle=42, soft=0.1)
 spot('spot lettrage', (11.7, RY1 - 1.3, RH - 0.05), (11.7, RY1, 2.45), 700, WARM, angle=30, soft=0.1)
 area('gorge', ((RX0 + RX1) / 2, RY1 - 0.4, RH - 0.2), ((RX0 + RX1) / 2, RY1, 2.0), 17, 400, WARM, size_y=0.12)
