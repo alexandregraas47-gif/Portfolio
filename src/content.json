@@ -1,5 +1,5 @@
 {
-  "_comment": "Contenu du site. Un projet = une entrée de 'projects' (ordre = étages, du haut vers le bas). images : noms des fichiers déposés dans raw/<slug>/ (voir README).",
+  "_comment": "Contenu du site. Un projet = une entrée de 'projects' (ordre = étages, du haut vers le bas). images : noms des fichiers déposés dans raw/<slug>/ (voir README). 'tower' = étages déjà construits dans Blender, dans l'ordre (focus = point d'intérêt horizontal 0–1, pour le cadrage sur téléphone).",
   "site": {
     "email": "",
     "linkedin": "",
@@ -187,5 +187,19 @@
   "contact": {
     "title": "Accueil",
     "tag": "Rez-de-chaussée"
-  }
+  },
+  "tower": [
+    {
+      "slug": "office",
+      "focus": 0.62
+    },
+    {
+      "slug": "duo",
+      "focus": 0.55
+    },
+    {
+      "slug": "fashion-lab",
+      "focus": 0.7
+    }
+  ]
 }

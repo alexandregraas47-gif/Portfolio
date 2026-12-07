@@ -8,15 +8,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/prepare-images.mjs",
-    "textures": "node scripts/make-textures.mjs"
+    "textures": "node scripts/make-textures.mjs",
+    "frames": "node scripts/build-frames.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
-    "@fontsource/instrument-serif": "^5.3.0",
-    "@pmndrs/assets": "^1.7.0",
-    "three": "^0.187.0",
-    "three-gpu-pathtracer": "^0.0.28",
-    "three-mesh-bvh": "^0.10.0"
+    "@fontsource/instrument-serif": "^5.3.0"
   },
   "devDependencies": {
     "sharp": "^0.35.5",

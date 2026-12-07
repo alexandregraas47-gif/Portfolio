@@ -16,6 +16,8 @@ def args(extra=None):
     ap.add_argument('--w', type=int, default=1600)
     ap.add_argument('--h', type=int, default=900)
     ap.add_argument('--samples', type=int, default=128)
+    ap.add_argument('--seq', type=int, default=0, help='nombre d\'images : avancée depuis la porte de l\'ascenseur')
+    ap.add_argument('--frames', default='', help='sous-ensemble a-b à rendre (reprise)')
     if extra: extra(ap)
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
@@ -160,13 +162,45 @@ def camera(loc, target, lens=35, fstop=2.4, focus=None):
     co = link(C.objects.new('cam', cam)); co.location = loc
     co.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     cam.dof.focus_distance = (Vector(focus or target) - Vector(loc)).length
-    sc.camera = co; return co
+    sc.camera = co
+    CAM.update(loc=Vector(loc), target=Vector(target), focus=Vector(focus or target))
+    return co
+
+CAM = {}
+
+
+def _ease(t):
+    return t * t * (3 - 2 * t)
+
+
+def sequence(a, start=None, start_target=None):
+    """Avancée de caméra : de la porte de l'ascenseur (dans le mur x = RX0) jusqu'au point de vue de la salle.
+    Une image JPEG par étape dans le dossier a.out."""
+    sc = bpy.context.scene; co = sc.camera; cam = co.data
+    p0 = Vector(start or (RX0 + 0.45, 0.0, 1.58)); t0 = Vector(start_target or (RX0 + 12.0, 0.6, 1.45))
+    p1, t1, f1 = CAM['loc'], CAM['target'], CAM['focus']
+    n = a.seq
+    lo, hi = 1, n
+    if a.frames:
+        lo, hi = (int(v) for v in a.frames.split('-'))
+    os.makedirs(a.out, exist_ok=True)
+    for i in range(lo, hi + 1):
+        t = _ease((i - 1) / max(1, n - 1))
+        loc = p0.lerp(p1, t); tgt = t0.lerp(t1, t)
+        co.location = loc
+        co.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+        cam.dof.focus_distance = max(1.0, (f1 - loc).length)
+        sc.render.filepath = os.path.join(a.out, '%03d.jpg' % i)
+        bpy.ops.render.render(write_still=True)
+        print('IMAGE', i, '/', n, flush=True)
 
 
 def render(a, look='AgX - Medium High Contrast', exposure=0.0):
     sc = bpy.context.scene
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.h; r.resolution_percentage = 100
     r.image_settings.file_format = 'PNG'; r.filepath = a.out
+    if getattr(a, 'seq', 0):
+        r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
     cy = sc.cycles; cy.device = 'CPU'; cy.samples = a.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
     cy.use_denoising = True
     try: cy.denoiser = 'OPENIMAGEDENOISE'
@@ -177,5 +211,9 @@ def render(a, look='AgX - Medium High Contrast', exposure=0.0):
         sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = look
     except Exception as ex: print('look:', ex)
     sc.view_settings.exposure = exposure
-    bpy.ops.render.render(write_still=True)
+    if getattr(a, 'seq', 0):
+        sc.render.use_persistent_data = True   # la scène reste chargée d'une image à l'autre
+        sequence(a)
+    else:
+        bpy.ops.render.render(write_still=True)
     print('RENDU OK ->', a.out)
