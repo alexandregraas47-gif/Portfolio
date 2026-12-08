@@ -20,6 +20,12 @@
       "count": 36,
       "focus": 0.62,
       "panel": "l"
+    },
+    {
+      "slug": "ksi-meridian",
+      "count": 36,
+      "focus": 0.45,
+      "panel": "r"
     }
   ]
 }
