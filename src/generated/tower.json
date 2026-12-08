@@ -26,6 +26,12 @@
       "count": 36,
       "focus": 0.45,
       "panel": "r"
+    },
+    {
+      "slug": "globalcareer",
+      "count": 36,
+      "focus": 0.6,
+      "panel": "l"
     }
   ]
 }
