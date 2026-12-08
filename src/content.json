@@ -120,19 +120,20 @@
       "images": []
     },
     {
-      "slug": "celestia-airways",
+      "slug": "ksi-meridian",
       "n": "07",
-      "tag": "Entrepreneuriat · Compagnie fictive",
-      "title": "Celestia Airways",
-      "bg": "#F3E2B3",
+      "tag": "Projet personnel · Création de marque",
+      "title": "KSI × Meridian",
+      "bg": "#0B1A4A",
       "exhibit": "plane",
-      "text": "Une compagnie aérienne haut de gamme fictive, avec son hub à Los Angeles, et deux sites web créés pour l'incarner.",
+      "text": "Un groupe de luxe imaginé de A à Z. KSI Airlines, compagnie « hyper-premium » : quatre classes, sept avions, 32 hubs et son programme de fidélité KSI Horizon. Meridian Hospitality Group : cinq marques d'hôtels installées dans chaque hub KSI. Deux identités, bleu nuit et émeraude, reliées par l'or, et deux sites web en neuf langues.",
       "role": "",
       "team": [],
       "chips": [
-        "Branding",
-        "Sites web",
-        "Wix"
+        "Projet personnel",
+        "Architecture de marque",
+        "Identité visuelle",
+        "Sites web"
       ],
       "images": []
     },
@@ -202,6 +203,11 @@
       "slug": "fashion-lab",
       "focus": 0.62,
       "panel": "l"
+    },
+    {
+      "slug": "ksi-meridian",
+      "focus": 0.45,
+      "panel": "r"
     }
   ]
 }
