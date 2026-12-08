@@ -1,12 +1,11 @@
 """
 Étage · GlobalCareer — projet personnel : la recherche d'emploi international transformée en voyage.
 
-Un salon d'aviation premium à l'heure bleue (bleu nuit, noir, champagne) :
-- au centre, le globe lumineux sur son socle, avec les trajectoires champagne entre Berlin et les destinations
-  et un petit avion en vol (le globe et le vol sont le cœur de l'interface) ;
-- au mur du fond, le grand écran : la vraie interface (vol Berlin → Japon) et le tableau des départs à palettes
-  (veille 09:00 / 17:00) ;
-- à droite, deux sièges premium dont les écrans de dossier affichent l'accueil de GlobalCareer, façon IFE.
+Un showroom produit, esprit keynote (bleu nuit, champagne) :
+- au mur, le nom et la promesse « From career search to career journey » ;
+- au centre, le globe lumineux sur sa colonne, trajectoires champagne au départ de Berlin et petit avion en vol ;
+- à droite, l'appli en grand (page Japon) et une table de présentation : laptop (vol Berlin → Japon),
+  tablette (offres) et téléphone (accueil), avec de vraies captures de l'interface sur données de démonstration.
 
 Usage :  python blender/globalcareer.py -- --in <assets> --out <image.png> [--w --h --samples --seq]
 """
@@ -19,8 +18,8 @@ sc = reset()
 J = lambda f: os.path.join(a.inp, f)
 
 # ---------------------------------------------------------------- matières
-wall, wb = principled('enduit bleu nuit', (0.008, 0.012, 0.03), 0.75)
-noise_bump(wall, wb, scale=9, strength=0.06, color_mix=((0.006, 0.009, 0.024), (0.012, 0.018, 0.042)))
+wall, wb = principled('enduit bleu nuit', (0.014, 0.022, 0.055), 0.75)
+noise_bump(wall, wb, scale=9, strength=0.06, color_mix=((0.011, 0.018, 0.045), (0.02, 0.03, 0.07)))
 floor, fb = principled('pierre noire polie', (0.012, 0.012, 0.015), 0.12, **{'Coat Weight': 0.8, 'Coat Roughness': 0.04})
 noise_bump(floor, fb, scale=2.5, strength=0.01, color_mix=((0.008, 0.008, 0.01), (0.022, 0.022, 0.026)))
 ceiling, _ = principled('plafond', (0.02, 0.022, 0.03), 0.9)
@@ -48,26 +47,22 @@ box('mur est', (0.2, RY1 - RY0, RH), (RX1 + 0.1, 0, RH / 2), wall)
 for y in (-1.0, 2.0, 5.0):
     box('gorge', (RX1 - RX0 - 1.0, 0.05, 0.012), ((RX0 + RX1) / 2, y, RH - 0.01), strip)
 box('plinthe', (RX1 - RX0, 0.02, 0.012), ((RX0 + RX1) / 2, RY1 - 0.02, 0.04), strip)
-# lames verticales champagne de part et d'autre de l'écran
-for x in (9.25, 13.95):
-    box('lame', (0.03, 0.02, 3.2), (x, RY1 - 0.01, 2.0), strip)
-
-# ---------------------------------------------------------------- mur du fond : la vraie interface + tableau des départs
+# ---------------------------------------------------------------- mur du fond : le nom, la promesse, et l'appli en grand
 def screen(img, x, z, w, glow_k=1.2):
     im = C.images.load(J(img)); h = w * im.size[1] / im.size[0]
     box('cadre', (w + 0.05, 0.05, h + 0.05), (x, RY1 - 0.03, z), bezel, bevel=0.008)
     plane('écran ' + img, w, h, (x, RY1 - 0.06, z), (math.radians(90), 0, 0), image_mat(img, J(img), emissive=glow_k, rough=0.1))
     return h
-SX = 11.6
-h = screen('ui_flight.jpg', SX, 2.05, 4.1, 1.25)
-text('GlobalCareer.', J('Inter-SemiBold.otf'), 0.34, (SX, RY1 - 0.05, 2.05 + h / 2 + 0.3), white_txt, extrude=0.004, align='CENTER')
-text('FROM CAREER SEARCH TO CAREER JOURNEY', J('Inter-Medium.otf'), 0.085, (SX, RY1 - 0.05, 2.05 + h / 2 + 0.14), champ_txt,
+SX = 18.4
+h = screen('ui_offers.jpg', SX, 2.4, 4.2, 1.2)
+TX = 12.5
+text('GlobalCareer.', J('Inter-SemiBold.otf'), 0.62, (TX, RY1 - 0.05, 2.55), white_txt, extrude=0.004, align='CENTER')
+text('FROM CAREER SEARCH TO CAREER JOURNEY', J('Inter-Medium.otf'), 0.12, (TX, RY1 - 0.05, 2.15), champ_txt,
      extrude=0.002, spacing=1.25, align='CENTER')
-screen('board.png', 18.0, 2.7, 2.9, 1.9)
-box('auvent tableau', (3.05, 0.25, 0.05), (18.0, RY1 - 0.13, 2.7 + 0.8), champ, bevel=0.008)
+box('filet', (2.4, 0.01, 0.006), (TX, RY1 - 0.02, 1.95), strip)
 
 # ---------------------------------------------------------------- le globe
-GX, GY, GZ, R = 13.4, 2.1, 1.55, 0.58
+GX, GY, GZ, R = 13.25, 1.7, 1.45, 0.56
 root = bpy.data.objects.new('globe', None); link(root)
 
 def ll(lat, lon, r=1.0):
@@ -130,10 +125,10 @@ spin.parent = root; spin.rotation_euler = (0, 0, math.radians(-50))
 bpy.ops.mesh.primitive_torus_add(major_radius=R + 0.075, minor_radius=0.009, major_segments=128, minor_segments=12)
 mer = bpy.context.active_object; mer.data.materials.append(champ)
 mer.location = (0, 0, 0); mer.parent = root; mer.rotation_euler = (0, math.radians(90), 0)
-cylinder('pied', 0.018, GZ - R - 0.075 - 0.84, (GX, GY, 0.84 + (GZ - R - 0.075 - 0.84) / 2), champ)
-cylinder('socle', 0.42, 0.8, (GX, GY, 0.4), stone, segs=96)
-cylinder('bague', 0.425, 0.025, (GX, GY, 0.81), champ, segs=96)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.006, location=(GX, GY, 0.006)); bpy.context.active_object.data.materials.append(emission('anneau', (1.0, 0.84, 0.64), 2.0))
+cylinder('colonne', 0.03, GZ - R - 0.075 - 0.05, (GX, GY, 0.05 + (GZ - R - 0.075 - 0.05) / 2), champ)
+cylinder('base', 0.34, 0.05, (GX, GY, 0.025), stone, segs=96)
+cylinder('bague base', 0.345, 0.008, (GX, GY, 0.05), champ, segs=96)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.5, minor_radius=0.005, location=(GX, GY, 0.004)); bpy.context.active_object.data.materials.append(emission('anneau', (1.0, 0.84, 0.64), 1.5))
 
 # ---------------------------------------------------------------- petit avion en vol au-dessus du globe
 def aircraft(cx, cy, cz, s=0.25, yaw=0, pitch=8, roll=-12):
@@ -165,39 +160,51 @@ def aircraft(cx, cy, cz, s=0.25, yaw=0, pitch=8, roll=-12):
     for o in parts: o.parent = r_
     r_.scale = (s, s, s); r_.location = (cx, cy, cz)
     r_.rotation_euler = (math.radians(roll), math.radians(-pitch), math.radians(yaw))
-aircraft(GX + 0.25, GY - 0.35, GZ + 0.72, s=0.17, yaw=160)
+aircraft(GX - 0.5, GY - 0.25, GZ + 0.62, s=0.16, yaw=25)
 
-# ---------------------------------------------------------------- deux sièges premium, écrans de dossier façon IFE (accueil GlobalCareer)
-def seat(x, y):
-    """Siège tourné vers le mur du fond (+Y) : on voit son dos et l'écran encastré."""
-    parts = [box('coque', (0.78, 0.95, 0.45), (0, 0.05, 0.225), shell, bevel=0.05, segments=4),
-             box('assise', (0.6, 0.62, 0.14), (0, 0.12, 0.52), leather, bevel=0.05, segments=5),
-             box('dossier', (0.62, 0.2, 0.9), (0, -0.22, 0.98), leather, bevel=0.07, segments=5),
-             box('dos coque', (0.74, 0.12, 1.08), (0, -0.33, 0.98), shell, bevel=0.05, segments=4),
-             box('appui-tête', (0.36, 0.14, 0.2), (0, -0.2, 1.5), leather, bevel=0.06, segments=5)]
-    for sx in (-1, 1):
-        parts.append(box('accoudoir', (0.1, 0.7, 0.12), (sx * 0.36, 0.08, 0.66), shell, bevel=0.03))
-        parts.append(box('filet accoudoir', (0.012, 0.7, 0.012), (sx * 0.41, 0.08, 0.72), champ))
-    parts.append(box('cadre écran', (0.5, 0.012, 0.31), (0, -0.396, 1.12), bezel, bevel=0.004))
-    parts.append(plane('IFE', 0.47, 0.264, (0, -0.403, 1.12), (math.radians(90), 0, 0),
-                       image_mat('IFE', J('ui_home.jpg'), emissive=1.6, rough=0.1)))
-    r_ = bpy.data.objects.new('siège', None); link(r_)
-    for o in parts: o.parent = r_
-    r_.location = (x, y, 0); r_.rotation_euler = (0, 0, math.radians(-43))
-seat(16.5, 4.0)
-seat(17.65, 4.35)
+# ---------------------------------------------------------------- la table de présentation : laptop, tablette, téléphone (vraies captures)
+alu, _ = principled('aluminium sidéral', (0.16, 0.17, 0.19), 0.3, 1.0)
+glass_black, _ = principled('verre noir', (0.004, 0.004, 0.005), 0.05)
+TBX, TBY, K = 14.35, 0.8, 1.3          # K : appareils à l'échelle « vitrine »
+yaw = math.atan2(-2.2 - TBY, 11.0 - TBX) + math.pi / 2
+tab = bpy.data.objects.new('table', None); link(tab); tab.location = (TBX, TBY, 0); tab.rotation_euler = (0, 0, yaw)
+def P(o): o.parent = tab; return o
+P(box('plateau', (1.5, 0.72, 0.05), (0, 0, 0.875), stone, bevel=0.01))
+P(box('chant champagne', (1.505, 0.725, 0.012), (0, 0, 0.85), champ, bevel=0.004))
+for x in (-0.6, 0.6): P(box('pied', (0.06, 0.6, 0.85), (x, 0, 0.425), stone, bevel=0.01))
+TOP = 0.9
+def device(name, img, x, w, h, z0, tilt, depth=0.007, frame_m=0.008, mat=alu):
+    hinge = P(bpy.data.objects.new(name, None)); link(hinge)
+    hinge.location = (x, 0.05, z0); hinge.rotation_euler = (math.radians(-tilt), 0, 0)
+    for o in (box(name + ' coque', (w + 2 * frame_m, depth, h + 2 * frame_m), (0, 0, h / 2 + frame_m), mat, bevel=0.004),
+              box(name + ' verre', (w + 2 * frame_m - 0.002, 0.001, h + 2 * frame_m - 0.002), (0, -depth / 2 - 0.0005, h / 2 + frame_m), glass_black),
+              plane(name + ' écran', w, h, (0, -depth / 2 - 0.0012, h / 2 + frame_m), (math.radians(90), 0, 0), image_mat(name, J(img), emissive=1.3, rough=0.08))):
+        o.parent = hinge
+    return hinge
+# laptop : base + écran incliné
+lw_, lh_ = 0.33 * K, 0.33 * K * 9 / 16
+P(box('laptop base', (lw_ + 0.02, 0.24 * K, 0.012), (-0.42, -0.06, TOP + 0.006), alu, bevel=0.004))
+device('laptop', 'ui_flight.jpg', -0.42, lw_, lh_, TOP + 0.012, 14, depth=0.006, frame_m=0.01)
+# tablette sur son support
+tw_, th_ = 0.24 * K, 0.24 * K / 1.439
+P(box('support tablette', (0.12, 0.12, 0.012), (0.18, 0.06, TOP + 0.006), champ, bevel=0.003))
+device('tablette', 'ui_offers.jpg', 0.18, tw_, th_, TOP + 0.03, 18)
+# téléphone sur son support
+pw_, ph_ = 0.068 * K, 0.068 * K * 932 / 430
+P(box('support téléphone', (0.07, 0.07, 0.01), (0.56, 0.05, TOP + 0.005), champ, bevel=0.003))
+device('téléphone', 'ui_phone.jpg', 0.56, pw_, ph_, TOP + 0.02, 12, depth=0.008, frame_m=0.004)
 
 # ---------------------------------------------------------------- lumières (heure bleue)
 CHAMP = (1.0, 0.84, 0.66); BLUE = (0.55, 0.68, 1.0)
 spot('globe', (GX - 1.2, GY - 1.6, RH - 0.05), (GX, GY, GZ), 520, CHAMP, angle=24, soft=0.1)
-spot('écran', (SX, RY1 - 2.2, RH - 0.05), (SX, RY1, 2.0), 160, BLUE, angle=50, soft=0.1)
-spot('sièges', (16.4, 2.2, RH - 0.05), (17.0, 4.2, 0.9), 380, CHAMP, angle=40, soft=0.1)
-area('lumière douce', (11.0, -2.5, 3.6), (15, 2, 1), 3, 260, BLUE)
+spot('nom', (TX, RY1 - 2.0, RH - 0.05), (TX, RY1, 2.4), 200, CHAMP, angle=45, soft=0.1)
+spot('table', (TBX - 0.3, TBY - 0.9, RH - 0.05), (TBX, TBY, 0.95), 300, (1.0, 0.95, 0.9), angle=34, soft=0.15)
+area('lumière douce', (11.0, -2.5, 3.6), (15, 2, 1), 3, 380, BLUE)
 for x in (10.5, 15.5, 19.5):
     spot('lavage mur', (x, RY1 - 0.6, RH - 0.05), (x, RY1, 0.5), 260, BLUE if x < 15 else CHAMP, angle=55, soft=0.2)
 area('remplissage chaud', (16.5, -1.0, 3.8), (16, 3, 1), 2.5, 90, CHAMP)
 world_hdri(J('studio.exr'), 0.05)
 haze(0.005)
 
-camera((11.0, -2.2, 1.55), (14.3, 6.0, 1.65), lens=28, fstop=2.8, focus=(GX, GY, GZ))
+camera((11.0, -2.2, 1.55), (16.2, 6.0, 1.45), lens=28, fstop=2.8, focus=(GX, GY, GZ))
 render(a)
