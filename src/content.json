@@ -183,6 +183,25 @@
         "Accueil du public"
       ],
       "images": []
+    },
+    {
+      "slug": "globalcareer",
+      "n": "11",
+      "tag": "Projet personnel · Innovation digitale & IA",
+      "title": "GlobalCareer",
+      "bg": "#070B13",
+      "exhibit": "globe",
+      "text": "Chercher un stage à l'international, c'est des offres éparpillées, des visas flous et des CV à réécrire sans fin. GlobalCareer en fait un voyage : une veille automatique deux fois par jour, un globe interactif où chaque offre devient une destination, une interface inspirée des écrans de bord en avion, et un Application Studio avec Gemini qui analyse l'offre, adapte le CV et la lettre puis contrôle les exagérations. Aucune candidature n'est envoyée sans moi. Au 4 décembre 2026 : 155 pistes détectées (pas encore toutes vérifiées). Prototype fonctionnel, développé avec l'aide de l'IA.",
+      "role": "Concept, product management, direction artistique, UX/UI, pilotage du développement assisté par IA",
+      "team": [],
+      "chips": [
+        "Projet personnel",
+        "Product management",
+        "IA & automatisation",
+        "UX/UI",
+        "Gamification"
+      ],
+      "images": []
     }
   ],
   "contact": {
@@ -207,6 +226,11 @@
     {
       "slug": "ksi-meridian",
       "focus": 0.45,
+      "panel": "r"
+    },
+    {
+      "slug": "globalcareer",
+      "focus": 0.5,
       "panel": "r"
     }
   ]
