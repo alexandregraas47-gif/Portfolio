@@ -31,7 +31,7 @@ noise_bump(carpet, cpb, scale=500, strength=0.25, detail=2)
 marble, mb = principled('marbre crème', (0.75, 0.70, 0.62), 0.15, **{'Coat Weight': 0.6, 'Coat Roughness': 0.05})
 noise_bump(marble, mb, scale=3, strength=0.02, color_mix=((0.62, 0.56, 0.48), (0.85, 0.80, 0.72)))
 white_paint, _ = principled('peinture avion', (0.9, 0.9, 0.92), 0.15, **{'Coat Weight': 1.0, 'Coat Roughness': 0.03})
-navy_paint, _ = principled('livrée bleu nuit', (0.012, 0.025, 0.09), 0.2, **{'Coat Weight': 1.0})
+navy_paint, _ = principled('livrée bleu nuit', (0.015, 0.03, 0.1), 0.12, 0.3, **{'Coat Weight': 1.0, 'Coat Roughness': 0.03})
 leather, lb = principled('cuir cognac', (0.32, 0.13, 0.05), 0.45, **{'Coat Weight': 0.2})
 noise_bump(leather, lb, scale=150, strength=0.06, detail=3)
 velvet, _ = principled('velours émeraude', (0.01, 0.12, 0.07), 0.8, **{'Sheen Weight': 1.0, 'Sheen Roughness': 0.5})
@@ -68,13 +68,38 @@ def screen(x, img, z=2.0, w=2.1):
     h = w * 800 / 1280
     box('cadre', (w + 0.06, 0.05, h + 0.06), (x, RY1 - 0.03, z), bezel, bevel=0.008)
     plane('écran', w, h, (x, RY1 - 0.06, z), (math.radians(90), 0, 0), image_mat('site ' + img, J(img), emissive=1.3, rough=0.12))
-screen(12.4, 'ksi.jpg')
-screen(18.1, 'meridian.jpg')
+def frame(img, x, y, z, w, wall='back', border=0.035):
+    """Tirage encadré (cadre doré fin, passe-partout crème) accroché au mur du fond ou au mur est."""
+    im = C.images.load(J(img)); h = w * im.size[1] / im.size[0]
+    mat = image_mat('tirage ' + img, J(img), rough=0.35)
+    if wall == 'back':
+        box('cadre', (w + 2 * border + 0.08, 0.04, h + 2 * border + 0.08), (x, RY1 - 0.02, z), gold, bevel=0.006)
+        box('passe-partout', (w + 0.08, 0.042, h + 0.08), (x, RY1 - 0.025, z), principled('passe', (0.85, 0.82, 0.76), 0.8)[0])
+        plane('tirage', w, h, (x, RY1 - 0.05, z), (math.radians(90), 0, 0), mat)
+        area('lampe tableau', (x, RY1 - 0.45, z + h / 2 + 0.25), (x, RY1, z), w * 0.6, 40 * w, (1.0, 0.88, 0.72), size_y=0.08)
+    else:  # mur est (x = RX1), face au visiteur (-X)
+        box('cadre', (0.04, w + 2 * border + 0.08, h + 2 * border + 0.08), (RX1 - 0.02, y, z), gold, bevel=0.006)
+        box('passe-partout', (0.042, w + 0.08, h + 0.08), (RX1 - 0.025, y, z), principled('passe', (0.85, 0.82, 0.76), 0.8)[0])
+        plane('tirage', w, h, (RX1 - 0.05, y, z), (math.radians(90), 0, math.radians(-90)), mat)
+        area('lampe tableau', (RX1 - 0.45, y, z + h / 2 + 0.25), (RX1, y, z), w * 0.6, 40 * w, (1.0, 0.88, 0.72), size_y=0.08)
+    return h
+
+# --- KSI : l'avion, les cabines, le lounge, le service à bord
+frame('p_sovereign.jpg', 12.75, 0, 2.62, 2.3)
+frame('p_residence.jpg', 11.15, 0, 1.38, 0.95)
+frame('p_executive.jpg', 12.75, 0, 1.38, 0.95)
+frame('p_lounge.jpg', 14.25, 0, 1.38, 0.95)
+frame('p_dome.jpg', 10.35, 0, 2.62, 0.95)
+# --- Meridian : le lobby, le palace, les Maldives, Accor
+frame('p_mer_home3.jpg', 18.1, 0, 2.25, 2.45)
+frame('p_mer_home1.jpg', 0, 4.1, 2.4, 1.6, wall='east')
+frame('p_mer_brand2.jpg', 0, 1.6, 2.4, 1.6, wall='east')
+frame('p_accor.jpg', 0, -0.9, 2.4, 1.6, wall='east')
 serif, serif_i = J('playfair-normal.ttf'), J('playfair-italic.ttf')
-text('KSI AIRLINES', serif, 0.2, (11.35, RY1 - 0.03, 3.15), gold, 0.006, spacing=1.25)
-text('Beyond First Class', serif_i, 0.13, (11.35, RY1 - 0.03, 2.9), gold, 0.004)
-text('MERIDIAN', serif, 0.2, (17.2, RY1 - 0.03, 3.15), gold, 0.006, spacing=1.25)
-text('Where the world’s finest journeys end', serif_i, 0.1, (17.2, RY1 - 0.03, 2.92), gold, 0.004)
+text('KSI AIRLINES', serif, 0.2, (11.6, RY1 - 0.03, 3.72), gold, 0.006, spacing=1.25)
+text('Beyond First Class', serif_i, 0.12, (14.15, RY1 - 0.03, 3.74), gold, 0.004)
+text('MERIDIAN', serif, 0.26, (16.95, RY1 - 0.03, 3.6), gold, 0.008, spacing=1.25)
+text('Where the world’s finest journeys end', serif_i, 0.11, (16.95, RY1 - 0.03, 3.38), gold, 0.004)
 
 # ---------------------------------------------------------------- côté KSI : maquette d'avion sur socle
 PX, PY = 13.3, 2.4
@@ -91,7 +116,7 @@ def aircraft(cx, cy, cz, s=0.55, yaw=-35):
     for j in range(len(rings) - 1):
         for i in range(seg):
             bm.faces.new((rings[j][i], rings[j][(i + 1) % seg], rings[j + 1][(i + 1) % seg], rings[j + 1][i]))
-    f = add(mesh_obj('fuselage', bm)); f.data.materials.append(white_paint); smooth(f, 2)
+    f = add(mesh_obj('fuselage', bm)); f.data.materials.append(navy_paint); smooth(f, 2)
     # filet doré (cheatline) et ventre bleu nuit
     add(box('cheatline', (1.5, 0.225, 0.012), (-0.05, 0, 0.02), gold))
     # ailes en flèche
@@ -99,11 +124,11 @@ def aircraft(cx, cy, cz, s=0.55, yaw=-35):
         bm = bmesh.new()
         v = [bm.verts.new(p) for p in [(0.15, sy * 0.1, -0.03), (-0.2, sy * 0.1, -0.03), (-0.45, sy * 0.95, 0.03), (-0.33, sy * 0.95, 0.03)]]
         bm.faces.new(v if sy > 0 else list(reversed(v)))
-        w = add(mesh_obj('aile', bm)); w.data.materials.append(white_paint)
+        w = add(mesh_obj('aile', bm)); w.data.materials.append(principled('aile', (0.55, 0.56, 0.6), 0.3, 0.6)[0])
         sol = w.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.025
-        e = add(cylinder('réacteur', 0.045, 0.22, (0.0, sy * 0.4, -0.09), navy_paint)); e.rotation_euler = (0, math.radians(90), 0)
+        e = add(cylinder('réacteur', 0.045, 0.22, (0.0, sy * 0.4, -0.09), gold)); e.rotation_euler = (0, math.radians(90), 0)
         h = add(box('stabilisateur', (0.16, 0.3, 0.012), (0.86, sy * 0.17, 0.06), white_paint)); h.rotation_euler = (0, 0, sy * math.radians(-25))
-    fin = add(box('dérive', (0.3, 0.012, 0.32), (0.85, 0, 0.24), navy_paint)); fin.rotation_euler = (0, math.radians(-30), 0)
+    fin = add(box('dérive', (0.3, 0.012, 0.32), (0.85, 0, 0.24), gold)); fin.rotation_euler = (0, math.radians(-30), 0)
     add(box('filet dérive', (0.08, 0.014, 0.3), (0.83, 0, 0.24), gold)).rotation_euler = (0, math.radians(-30), 0)
     root = bpy.data.objects.new('avion', None); link(root)
     for o in parts: o.parent = root
@@ -121,11 +146,56 @@ def lounge_chair(x, y, rot):
     root = bpy.data.objects.new('fauteuil', None); link(root)
     for o in parts: o.parent = root
     root.location = (x, y, 0); root.rotation_euler = (0, 0, rot)
-lounge_chair(11.3, 4.6, math.radians(-110))
-lounge_chair(13.3, 4.75, math.radians(-75))
-cylinder('guéridon', 0.26, 0.03, (12.35, 4.95, 0.52), stone)
-cylinder('pied guéridon', 0.03, 0.5, (12.35, 4.95, 0.26), gold)
-cylinder('verre', 0.035, 0.1, (12.4, 4.9, 0.585), crystal)
+cream, cr_ = principled('cuir crème', (0.78, 0.70, 0.58), 0.4, **{'Coat Weight': 0.25})
+noise_bump(cream, cr_, scale=150, strength=0.05, detail=3)
+walnut, wn_ = principled('noyer', (0.17, 0.09, 0.045), 0.3, **{'Coat Weight': 0.5})
+def residence_seat(x, y, rot):
+    """Le fauteuil The Residence : coque en noyer, assise et dossier en cuir crème, console avec lampe dorée."""
+    parts = [box('coque', (0.95, 0.9, 0.42), (0, 0, 0.21), walnut, bevel=0.05, segments=4),
+             box('assise', (0.72, 0.62, 0.16), (-0.03, 0, 0.5), cream, bevel=0.06, segments=5),
+             box('dossier', (0.2, 0.62, 0.85), (0.3, 0, 0.92), cream, bevel=0.08, segments=5),
+             box('appui-tête', (0.16, 0.36, 0.2), (0.34, 0, 1.42), cream, bevel=0.07, segments=5),
+             box('console', (0.9, 0.22, 0.62), (0.0, 0.56, 0.31), walnut, bevel=0.03),
+             box('plateau console', (0.9, 0.24, 0.02), (0.0, 0.56, 0.63), gold)]
+    for sy in (-1,):
+        parts.append(box('accoudoir', (0.72, 0.12, 0.18), (-0.03, sy * 0.38, 0.66), cream, bevel=0.05, segments=4))
+    lamp = cylinder('lampe', 0.05, 0.22, (0.25, 0.56, 0.75), gold, r2=0.08); parts.append(lamp)
+    root = bpy.data.objects.new('residence', None); link(root)
+    for o in parts: o.parent = root
+    root.location = (x, y, 0); root.rotation_euler = (0, 0, rot)
+    pl = C.lights.new('lampe residence', 'POINT'); pl.energy = 12; pl.color = (1.0, 0.8, 0.55); pl.shadow_soft_size = 0.05
+    lo = link(C.objects.new('lampe residence', pl)); lo.parent = root; lo.location = (0.25, 0.56, 0.82)
+residence_seat(11.55, 4.45, math.radians(71))
+lounge_chair(13.85, 4.8, math.radians(-75))
+# guéridon : champagne, flûtes, cloche de service dorée (le service à bord du site)
+TX, TY = 12.55, 4.75
+cylinder('guéridon', 0.3, 0.03, (TX, TY, 0.62), stone)
+cylinder('pied guéridon', 0.03, 0.6, (TX, TY, 0.31), gold)
+bottle_glass, _ = principled('verre bouteille', (0.02, 0.08, 0.04), 0.05, **{'Transmission Weight': 0.6, 'IOR': 1.5})
+cylinder('bouteille', 0.045, 0.24, (TX - 0.12, TY + 0.05, 0.755), bottle_glass)
+cylinder('col', 0.017, 0.1, (TX - 0.12, TY + 0.05, 0.92), bottle_glass, r2=0.012)
+cylinder('capsule or', 0.02, 0.06, (TX - 0.12, TY + 0.05, 0.95), gold)
+for dx, dy in ((0.06, -0.1), (0.13, -0.02)):
+    cylinder('flûte', 0.026, 0.16, (TX + dx, TY + dy, 0.79), crystal, r2=0.02)
+    cylinder('pied flûte', 0.003, 0.08, (TX + dx, TY + dy, 0.675), crystal)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(TX + 0.05, TY + 0.15, 0.64))
+dome = bpy.context.active_object; dome.scale = (1, 1, 0.8); dome.data.materials.append(gold); smooth(dome, 1)
+cylinder('plat', 0.16, 0.01, (TX + 0.05, TY + 0.15, 0.64), gold)
+# vitrine du partenariat FC Barcelona × KSI : le maillot sous verre, sur un pied laiton, face au visiteur
+VX, VY = 10.45, 1.05
+yaw = math.atan2(-(VX - 9.2), (VY + 1.6))
+im = C.images.load(J('p_barca_maillot.jpg')); VW = 0.6; VH = VW * im.size[1] / im.size[0]
+root = bpy.data.objects.new('vitrine barça', None); link(root); root.location = (VX, VY, 0); root.rotation_euler = (0, 0, yaw)
+for o in [box('caisson', (VW + 0.12, 0.1, VH + 0.12), (0, 0, 1.25), gold, bevel=0.01),
+          box('fond', (VW + 0.02, 0.102, VH + 0.02), (0, 0.0, 1.25), navy),
+          box('pied vitrine', (0.06, 0.06, 0.75), (0, 0.05, 0.38), gold),
+          box('base vitrine', (0.5, 0.35, 0.04), (0, 0.05, 0.02), gold, bevel=0.01)]:
+    o.parent = root
+mai = plane('maillot', VW, VH, (0, -0.052, 1.25), (math.radians(90), 0, 0), image_mat('maillot', J('p_barca_maillot.jpg'), emissive=0.35, rough=0.6)); mai.parent = root
+pt = text('FC BARCELONA × KSI AIRLINES', J('playfair-normal.ttf'), 0.045, (0, -0.06, 1.25 - VH / 2 - 0.12), gold, 0.002, align='CENTER'); pt.parent = root
+spot('spot maillot', (VX - 0.3, VY - 1.4, RH - 0.05), (VX, VY, 1.25), 420, (1.0, 0.92, 0.82), angle=22, soft=0.06)
+# photo des ambassadeurs, petit format sur le pupitre à côté
+
 
 # ---------------------------------------------------------------- côté Meridian : lustre, palmier, banquette
 LX, LY = 17.6, 2.6
