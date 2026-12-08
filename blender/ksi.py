@@ -85,21 +85,20 @@ def frame(img, x, y, z, w, wall='back', border=0.035):
     return h
 
 # --- KSI : l'avion, les cabines, le lounge, le service à bord
-frame('p_sovereign.jpg', 12.75, 0, 2.62, 2.3)
-frame('p_residence.jpg', 11.15, 0, 1.38, 0.95)
-frame('p_executive.jpg', 12.75, 0, 1.38, 0.95)
-frame('p_lounge.jpg', 14.25, 0, 1.38, 0.95)
-frame('p_dome.jpg', 10.35, 0, 2.62, 0.95)
+GX = 12.55   # axe de la galerie KSI
+frame('p_sovereign.jpg', GX, 0, 2.62, 2.2)
+for dx, img in ((-1.12, 'p_residence.jpg'), (0.0, 'p_executive.jpg'), (1.12, 'p_lounge.jpg')):
+    frame(img, GX + dx, 0, 1.45, 0.9)
 # --- Meridian : le lobby, le palace, les Maldives, Accor
 frame('p_mer_home3.jpg', 18.1, 0, 2.25, 2.45)
 frame('p_mer_home1.jpg', 0, 4.1, 2.4, 1.6, wall='east')
 frame('p_mer_brand2.jpg', 0, 1.6, 2.4, 1.6, wall='east')
 frame('p_accor.jpg', 0, -0.9, 2.4, 1.6, wall='east')
 serif, serif_i = J('playfair-normal.ttf'), J('playfair-italic.ttf')
-text('KSI AIRLINES', serif, 0.2, (11.6, RY1 - 0.03, 3.72), gold, 0.006, spacing=1.25)
-text('Beyond First Class', serif_i, 0.12, (14.15, RY1 - 0.03, 3.74), gold, 0.004)
-text('MERIDIAN', serif, 0.26, (16.95, RY1 - 0.03, 3.6), gold, 0.008, spacing=1.25)
-text('Where the world’s finest journeys end', serif_i, 0.11, (16.95, RY1 - 0.03, 3.38), gold, 0.004)
+text('KSI AIRLINES', serif, 0.2, (GX, RY1 - 0.03, 3.78), gold, 0.006, spacing=1.25, align='CENTER')
+text('Beyond First Class', serif_i, 0.11, (GX, RY1 - 0.03, 3.55), gold, 0.004, align='CENTER')
+text('MERIDIAN', serif, 0.24, (18.1, RY1 - 0.03, 3.7), gold, 0.008, spacing=1.25, align='CENTER')
+text('Where the world’s finest journeys end', serif_i, 0.1, (18.1, RY1 - 0.03, 3.45), gold, 0.004, align='CENTER')
 
 # ---------------------------------------------------------------- côté KSI : maquette d'avion sur socle
 PX, PY = 13.3, 2.4
@@ -128,8 +127,11 @@ def aircraft(cx, cy, cz, s=0.55, yaw=-35):
         sol = w.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.025
         e = add(cylinder('réacteur', 0.045, 0.22, (0.0, sy * 0.4, -0.09), gold)); e.rotation_euler = (0, math.radians(90), 0)
         h = add(box('stabilisateur', (0.16, 0.3, 0.012), (0.86, sy * 0.17, 0.06), white_paint)); h.rotation_euler = (0, 0, sy * math.radians(-25))
-    fin = add(box('dérive', (0.3, 0.012, 0.32), (0.85, 0, 0.24), gold)); fin.rotation_euler = (0, math.radians(-30), 0)
-    add(box('filet dérive', (0.08, 0.014, 0.3), (0.83, 0, 0.24), gold)).rotation_euler = (0, math.radians(-30), 0)
+    bm = bmesh.new()
+    v = [bm.verts.new(p) for p in [(0.62, 0, 0.08), (0.98, 0, 0.08), (1.08, 0, 0.42), (0.92, 0, 0.42)]]
+    bm.faces.new(v)
+    fin = add(mesh_obj('dérive', bm)); fin.data.materials.append(gold)
+    sol = fin.modifiers.new('ep', 'SOLIDIFY'); sol.thickness = 0.018; sol.offset = 0
     root = bpy.data.objects.new('avion', None); link(root)
     for o in parts: o.parent = root
     root.scale = (s, s, s); root.location = (cx, cy, cz); root.rotation_euler = (0, math.radians(-6), math.radians(yaw))
@@ -165,10 +167,10 @@ def residence_seat(x, y, rot):
     root.location = (x, y, 0); root.rotation_euler = (0, 0, rot)
     pl = C.lights.new('lampe residence', 'POINT'); pl.energy = 12; pl.color = (1.0, 0.8, 0.55); pl.shadow_soft_size = 0.05
     lo = link(C.objects.new('lampe residence', pl)); lo.parent = root; lo.location = (0.25, 0.56, 0.82)
-residence_seat(11.55, 4.45, math.radians(71))
-lounge_chair(13.85, 4.8, math.radians(-75))
+lounge_chair(11.45, 4.75, math.radians(-105))
+lounge_chair(13.75, 4.75, math.radians(-75))
 # guéridon : champagne, flûtes, cloche de service dorée (le service à bord du site)
-TX, TY = 12.55, 4.75
+TX, TY = 12.6, 4.85
 cylinder('guéridon', 0.3, 0.03, (TX, TY, 0.62), stone)
 cylinder('pied guéridon', 0.03, 0.6, (TX, TY, 0.31), gold)
 bottle_glass, _ = principled('verre bouteille', (0.02, 0.08, 0.04), 0.05, **{'Transmission Weight': 0.6, 'IOR': 1.5})
@@ -182,7 +184,7 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(TX + 0.05, TY + 0.15
 dome = bpy.context.active_object; dome.scale = (1, 1, 0.8); dome.data.materials.append(gold); smooth(dome, 1)
 cylinder('plat', 0.16, 0.01, (TX + 0.05, TY + 0.15, 0.64), gold)
 # vitrine du partenariat FC Barcelona × KSI : le maillot sous verre, sur un pied laiton, face au visiteur
-VX, VY = 10.45, 1.05
+VX, VY = 16.0, 0.4
 yaw = math.atan2(-(VX - 9.2), (VY + 1.6))
 im = C.images.load(J('p_barca_maillot.jpg')); VW = 0.6; VH = VW * im.size[1] / im.size[0]
 root = bpy.data.objects.new('vitrine barça', None); link(root); root.location = (VX, VY, 0); root.rotation_euler = (0, 0, yaw)
@@ -192,7 +194,6 @@ for o in [box('caisson', (VW + 0.12, 0.1, VH + 0.12), (0, 0, 1.25), gold, bevel=
           box('base vitrine', (0.5, 0.35, 0.04), (0, 0.05, 0.02), gold, bevel=0.01)]:
     o.parent = root
 mai = plane('maillot', VW, VH, (0, -0.052, 1.25), (math.radians(90), 0, 0), image_mat('maillot', J('p_barca_maillot.jpg'), emissive=0.35, rough=0.6)); mai.parent = root
-pt = text('FC BARCELONA × KSI AIRLINES', J('playfair-normal.ttf'), 0.045, (0, -0.06, 1.25 - VH / 2 - 0.12), gold, 0.002, align='CENTER'); pt.parent = root
 spot('spot maillot', (VX - 0.3, VY - 1.4, RH - 0.05), (VX, VY, 1.25), 420, (1.0, 0.92, 0.82), angle=22, soft=0.06)
 # photo des ambassadeurs, petit format sur le pupitre à côté
 
@@ -233,7 +234,6 @@ def palm(px, py):
         lf = mesh_obj('palme', bm); lf.data.materials.append(leafm)
         for p in lf.data.polygons: p.use_smooth = True
         lf.location = (px, py, 1.95); lf.rotation_euler = (rnd.uniform(-0.2, 0.2), -0.25, ang)
-palm(20.2, 4.9)
 # banquette de velours émeraude sous l'écran Meridian
 box('banquette', (2.0, 0.6, 0.42), (18.1, RY1 - 0.65, 0.25), velvet, bevel=0.1, segments=5)
 box('pieds banquette', (1.9, 0.5, 0.05), (18.1, RY1 - 0.65, 0.025), gold)
