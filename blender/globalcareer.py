@@ -194,6 +194,45 @@ pw_, ph_ = 0.068 * K, 0.068 * K * 932 / 430
 P(box('support téléphone', (0.07, 0.07, 0.01), (0.56, 0.05, TOP + 0.005), champ, bevel=0.003))
 device('téléphone', 'ui_phone.jpg', 0.56, pw_, ph_, TOP + 0.02, 12, depth=0.008, frame_m=0.004)
 
+# ---------------------------------------------------------------- trois totems lumineux : les fonctionnalités, façon keynote
+CAM = Vector((11.0, -2.2)); FW = (Vector((16.2, 6.0)) - CAM).normalized(); RT = Vector((FW.y, -FW.x))
+for k, (ang, dist) in enumerate(((19.0, 8.6), (24.3, 8.6), (29.6, 8.6))):
+    t = math.tan(math.radians(ang)); pos = CAM + FW * dist + RT * dist * t
+    face = math.atan2(CAM.y - pos.y, CAM.x - pos.x)
+    tot = bpy.data.objects.new('totem', None); link(tot); tot.location = (pos.x, pos.y, 0); tot.rotation_euler = (0, 0, face + math.pi / 2)
+    for o in (box('totem cadre', (0.78, 0.06, 1.92), (0, 0.0, 1.03), champ, bevel=0.006),
+              box('totem dos', (0.76, 0.064, 1.9), (0, 0.0, 1.03), bezel, bevel=0.004),
+              plane('totem écran', 0.74, 1.76, (0, -0.034, 1.03), (math.radians(90), 0, 0),
+                    image_mat('totem %d' % k, J('totem0%d.jpg' % (k + 1)), emissive=1.1, rough=0.1)),
+              box('totem socle', (0.84, 0.3, 0.06), (0, 0, 0.03), stone, bevel=0.005)):
+        o.parent = tot
+
+# ---------------------------------------------------------------- plantes en pot (angles de la salle)
+import random
+rnd = random.Random(5)
+leafm, _ = principled('feuillage', (0.025, 0.12, 0.05), 0.5, **{'Subsurface Weight': 0.15})
+def plant(px, py, h=1.7):
+    cylinder('pot', 0.26, 0.55, (px, py, 0.275), stone, r2=0.21)
+    cylinder('bord pot', 0.262, 0.02, (px, py, 0.55), champ)
+    for k in range(16):
+        ang = k * 2.4 + rnd.random() * 0.3; L_ = 0.8 + rnd.random() * 0.5
+        bm = bmesh.new(); nu = 20; rows = []
+        for j in range(3):
+            row = []
+            for i in range(nu + 1):
+                u = i / nu; w = math.sin(u * math.pi) * 0.16 * (j - 1)
+                row.append(bm.verts.new((u * L_ * 0.6, w, u * L_ * 1.0 - 0.7 * u * u * L_ + abs(w) * 0.3)))
+            rows.append(row)
+        for j in range(2):
+            for i in range(nu):
+                bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
+        lf = mesh_obj('feuille', bm); lf.data.materials.append(leafm)
+        for p_ in lf.data.polygons: p_.use_smooth = True
+        lf.location = (px, py, 0.55); lf.rotation_euler = (rnd.uniform(-0.25, 0.25), -0.15 - rnd.random() * 0.3, ang)
+plant(16.0, 4.9)
+plant(20.4, 5.3)
+plant(9.3, 5.3)
+
 # ---------------------------------------------------------------- lumières (heure bleue)
 CHAMP = (1.0, 0.84, 0.66); BLUE = (0.55, 0.68, 1.0)
 spot('globe', (GX - 1.2, GY - 1.6, RH - 0.05), (GX, GY, GZ), 520, CHAMP, angle=24, soft=0.1)
@@ -204,6 +243,9 @@ for x in (10.5, 15.5, 19.5):
     spot('lavage mur', (x, RY1 - 0.6, RH - 0.05), (x, RY1, 0.5), 260, BLUE if x < 15 else CHAMP, angle=55, soft=0.2)
 area('remplissage chaud', (16.5, -1.0, 3.8), (16, 3, 1), 2.5, 90, CHAMP)
 world_hdri(J('studio.exr'), 0.05)
+
+
+spot('totems', (18.0, -0.5, RH - 0.05), (19.0, 1.0, 1.2), 300, CHAMP, angle=45, soft=0.2)
 haze(0.005)
 
 camera((11.0, -2.2, 1.55), (16.2, 6.0, 1.45), lens=28, fstop=2.8, focus=(GX, GY, GZ))
