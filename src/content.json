@@ -233,6 +233,11 @@
       "panel": "l"
     },
     {
+      "slug": "child-n-fun",
+      "focus": 0.4,
+      "panel": "r"
+    },
+    {
       "slug": "ksi-meridian",
       "focus": 0.45,
       "panel": "r"
@@ -241,11 +246,6 @@
       "slug": "globalcareer",
       "focus": 0.6,
       "panel": "l"
-    },
-    {
-      "slug": "child-n-fun",
-      "focus": 0.4,
-      "panel": "r"
     }
   ]
 }

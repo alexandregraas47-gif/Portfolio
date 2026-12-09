@@ -22,6 +22,12 @@
       "panel": "l"
     },
     {
+      "slug": "child-n-fun",
+      "count": 36,
+      "focus": 0.4,
+      "panel": "r"
+    },
+    {
       "slug": "ksi-meridian",
       "count": 36,
       "focus": 0.45,
