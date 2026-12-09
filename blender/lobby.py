@@ -76,7 +76,7 @@ for k in range(5):   # immeubles de verre au loin
     box('immeuble', (6, 6, 18 + k * 4), (RX1 + 30 + k * 3, -18 + k * 9, 9 + k * 2), principled('verre immeuble', (0.35, 0.45, 0.55), 0.08, 0.6)[0])
 
 # ---------------------------------------------------------------- mur de lames de chêne + nom
-WX0, WX1 = 12.0, 18.6
+WX0, WX1 = 13.0, 18.6
 box('fond lames', (WX1 - WX0, 0.04, RH), ((WX0 + WX1) / 2, RY1 - 0.02, RH / 2), principled('fond sombre', (0.08, 0.06, 0.05), 0.8)[0])
 x = WX0 + 0.04
 while x < WX1:
@@ -117,6 +117,63 @@ for k in range(520):
 box('banquette', (2.6, 0.6, 0.38), (RX1 - 0.6, -1.5, 0.19), travertine, bevel=0.05, segments=4)
 box('coussin', (2.4, 0.55, 0.1), (RX1 - 0.6, -1.5, 0.43), cushion, bevel=0.04, segments=4)
 box('tapis', (3.6, 2.4, 0.012), (DX, DY - 1.9, 0.006), principled('tapis laine', (0.80, 0.58, 0.64), 1.0, **{'Sheen Weight': 1.0})[0], bevel=0.004)
+
+# ---------------------------------------------------------------- mur « Selected work » : les étages de la tour en tirages
+frame_m, _ = principled('cadre noir', (0.02, 0.02, 0.02), 0.4, 0.3)
+text('SELECTED WORK', J('Inter-SemiBold.otf'), 0.09, (11.85, RY1 - 0.02, 3.55), black_metal, extrude=0.003, spacing=1.5, align='CENTER')
+for k in range(6):
+    cx = 11.3 + (k % 2) * 1.1; cz = 3.0 - (k // 2) * 0.78; w, h = 0.98, 0.98 * 9 / 16
+    box('cadre', (w + 0.05, 0.03, h + 0.05), (cx, RY1 - 0.015, cz), frame_m, bevel=0.003)
+    plane('tirage', w, h, (cx, RY1 - 0.032, cz), (math.radians(90), 0, 0), image_mat('w%d' % k, J('w%d.jpg' % (k + 1)), rough=0.3))
+area('lampe galerie', (11.85, RY1 - 0.8, RH - 0.05), (11.85, RY1, 2.3), 2.4, 160, (1.0, 0.92, 0.82), size_y=0.2)
+
+# ---------------------------------------------------------------- salon d'attente près de la façade
+LX_, LY_ = 18.3, 0.6
+box('canapé assise', (0.9, 2.4, 0.42), (LX_ + 0.6, LY_, 0.21), cushion, bevel=0.08, segments=5)
+box('canapé dossier', (0.25, 2.4, 0.42), (LX_ + 1.0, LY_, 0.6), cushion, bevel=0.1, segments=5)
+for dy in (-1.15, 1.15):
+    box('canapé accoudoir', (0.9, 0.22, 0.55), (LX_ + 0.6, LY_ + dy, 0.3), cushion, bevel=0.09, segments=5)
+cylinder('table basse', 0.5, 0.36, (LX_ - 0.55, LY_, 0.18), travertine, segs=64)
+box('livre', (0.24, 0.32, 0.03), (LX_ - 0.6, LY_ + 0.1, 0.375), cobalt, bevel=0.003)
+box('livre 2', (0.22, 0.3, 0.025), (LX_ - 0.58, LY_ + 0.12, 0.402), principled('livre rose', (0.85, 0.5, 0.6), 0.6)[0], bevel=0.003)
+def armchair(x, y, rot):
+    parts = [box('assise', (0.7, 0.7, 0.36), (0, 0, 0.26), cushion, bevel=0.12, segments=5),
+             box('dossier', (0.22, 0.75, 0.55), (0.3, 0, 0.55), cushion, bevel=0.1, segments=5)]
+    for c_ in (-0.25, 0.25):
+        for d_ in (-0.25, 0.25):
+            parts.append(cylinder('pied', 0.015, 0.1, (c_, d_, 0.05), brass))
+    r_ = bpy.data.objects.new('fauteuil', None); link(r_)
+    for o in parts: o.parent = r_
+    r_.location = (x, y, 0); r_.rotation_euler = (0, 0, rot)
+armchair(LX_ - 1.55, LY_ - 0.9, math.radians(200))
+armchair(LX_ - 1.55, LY_ + 0.9, math.radians(160))
+for k, dy in enumerate((-0.7, 0.0, 0.7)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.17, location=(LX_ - 0.55, LY_ + dy, 2.5 + 0.15 * (k % 2)))
+    g_ = bpy.context.active_object; g_.data.materials.append(emission('globe opalin', (1.0, 0.93, 0.82), 5.0))
+    cylinder('câble', 0.003, RH - 2.67 - 0.15 * (k % 2), (LX_ - 0.55, LY_ + dy, (RH + 2.67 + 0.15 * (k % 2)) / 2), black_metal)
+
+# ---------------------------------------------------------------- plantes et lampe dans l'angle gauche
+def plant(px, py, h=1.4):
+    cylinder('pot', 0.25, 0.5, (px, py, 0.25), concrete, r2=0.2)
+    for k in range(18):
+        ang = k * 2.4 + rnd.random() * 0.3; L_ = 0.7 + rnd.random() * 0.5
+        bm = bmesh.new(); nu = 16; rows = []
+        for j in range(3):
+            row = []
+            for i in range(nu + 1):
+                u = i / nu; w_ = math.sin(u * math.pi) * 0.12 * (j - 1)
+                row.append(bm.verts.new((u * L_ * 0.55, w_, u * L_ * 1.1 - 0.75 * u * u * L_ + abs(w_) * 0.3)))
+            rows.append(row)
+        for j in range(2):
+            for i in range(nu):
+                bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
+        lf = mesh_obj('feuille', bm); lf.data.materials.append(principled('feuillage', (0.03, 0.14, 0.05), 0.5)[0])
+        for p_ in lf.data.polygons: p_.use_smooth = True
+        lf.location = (px, py, 0.5); lf.rotation_euler = (rnd.uniform(-0.2, 0.2), -0.2 - rnd.random() * 0.3, ang)
+plant(10.3, RY1 - 0.5)
+cylinder('lampadaire', 0.012, 1.7, (13.6, RY1 - 0.5, 0.85), brass)
+cylinder('pied lampadaire', 0.15, 0.02, (13.6, RY1 - 0.5, 0.01), brass)
+cylinder('abat-jour', 0.2, 0.25, (13.6, RY1 - 0.5, 1.75), emission('abat-jour', (1.0, 0.9, 0.75), 3.0), r2=0.14)
 
 # ---------------------------------------------------------------- lumière : grand jour
 world_hdri(J('sky.exr'), 1.0)
