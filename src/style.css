@@ -59,6 +59,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips li{list-style:none;border:1.5px solid var(--pink);border-radius:99px;padding:.2rem .75rem;font-size:.76rem;font-weight:600}
 .st.intro,.st.end{justify-content:flex-start;align-items:flex-end}
+.st.end{background:linear-gradient(20deg,rgba(10,14,51,.82) 0%,rgba(10,14,51,.45) 38%,rgba(10,14,51,0) 65%)}
 .st.intro .box,.st.end .box{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:none}
 .st.intro h1{font-size:min(24vw,19rem);margin-bottom:6px}
 .st.intro h2,.st.end h2.sub{font-size:clamp(1.8rem,5.4vw,4rem);margin:0}

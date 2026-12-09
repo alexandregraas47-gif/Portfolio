@@ -21,8 +21,9 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 /* ---------- les stations ---------- */
 const projects = Object.fromEntries(CONTENT.projects.map((p) => [p.slug, p]));
-const rooms = TOWER.rooms.map((r) => ({ ...r, ...(r.slug === 'office' ? { title: CONTENT.office.title, n: '00' } : projects[r.slug]) }));
-const STATIONS = [...rooms, { slug: 'contact', title: CONTENT.contact.title, n: 'RDC', contact: true }];
+const LOBBY = TOWER.rooms.find((r) => r.slug === 'lobby');
+const rooms = TOWER.rooms.filter((r) => r.slug !== 'lobby').map((r) => ({ ...r, ...(r.slug === 'office' ? { title: CONTENT.office.title, n: '00' } : projects[r.slug]) }));
+const STATIONS = [...rooms, { slug: LOBBY ? 'lobby' : 'contact', title: CONTENT.contact.title, n: 'RDC', contact: true, focus: LOBBY?.focus }];
 const N = STATIONS.length;
 
 /* ---------- chargement des images ---------- */
@@ -34,6 +35,7 @@ function seq(name, count) {
 }
 const ELEV = seq('elevator', TOWER.elevator.count);
 rooms.forEach((r) => seq(r.slug, r.count));
+if (LOBBY) seq('lobby', LOBBY.count);
 
 function load(s, i) {
   if (s.imgs[i]) return s.imgs[i].p;
@@ -158,7 +160,7 @@ function render(t) {
   if (Math.abs(tgt - smoothP) < 1e-5) smoothP = tgt;
   const u = smoothP * (N - 1), seg = Math.min(N - 2, Math.floor(u)), f = u - seg;
   const from = STATIONS[seg], to = STATIONS[seg + 1];
-  const A = seqs[from.slug], B = to.contact ? null : seqs[to.slug];
+  const A = seqs[from.slug], B = seqs[to.slug] ?? null;
   const fxA = portrait() ? from.focus ?? 0.5 : 0.5, fxB = portrait() ? to.focus ?? 0.5 : 0.5;
   const E = ELEV.count;
 
@@ -224,4 +226,5 @@ if (document.fonts?.ready) document.fonts.ready.then(fitTitles);
   loader.classList.add('done');
   requestAnimationFrame(render);
   for (const r of rooms) await loadAll(seqs[r.slug]);
+  if (LOBBY) await loadAll(seqs.lobby);
 })();
