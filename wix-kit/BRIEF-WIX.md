@@ -97,9 +97,22 @@
 - Étude qualitative de MAZIC, une entreprise qui utilise la musique pour améliorer le bien-être au travail : ses offres, ses concurrents, ses clients, un guide d'entretien, un SWOT et une revue de littérature.
 - Compétences : Entretiens · Concurrence · SWOT. Image : À COMPLÉTER.
 
-### 06 · Child'N'Fun — Engagement associatif · 2024
-- Rapport final d'un mandat dans l'association d'ICN qui aide des enfants en situation de handicap : visite d'un IME, visioconférence de sensibilisation, projet d'escape game, bilan et pistes pour l'avenir.
-- Compétences : Inclusion · Gestion de projet · Partenariats. Image : À COMPLÉTER.
+### 06 · Child'N'Fun — Engagement associatif · ICN Business School · 2024
+- **Accroche :** rendre le handicap visible, et l'inclusion concrète.
+- **Contexte :** Child'N'Fun est l'association d'ICN qui aide des enfants en situation de handicap et met le handicap en lumière : activités adaptées, contact direct, sensibilisation à l'école, sur les réseaux et en conférence.
+- **Nos valeurs :** Inclusion · Empathie · Égalité des chances · Autonomie.
+- **Ce que nous avons fait (mandat 2023-2024) :**
+  - **Ateliers à l'IME Raymond Carel (Vandœuvre)**, avec l'association Mekong : une matinée de peinture, jardinage et jeux de société. Retour positif de la directrice et des éducateurs, et validation d'une poursuite du partenariat.
+  - **Visioconférence de sensibilisation** (1 h 30) avec des témoignages de Nicolas Zimmer et Nathalie Reis (directrice du CAPS). Peu de participants, mais un format posé pour la suite (présentiel ou hybride).
+  - **Escape game avec le BDA** : préparé et promu (vidéo, affiche), puis annulé pour des contraintes d'organisation. Il a quand même fait connaître l'association.
+  - **Ventes solidaires** au Village des Solidarités d'ICN et aux Journées Portes Ouvertes.
+- **Méthode :** réunion de lancement (répartition des tâches, deadlines), communication (réseaux, e-mails), vérification, rétrospective.
+- **Bilan honnête :** beaucoup d'obstacles pendant le mandat ; l'association doit se réinventer pour durer. Pistes : visites régulières à l'IME, nouveaux partenariats, conférence en présentiel, plus de notoriété.
+- **Ce que ça m'a appris :** gestion de projet en équipe, partenariats avec des structures médico-sociales, communication de sensibilisation, et savoir tirer un bilan lucide.
+- **Équipe :** Alexandre Graas, Noah Dal Borgo, Fatima Ez Zahraa Rakib, Rania Elksiouar, Cyril Taofifinua, Lyvan Tay, Jordy Mambert, Mathis Varinich.
+- **Compétences :** Inclusion · Gestion de projet · Partenariats · Communication.
+- **Images :** `06-childnfun-salle.jpg`, `06-childnfun-logo.jpg`, `06-childnfun-equipe-ime.jpg`, `06-childnfun-affiche-conference.jpg`, `06-childnfun-affiche-escape-game.jpg`, `06-childnfun-vente-solidaire.jpg`.
+- ⚠️ Ne publier **aucune photo où l'on voit des enfants** (même floutés) : uniquement celles de ce kit.
 
 ### Expériences
 - **Printemps** — Expérience professionnelle. Missions : À COMPLÉTER.
