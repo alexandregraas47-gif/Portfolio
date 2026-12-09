@@ -109,13 +109,22 @@
       "title": "Child'N'Fun",
       "bg": "#FFD0BF",
       "exhibit": "heart",
-      "text": "Rapport final d'un mandat dans l'association d'ICN qui aide des enfants en situation de handicap : visite d'un IME, visioconférence de sensibilisation, projet d'escape game, bilan et pistes pour l'avenir.",
+      "text": "Un mandat au bureau de Child'N'Fun, l'association d'ICN qui aide des enfants en situation de handicap et met le handicap en lumière. Quatre valeurs : inclusion, empathie, égalité des chances, autonomie. Une matinée d'ateliers à l'IME Raymond Carel avec l'association Mekong (peinture, jardinage, jeux de société), saluée par l'équipe éducative et prolongée en partenariat ; une visioconférence de sensibilisation avec des témoignages ; un escape game avec le BDA, préparé puis annulé. Un bilan honnête : l'association doit se réinventer pour durer.",
       "role": "",
-      "team": [],
+      "team": [
+        "Noah Dal Borgo",
+        "Fatima Ez Zahraa Rakib",
+        "Rania Elksiouar",
+        "Cyril Taofifinua",
+        "Lyvan Tay",
+        "Jordy Mambert",
+        "Mathis Varinich"
+      ],
       "chips": [
         "Inclusion",
         "Gestion de projet",
-        "Partenariats"
+        "Partenariats",
+        "Communication"
       ],
       "images": []
     },
@@ -232,6 +241,11 @@
       "slug": "globalcareer",
       "focus": 0.6,
       "panel": "l"
+    },
+    {
+      "slug": "child-n-fun",
+      "focus": 0.4,
+      "panel": "r"
     }
   ]
 }
