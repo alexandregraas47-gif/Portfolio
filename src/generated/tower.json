@@ -38,6 +38,12 @@
       "count": 36,
       "focus": 0.6,
       "panel": "l"
+    },
+    {
+      "slug": "lobby",
+      "count": 36,
+      "focus": 0.55,
+      "panel": "l"
     }
   ]
 }
