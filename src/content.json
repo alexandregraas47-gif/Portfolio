@@ -211,6 +211,25 @@
         "Gamification"
       ],
       "images": []
+    },
+    {
+      "slug": "orion",
+      "n": "12",
+      "tag": "Projet personnel · IA locale & product design",
+      "title": "ORION",
+      "bg": "#05060A",
+      "exhibit": "core",
+      "text": "Un prototype d'assistant personnel Windows : écouter, comprendre, agir. Un noyau visuel bleu, grenat et or, une voix (Faster-Whisper, Piper), un LLM local (Qwen2.5 7B via Ollama) qui choisit des outils sous contrôle : musique et pause à la voix, applications, calculatrice, vision d'une fenêtre, mémoire locale. Local d'abord, sans abonnement. Le réveil « double clap » et les gestes restent expérimentaux.",
+      "role": "Vision produit, direction artistique, interactions, contraintes techniques, benchmarks et tests réels ; code développé avec assistance IA",
+      "team": [],
+      "chips": [
+        "Projet personnel",
+        "IA locale",
+        "Product management",
+        "Design d'interaction"
+      ],
+      "images": [],
+      "link": "orion/index.html"
     }
   ],
   "contact": {
@@ -245,6 +264,11 @@
     {
       "slug": "globalcareer",
       "focus": 0.6,
+      "panel": "l"
+    },
+    {
+      "slug": "orion",
+      "focus": 0.5,
       "panel": "l"
     },
     {

@@ -85,7 +85,7 @@ STATIONS.forEach((s, k) => {
     sec.classList.add(s.panel === 'r' ? 'r' : 'l');
     const extra = (s.role ? `<p class="role"><b>Mon rôle :</b> ${esc(s.role)}</p>` : '')
       + (s.team?.length ? `<p class="team"><span class="serif">avec</span> ${s.team.map(esc).join(', ')}</p>` : '');
-    sec.innerHTML = `<div class="box"><span class="num big" aria-hidden="true">${esc(s.n)}</span><span class="tag">${esc(s.tag)}</span><h2 class="big">${esc(s.title)}</h2><div class="more"><p>${esc(s.text)}</p>${extra}<ul class="chips">${(s.chips || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><button class="toggle" type="button" aria-expanded="false">En savoir plus</button></div>`;
+    sec.innerHTML = `<div class="box"><span class="num big" aria-hidden="true">${esc(s.n)}</span><span class="tag">${esc(s.tag)}</span><h2 class="big">${esc(s.title)}</h2><div class="more"><p>${esc(s.text)}</p>${extra}<ul class="chips">${(s.chips || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${s.link ? `<a class="pill case" href="${esc(BASE + s.link)}">Voir l'étude de cas ↗</a>` : ''}</div><button class="toggle" type="button" aria-expanded="false">En savoir plus</button></div>`;
     const tg = sec.querySelector('.toggle');
     tg.addEventListener('click', () => { const o = sec.classList.toggle('open'); tg.setAttribute('aria-expanded', o); tg.textContent = o ? 'Réduire' : 'En savoir plus'; });
   }

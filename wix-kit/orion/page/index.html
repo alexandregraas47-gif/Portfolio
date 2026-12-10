@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORION · Alexandre Graas</title>
+<meta name="description" content="ORION — prototype d'assistant personnel Windows : IA locale, voix et automatisation. Étude de cas du portfolio d'Alexandre Graas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#05060a;--bg2:#0a0c14;--panel:#10131d;--line:#ffffff1a;--text:#eef0f6;--muted:#9aa1b3;
+  --blue:#2f6bff;--blue2:#7aa3ff;--ruby:#c4123a;--ruby2:#ff5277;--gold:#f0c27a;
+  --ok:#5fd4a0;--impl:#7aa3ff;--exp:#ffb35c;
+  --r:22px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:14px 0 18px}
+h3{font-size:1.2rem}
+p{color:#cfd3df;margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,1.8vw,1.3rem);color:#d9dceb;max-width:62ch}
+section{padding:clamp(80px,12vh,150px) 0;position:relative}
+.alt{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 20%,var(--bg2) 80%,var(--bg) 100%)}
+
+/* barre du haut */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#05060ae6,#05060a00)}
+.top .brand{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.35em}
+.top nav{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#ffffff0d;color:var(--text);border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#ffffff44}
+.btn[aria-pressed=true]{background:var(--text);color:#05060a}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);padding:8px 12px;font:600 12px Inter;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--text);color:#05060a}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,#2f6bff22,transparent 70%),radial-gradient(40% 35% at 55% 60%,#c4123a1f,transparent 70%)}
+#sparks{position:absolute;inset:0;width:100%;height:100%}
+.core{width:min(72vw,420px);aspect-ratio:1;margin:0 auto 26px;position:relative}
+.core svg{width:100%;height:100%;overflow:visible}
+.core .spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
+.core .spin2{transform-origin:200px 200px;animation:spin 26s linear infinite reverse}
+.core .pulse{transform-origin:200px 200px;animation:pulse 4s ease-in-out infinite}
+.core .seg{transition:opacity .4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.035);opacity:.85}}
+.hero h1{font-size:clamp(3rem,11vw,7.5rem);letter-spacing:.18em;line-height:1;margin-right:-.18em}
+.hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);margin:16px auto 18px;color:#dfe3f0;max-width:30ch}
+.status{display:inline-flex;gap:8px;align-items:center;font:500 13px Inter;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--exp);box-shadow:0 0 10px var(--exp)}
+.state{font:600 11px 'Space Grotesk';letter-spacing:.3em;color:var(--gold);margin-top:6px;min-height:1em}
+.scroll{margin-top:40px;font-size:12px;color:var(--muted);letter-spacing:.2em}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px;border:1px solid}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-real{color:var(--ok);border-color:#5fd4a055;background:#5fd4a012}
+.b-impl{color:var(--impl);border-color:#7aa3ff55;background:#7aa3ff12}
+.b-exp{color:var(--exp);border-color:#ffb35c55;background:#ffb35c12}
+.b-concept{color:var(--ruby2);border-color:#ff527755;background:#ff527712}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* grilles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:12px 0 8px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+.card .lim{margin-top:10px;font-size:13px;color:#8d93a6;border-top:1px solid var(--line);padding-top:10px}
+figure{margin:0}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.shot img{width:100%;height:auto}
+figcaption{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;font-size:14px;color:var(--muted)}
+
+/* architecture interactive */
+.arch{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.flow{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 18px}
+.flow svg{width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{fill:#0b0e18;stroke:#ffffff26;stroke-width:1.2;transition:all .25s}
+.node text{fill:#dfe3f0;font:500 13px Inter;pointer-events:none}
+.node .k{fill:var(--gold);font:600 10px 'Space Grotesk';letter-spacing:.15em}
+.node:hover rect,.node:focus rect{stroke:var(--blue2)}
+.node.on rect{stroke:var(--gold);fill:#151a2a;filter:drop-shadow(0 0 10px #f0c27a55)}
+.node:focus{outline:none}
+.link{stroke:#ffffff2a;stroke-width:1.5;fill:none}
+.pulse-dot{fill:var(--blue2)}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;min-height:100%}
+.detail h3{font-size:1.5rem;margin:12px 0 10px}
+.detail ul{margin:10px 0 0;padding-left:18px;color:#cfd3df;font-size:15px}
+.detail .tech{margin-top:14px;font:500 13px 'Space Grotesk';color:var(--blue2);letter-spacing:.04em}
+.note{font-size:13px;color:#8d93a6;margin-top:14px}
+
+/* démo double clap */
+.sim{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-top:22px}
+.mini{width:150px;height:150px}
+.mini .ring{transition:opacity .4s,filter .4s;opacity:.25}
+.mini.awake .ring{opacity:1;filter:drop-shadow(0 0 12px #2f6bffaa)}
+.clap{font:600 12px 'Space Grotesk';letter-spacing:.25em;color:var(--gold);height:1.4em}
+
+/* chat réel */
+.example{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.ex{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#0b0e18}
+.ex b{display:block;font:500 15px Inter;margin-bottom:8px}
+
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
+.step{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
+.step:nth-child(even){border-color:var(--ruby)}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+
+.role{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.role span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;background:#ffffff08}
+.transp{border:1px dashed #ffb35c66;border-radius:var(--r);padding:20px 22px;background:#ffb35c0a;color:#e8d6bd;font-size:15px;margin-top:30px}
+footer{padding:50px 0 70px;color:var(--muted);font-size:14px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .grid2,.arch,.sim{grid-template-columns:1fr}
+  .mini{margin:0 auto}
+  .top nav .hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">ORION</span>
+  <nav>
+    <a class="btn hide-m" href="../" data-i="back" onclick="if(history.length>1){history.back();return false}">← La Tour d'Alex</a>
+    <button class="btn" id="motion" aria-pressed="false" data-i="motion">Animations</button>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<!-- 1 · HERO -->
+<section class="hero" aria-labelledby="t-hero">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="core" id="core" role="img" data-i-aria="coreAlt" aria-label="Noyau ORION animé (illustration)">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="gDisc" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a2550"/><stop offset="1" stop-color="#05060d"/></radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="spin2"><circle cx="200" cy="200" r="190" fill="none" stroke="#f0c27a" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 10"/></g>
+        <g class="spin" id="segs" filter="url(#glow)"></g>
+        <g class="pulse">
+          <circle cx="200" cy="200" r="166" fill="none" stroke="#f0c27a" stroke-width="2.2"/>
+          <circle cx="200" cy="200" r="118" fill="none" stroke="#f0c27a" stroke-width="3"/>
+          <circle cx="200" cy="200" r="112" fill="url(#gDisc)"/>
+          <text x="200" y="226" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="88" fill="#f0c27a" filter="url(#glow)">O</text>
+        </g>
+        <g id="ticks"></g>
+      </svg>
+    </div>
+    <div class="state" id="state" aria-live="polite">EN VEILLE</div>
+    <p class="eyebrow" style="margin-top:22px" data-i="kicker">Projet personnel · Prototype Windows · 2026</p>
+    <h1 id="t-hero">ORION</h1>
+    <p class="tag" data-i="tagline">L'intelligence locale, pensée pour moi.</p>
+    <span class="status"><i></i><span data-i="status">Prototype personnel · Développement assisté par IA</span></span>
+    <div class="scroll" data-i="scroll">DÉFILER</div>
+  </div>
+</section>
+
+<!-- 2 · VISION -->
+<section aria-labelledby="t-vision">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <p class="eyebrow" data-i="visionK">La vision</p>
+      <h2 id="t-vision" data-i="visionT">Du chatbot au compagnon qui agit.</h2>
+      <p class="lead" data-i="intro">Un prototype d'assistant personnel Windows qui explore les interactions vocales, l'intelligence artificielle locale et l'automatisation du quotidien. Inspiré des interfaces futuristes de la science-fiction, ORION réunit un noyau visuel personnalisé, une conversation vocale et des outils informatiques dans une expérience pensée autour de l'utilisateur.</p>
+      <p data-i="intro2">Développé avec l'assistance de l'IA, ce projet expérimental privilégie le contrôle des actions et la maîtrise des données plutôt qu'une dépendance systématique au cloud — sans achat de matériel ni abonnement API supplémentaire.</p>
+    </div>
+    <figure class="shot reveal">
+      <img src="img/01_prototype_veille.webp" width="410" height="455" loading="lazy" data-i-alt="alt1" alt="Capture réelle du noyau ORION en veille">
+      <figcaption><span class="badge b-real" data-i="real">Capture réelle</span><span data-i="cap1">Prototype Windows en veille (interface existante).</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 · ARCHITECTURE -->
+<section class="alt" aria-labelledby="t-arch">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i="archK">Dans ORION</p>
+      <h2 id="t-arch" data-i="archT">De la voix au résultat vérifié.</h2>
+      <p class="lead" data-i="archL">Cliquez sur une étape pour voir ce qu'elle fait, avec quelle technologie, et ce qui reste à valider.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="flow">
+        <svg viewBox="0 0 560 430" id="flow" role="group" aria-label="Architecture d'ORION"></svg>
+        <p class="note" data-i="archNote">Architecture prototypée, pas une garantie de fonctionnement complet.</p>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · VOIX → ACTION -->
+<section aria-labelledby="t-voice">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <p class="eyebrow" data-i="voiceK">De la voix à l'action</p>
+      <h2 id="t-voice" data-i="voiceT">Parler. Comprendre. Agir.</h2>
+      <p data-i="voiceL">Des ordres simples, exécutés sur l'ordinateur et confirmés en conditions réelles :</p>
+      <div class="example">
+        <div class="ex"><b data-i="ex1">« Mets de la musique » puis « pause »</b><span class="badge b-real" data-i="obs">Observé en réel</span></div>
+        <div class="ex"><b data-i="ex2">Ouvrir une application (Chrome, Spotify)</b><span class="badge b-real" data-i="obs">Observé en réel</span></div>
+        <div class="ex"><b data-i="ex3">Calculatrice et résultats affichés</b><span class="badge b-real" data-i="obsOld">Observé (versions antérieures)</span></div>
+        <div class="ex"><b data-i="ex4">Choisir un profil Chrome par son nom</b><span class="badge b-exp" data-i="toVal">Correctif à valider</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="display:grid;gap:18px">
+      <figure class="shot">
+        <img src="img/03_conversation_reelle.webp" width="654" height="302" loading="lazy" data-i-alt="alt3" alt="Capture réelle d'un échange vocal avec ORION">
+        <figcaption><span class="badge b-real" data-i="real">Capture réelle</span><span data-i="cap3">Conversation réelle dans un prototype antérieur.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/02_prototype_ecoute.webp" width="410" height="455" loading="lazy" data-i-alt="alt2" alt="Capture réelle du panneau d'écoute d'ORION" style="max-height:420px;object-fit:contain;margin:0 auto">
+        <figcaption><span class="badge b-real" data-i="real">Capture réelle</span><span data-i="cap2">Interface d'écoute et de contrôle.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PERCEPTION -->
+<section class="alt" aria-labelledby="t-perc">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i="percK">Perception & interaction</p>
+      <h2 id="t-perc" data-i="percT">Voir, entendre, réagir.</h2>
+      <div class="legend">
+        <span class="badge b-real" data-i="lgReal">Observé en réel</span>
+        <span class="badge b-impl" data-i="lgImpl">Implémenté</span>
+        <span class="badge b-exp" data-i="lgExp">Expérimental · à valider</span>
+      </div>
+    </div>
+    <div class="cards reveal" id="feat"></div>
+
+    <div class="sim reveal">
+      <svg class="mini" id="mini" viewBox="0 0 150 150" aria-hidden="true">
+        <circle cx="75" cy="75" r="68" fill="none" stroke="#f0c27a" stroke-opacity=".4" stroke-width="1.5"/>
+        <g class="ring"><circle cx="75" cy="75" r="58" fill="none" stroke="#2f6bff" stroke-width="9" stroke-dasharray="14.2 4" style="clip-path:inset(0 0 50% 0)"/><circle cx="75" cy="75" r="58" fill="none" stroke="#c4123a" stroke-width="9" stroke-dasharray="14.2 4" style="clip-path:inset(50% 0 0 0)"/></g>
+        <circle cx="75" cy="75" r="40" fill="#0b0f1f" stroke="#f0c27a" stroke-width="2"/>
+        <text x="75" y="88" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="600" fill="#f0c27a">O</text>
+      </svg>
+      <div>
+        <span class="badge b-exp" data-i="simBadge">Simulation de design · fonction non validée</span>
+        <h3 style="margin:12px 0 8px" data-i="simT">Le réveil « double clap »</h3>
+        <p data-i="simP">Dans la V15, deux claps puis « Bonjour ORION » réveillent l'assistant ; « Au revoir » le remet en veille. Le premier essai physique a échoué ; le démarrage révisé n'a pas encore été validé. Cette animation l'illustre — elle n'utilise ni votre micro ni votre caméra.</p>
+        <div class="clap" id="clapTxt" aria-live="polite"></div>
+        <button class="btn" id="clapBtn" data-i="simBtn">Simuler le réveil</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · IDENTITÉ -->
+<section aria-labelledby="t-id">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i="idK">Identité visuelle</p>
+      <h2 id="t-id" data-i="idT">Une direction artistique, puis un vrai logiciel.</h2>
+      <p class="lead" data-i="idL">Noir profond, bleu électrique, grenat et or chaud, glow mesuré. Les concepts ont fixé l'intention ; l'interface réelle l'applique avec les contraintes d'un overlay Windows.</p>
+    </div>
+    <div class="grid2" style="margin-top:30px">
+      <figure class="shot reveal">
+        <img src="img/04_concept_direction_artistique.webp" width="1672" height="941" loading="lazy" data-i-alt="alt4" alt="Concept art de la direction artistique d'ORION">
+        <figcaption><span class="badge b-concept" data-i="concept">Concept art</span><span data-i="cap4">Concept visuel, non contractuel — pas une capture du logiciel.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="img/05_concept_planche_design.webp" width="1672" height="941" loading="lazy" data-i-alt="alt5" alt="Planche d'exploration de l'identité visuelle d'ORION">
+        <figcaption><span class="badge b-concept" data-i="concept">Concept art</span><span data-i="cap5">Exploration de l'identité et des états visuels.</span></figcaption>
+      </figure>
+    </div>
+    <p class="note reveal" data-i="crest">L'écusson du FC Barcelona visible sur certains visuels appartient à son titulaire : il fait partie du prototype personnel, sans affiliation ni approbation du club.</p>
+  </div>
+</section>
+
+<!-- 7 · ARBITRAGES -->
+<section class="alt" aria-labelledby="t-eng">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i="engK">Arbitrages</p>
+      <h2 id="t-eng" data-i="engT">Le vrai défi : l'intégration.</h2>
+      <p class="lead" data-i="engL">Un modèle pouvait comprendre « mets de la musique » dans un test isolé et échouer dans l'application. La difficulté n'était pas seulement la puissance du LLM, mais son orchestration.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="step"><h3 data-i="e1t">Local d'abord</h3><p data-i="e1p">RTX 4050 6 Go, 32 Go de RAM : des modèles qui tiennent sur la machine, hors ligne quand c'est possible.</p></div>
+      <div class="step"><h3 data-i="e2t">Comparer, puis choisir</h3><p data-i="e2p">Benchmarks de Qwen2.5, Qwen3, Qwen3.5 et Ministral sur des scénarios simulés ; Qwen2.5 7B conservé provisoirement.</p></div>
+      <div class="step"><h3 data-i="e3t">Simplifier l'orchestration</h3><p data-i="e3p">Actions déterministes pour les ordres clairs, mémoire de contexte, validation des autorisations indépendante du modèle.</p></div>
+      <div class="step"><h3 data-i="e4t">Tester pour de vrai</h3><p data-i="e4p">Un test simulé n'est pas un test physique : la V15 a démarré, mais le réveil acoustique n'a pas fonctionné du premier coup. On itère.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · RÔLE -->
+<section aria-labelledby="t-role">
+  <div class="wrap grid2" style="align-items:start">
+    <div class="reveal">
+      <p class="eyebrow" data-i="roleK">Mon rôle & la suite</p>
+      <h2 id="t-role" data-i="roleT">Piloter un projet technologique avec l'IA.</h2>
+      <div class="role">
+        <span>Project Creator</span><span>AI-assisted Product Builder</span><span>Product Designer</span><span>Product Manager</span><span>Creative Direction</span>
+      </div>
+      <p data-i="roleP">J'ai défini la vision produit, l'identité visuelle, les interactions et les contraintes techniques, puis piloté les choix d'architecture, les benchmarks et les essais sur mon ordinateur. Ce projet m'a appris à transformer une ambition créative en spécifications concrètes, à arbitrer entre performance et fiabilité, et à distinguer les fonctionnalités implémentées des fonctionnalités réellement validées.</p>
+      <p data-i="roleAI">Le code a été développé avec assistance IA : ChatGPT pour la conception technique et le code, Claude pour des audits, benchmarks et lots de développement, Gemini pour des pistes d'architecture et de perception.</p>
+    </div>
+    <div class="reveal">
+      <div class="card"><span class="eyebrow" data-i="nextK">Feuille de route</span>
+        <ul style="margin:14px 0 0;padding-left:18px;color:#cfd3df">
+          <li data-i="n1">Un réveil acoustique robuste, validé sur matériel</li>
+          <li data-i="n2">Des interactions visuelles avec le noyau</li>
+          <li data-i="n3">Une autonomie contrôlée : observer → agir → vérifier</li>
+          <li data-i="n4">La finition et la fiabilité de la compréhension</li>
+        </ul>
+        <p class="lim" data-i="stack">Python · Electron · Three.js · Ollama · Qwen2.5 7B · Qwen2.5-VL 3B · faster-whisper · Piper · UI Automation · OpenCV · MediaPipe</p>
+      </div>
+      <div class="transp" data-i="transp">Prototype personnel en développement. Les visuels conceptuels et les animations de cette page illustrent une direction de design ; ils ne représentent pas une démonstration en direct. Certaines fonctionnalités, notamment le réveil acoustique révisé et les gestes, restent à valider sur matériel.</div>
+    </div>
+  </div>
+</section>
+
+<footer><span data-i="foot">ORION · un projet d'Alexandre Graas · Brand & Marketing, ICN Business School</span><br><br><a class="btn" href="../" data-i="back">← La Tour d'Alex</a></footer>
+
+<script>
+const I18N={
+fr:{back:"← La Tour d'Alex",motion:"Animations",kicker:"Projet personnel · Prototype Windows · 2026",tagline:"L'intelligence locale, pensée pour moi.",status:"Prototype personnel · Développement assisté par IA",scroll:"DÉFILER",coreAlt:"Noyau ORION animé (illustration)",
+visionK:"La vision",visionT:"Du chatbot au compagnon qui agit.",intro:"Un prototype d'assistant personnel Windows qui explore les interactions vocales, l'intelligence artificielle locale et l'automatisation du quotidien. Inspiré des interfaces futuristes de la science-fiction, ORION réunit un noyau visuel personnalisé, une conversation vocale et des outils informatiques dans une expérience pensée autour de l'utilisateur.",intro2:"Développé avec l'assistance de l'IA, ce projet expérimental privilégie le contrôle des actions et la maîtrise des données plutôt qu'une dépendance systématique au cloud — sans achat de matériel ni abonnement API supplémentaire.",
+real:"Capture réelle",concept:"Concept art",cap1:"Prototype Windows en veille (interface existante).",cap2:"Interface d'écoute et de contrôle.",cap3:"Conversation réelle dans un prototype antérieur.",cap4:"Concept visuel, non contractuel — pas une capture du logiciel.",cap5:"Exploration de l'identité et des états visuels.",
+alt1:"Capture réelle du noyau ORION en veille",alt2:"Capture réelle du panneau d'écoute d'ORION",alt3:"Capture réelle d'un échange vocal avec ORION",alt4:"Concept art de la direction artistique d'ORION",alt5:"Planche d'exploration de l'identité visuelle d'ORION",
+archK:"Dans ORION",archT:"De la voix au résultat vérifié.",archL:"Cliquez sur une étape pour voir ce qu'elle fait, avec quelle technologie, et ce qui reste à valider.",archNote:"Architecture prototypée, pas une garantie de fonctionnement complet.",
+voiceK:"De la voix à l'action",voiceT:"Parler. Comprendre. Agir.",voiceL:"Des ordres simples, exécutés sur l'ordinateur et confirmés en conditions réelles :",ex1:"« Mets de la musique » puis « pause »",ex2:"Ouvrir une application (Chrome, Spotify)",ex3:"Calculatrice et résultats affichés",ex4:"Choisir un profil Chrome par son nom",obs:"Observé en réel",obsOld:"Observé (versions antérieures)",toVal:"Correctif à valider",
+percK:"Perception & interaction",percT:"Voir, entendre, réagir.",lgReal:"Observé en réel",lgImpl:"Implémenté",lgExp:"Expérimental · à valider",
+simBadge:"Simulation de design · fonction non validée",simT:"Le réveil « double clap »",simP:"Dans la V15, deux claps puis « Bonjour ORION » réveillent l'assistant ; « Au revoir » le remet en veille. Le premier essai physique a échoué ; le démarrage révisé n'a pas encore été validé. Cette animation l'illustre — elle n'utilise ni votre micro ni votre caméra.",simBtn:"Simuler le réveil",clap1:"CLAP",clap2:"CLAP · CLAP",hello:"« BONJOUR ORION »",awake:"ORION EST ÉVEILLÉ — SIMULATION",
+idK:"Identité visuelle",idT:"Une direction artistique, puis un vrai logiciel.",idL:"Noir profond, bleu électrique, grenat et or chaud, glow mesuré. Les concepts ont fixé l'intention ; l'interface réelle l'applique avec les contraintes d'un overlay Windows.",crest:"L'écusson du FC Barcelona visible sur certains visuels appartient à son titulaire : il fait partie du prototype personnel, sans affiliation ni approbation du club.",
+engK:"Arbitrages",engT:"Le vrai défi : l'intégration.",engL:"Un modèle pouvait comprendre « mets de la musique » dans un test isolé et échouer dans l'application. La difficulté n'était pas seulement la puissance du LLM, mais son orchestration.",e1t:"Local d'abord",e1p:"RTX 4050 6 Go, 32 Go de RAM : des modèles qui tiennent sur la machine, hors ligne quand c'est possible.",e2t:"Comparer, puis choisir",e2p:"Benchmarks de Qwen2.5, Qwen3, Qwen3.5 et Ministral sur des scénarios simulés ; Qwen2.5 7B conservé provisoirement.",e3t:"Simplifier l'orchestration",e3p:"Actions déterministes pour les ordres clairs, mémoire de contexte, validation des autorisations indépendante du modèle.",e4t:"Tester pour de vrai",e4p:"Un test simulé n'est pas un test physique : la V15 a démarré, mais le réveil acoustique n'a pas fonctionné du premier coup. On itère.",
+roleK:"Mon rôle & la suite",roleT:"Piloter un projet technologique avec l'IA.",roleP:"J'ai défini la vision produit, l'identité visuelle, les interactions et les contraintes techniques, puis piloté les choix d'architecture, les benchmarks et les essais sur mon ordinateur. Ce projet m'a appris à transformer une ambition créative en spécifications concrètes, à arbitrer entre performance et fiabilité, et à distinguer les fonctionnalités implémentées des fonctionnalités réellement validées.",roleAI:"Le code a été développé avec assistance IA : ChatGPT pour la conception technique et le code, Claude pour des audits, benchmarks et lots de développement, Gemini pour des pistes d'architecture et de perception.",nextK:"Feuille de route",n1:"Un réveil acoustique robuste, validé sur matériel",n2:"Des interactions visuelles avec le noyau",n3:"Une autonomie contrôlée : observer → agir → vérifier",n4:"La finition et la fiabilité de la compréhension",stack:"Python · Electron · Three.js · Ollama · Qwen2.5 7B · Qwen2.5-VL 3B · faster-whisper · Piper · UI Automation · OpenCV · MediaPipe",transp:"Prototype personnel en développement. Les visuels conceptuels et les animations de cette page illustrent une direction de design ; ils ne représentent pas une démonstration en direct. Certaines fonctionnalités, notamment le réveil acoustique révisé et les gestes, restent à valider sur matériel.",foot:"ORION · un projet d'Alexandre Graas · Brand & Marketing, ICN Business School",
+states:["EN VEILLE","ÉCOUTE","ANALYSE","PAROLE"],lim:"À confirmer",tech:"Technologie"},
+en:{back:"← Alex's Tower",motion:"Motion",kicker:"Personal project · Windows prototype · 2026",tagline:"Local intelligence, personal by design.",status:"Personal prototype · AI-assisted development",scroll:"SCROLL",coreAlt:"Animated ORION core (illustration)",
+visionK:"The vision",visionT:"From chatbot to a companion that acts.",intro:"A personal Windows assistant prototype exploring voice interaction, local AI and everyday computer automation. Inspired by science-fiction interfaces, ORION brings a distinctive visual core, voice conversation and desktop tools into a user-centred experience.",intro2:"Built with AI-assisted development, this experimental project prioritises user control and local processing rather than relying on cloud services for every interaction — with no extra hardware or API subscription.",
+real:"Real screenshot",concept:"Concept art",cap1:"Windows prototype in standby (existing interface).",cap2:"Listening and control interface.",cap3:"Real conversation in an earlier prototype.",cap4:"Visual concept, not a live product screenshot.",cap5:"Exploration of visual identity and interface states.",
+alt1:"Real screenshot of the ORION core in standby",alt2:"Real screenshot of ORION's listening panel",alt3:"Real screenshot of a voice exchange with ORION",alt4:"Concept art of ORION's art direction",alt5:"Exploration board of ORION's visual identity",
+archK:"Inside ORION",archT:"From voice to a verified result.",archL:"Click a step to see what it does, which technology it uses, and what still needs validation.",archNote:"A prototyped architecture, not a guarantee of complete operation.",
+voiceK:"From voice to action",voiceT:"Speak. Understand. Act.",voiceL:"Simple commands, executed on the computer and confirmed in real use:",ex1:"“Play some music” then “pause”",ex2:"Opening an app (Chrome, Spotify)",ex3:"Calculator and displayed results",ex4:"Choosing a Chrome profile by name",obs:"Observed in real use",obsOld:"Observed (earlier versions)",toVal:"Fix to validate",
+percK:"Perception & interaction",percT:"See, hear, respond.",lgReal:"Observed in real use",lgImpl:"Implemented",lgExp:"Experimental · to validate",
+simBadge:"Design simulation · not a validated feature",simT:"The “double clap” wake-up",simP:"In V15, two claps followed by “Bonjour ORION” wake the assistant; “Au revoir” puts it back to sleep. The first physical test failed; the revised start-up has not been validated yet. This animation illustrates it — it uses neither your microphone nor your camera.",simBtn:"Simulate wake-up",clap1:"CLAP",clap2:"CLAP · CLAP",hello:"“BONJOUR ORION”",awake:"ORION IS AWAKE — SIMULATION",
+idK:"Design identity",idT:"An art direction, then real software.",idL:"Deep black, electric blue, garnet and warm gold, with measured glow. The concepts set the intent; the real interface applies it within the constraints of a Windows overlay.",crest:"The FC Barcelona crest visible on some visuals belongs to its owner: it is part of the personal prototype, with no affiliation or endorsement by the club.",
+engK:"Engineering decisions",engT:"The real challenge: integration.",engL:"A model could understand “play some music” in an isolated test and fail inside the app. The difficulty wasn't just the LLM's power, but its orchestration.",e1t:"Local first",e1p:"RTX 4050 6 GB, 32 GB RAM: models that fit on the machine, offline when possible.",e2t:"Compare, then choose",e2p:"Benchmarks of Qwen2.5, Qwen3, Qwen3.5 and Ministral on simulated scenarios; Qwen2.5 7B kept for now.",e3t:"Simplify orchestration",e3p:"Deterministic actions for clear commands, context memory, permission checks independent of the model.",e4t:"Test for real",e4p:"A simulated test is not a physical one: V15 started, but the acoustic wake-up didn't work first time. We iterate.",
+roleK:"My role & next steps",roleT:"Leading a complex tech project with AI.",roleP:"I defined the product vision, visual identity, interaction model and technical constraints, then led architecture decisions, benchmarks and hands-on testing on my own computer. ORION taught me how to translate a creative ambition into concrete requirements, balance performance against reliability, and distinguish implemented features from capabilities proven in real use.",roleAI:"The code was developed with AI assistance: ChatGPT for technical design and code, Claude for audits, benchmarks and development batches, Gemini for architecture and perception ideas.",nextK:"Roadmap",n1:"A robust acoustic wake-up, validated on hardware",n2:"Visual interactions with the core",n3:"Controlled autonomy: observe → act → verify",n4:"Polish and more reliable understanding",stack:"Python · Electron · Three.js · Ollama · Qwen2.5 7B · Qwen2.5-VL 3B · faster-whisper · Piper · UI Automation · OpenCV · MediaPipe",transp:"Personal prototype in development. Concept artwork and the animations on this page illustrate the intended design direction; they are not live demonstrations. Some capabilities, including the revised acoustic wake-up and gesture controls, still require hardware validation.",foot:"ORION · a project by Alexandre Graas · Brand & Marketing, ICN Business School",
+states:["STANDBY","LISTENING","ANALYSING","SPEAKING"],lim:"To confirm",tech:"Technology"}};
+
+/* architecture */
+const NODES=[
+ {id:'mic',x:20,y:30,k:'01',fr:'Voix',en:'Voice',st:'real',
+  d:{fr:['Écouter','Micro, détection acoustique et transcription en français.',['Faster-Whisper Medium sur GPU','Mot d’éveil ORION et conversation continue testés dans les versions antérieures'],'Erreurs de transcription possibles (homophones, noms propres).'],
+     en:['Listen','Microphone, acoustic detection and French transcription.',['Faster-Whisper Medium on GPU','ORION wake word and continuous conversation tested in earlier versions'],'Transcription errors remain possible (homophones, proper names).']},tech:'faster-whisper · sounddevice'},
+ {id:'brain',x:200,y:30,k:'02',fr:'Compréhension',en:'Understanding',st:'impl',
+  d:{fr:['Comprendre','Un LLM local interprète l’intention et choisit un outil.',['Qwen2.5 7B via Ollama, appels d’outils natifs','Contexte récent et garde-fous'],'Planification complexe encore irrégulière.'],
+     en:['Understand','A local LLM interprets intent and picks a tool.',['Qwen2.5 7B via Ollama, native tool calls','Recent context and guardrails'],'Complex planning is still inconsistent.']},tech:'Ollama · Qwen2.5 7B'},
+ {id:'guard',x:380,y:30,k:'03',fr:'Sécurité',en:'Safety',st:'impl',
+  d:{fr:['Autoriser','Chaque action est validée indépendamment du modèle.',['Contrôle PC désactivé par défaut','Confirmations sensibles, refus des ambiguïtés, actions bornées'],'Aucune certification ; tests de sécurité supplémentaires nécessaires.'],
+     en:['Authorise','Every action is validated independently of the model.',['PC control off by default','Sensitive confirmations, ambiguity refusal, bounded actions'],'No certification; more security testing needed.']},tech:'Modules d’autorisations'},
+ {id:'win',x:20,y:190,k:'04',fr:'Windows',en:'Windows',st:'real',
+  d:{fr:['Agir sur le PC','Ouvrir et fermer des applications, Spotify, calculatrice, fenêtres.',['Musique et pause à la voix confirmées','Ouverture de Chrome observée'],'Sélection des profils Chrome : correctif non validé.'],
+     en:['Act on the PC','Open/close apps, Spotify, calculator, windows.',['Voice music and pause confirmed','Chrome opening observed'],'Chrome profile selection: fix not validated.']},tech:'UI Automation · PowerShell'},
+ {id:'web',x:200,y:190,k:'05',fr:'Web',en:'Web',st:'exp',
+  d:{fr:['Chercher','Recherche et lecture bornée de pages publiques HTTPS, synthèse séparée.',['Extraits restitués puis résumés'],'À valider de bout en bout ; pas de navigateur autonome.'],
+     en:['Search','Search and bounded reading of public HTTPS pages, separate summary.',['Excerpts returned then summarised'],'End-to-end validation pending; no autonomous browser.']},tech:'Outils web bornés'},
+ {id:'vision',x:380,y:190,k:'06',fr:'Vision & mémoire',en:'Vision & memory',st:'impl',
+  d:{fr:['Voir et se souvenir','Capture de fenêtre + lecture UI + modèle visuel ; souvenirs locaux persistants.',['Description réelle de l’Explorateur confirmée (version antérieure)','Panneau mémoire : consulter, modifier, supprimer'],'Boucle observation → action → vérification non achevée ; mémoire non chiffrée.'],
+     en:['See and remember','Window capture + UI reading + vision model; persistent local memories.',['Real File Explorer description confirmed (earlier version)','Memory panel: view, edit, delete'],'Observe → act → verify loop not finished; memory not encrypted.']},tech:'Qwen2.5-VL 3B · mémoire locale'},
+ {id:'out',x:110,y:340,k:'07',fr:'Retour',en:'Feedback',st:'real',
+  d:{fr:['Répondre','Synthèse vocale et interface : le résultat observé est rendu à l’utilisateur.',['Voix masculine Piper, synthèse persistante','Overlay Electron/Three.js : veille, écoute, analyse, parole'],'Interruption vocale pendant la parole non entièrement réalisée.'],
+     en:['Respond','Speech and interface: the observed result goes back to the user.',['Piper male voice, persistent synthesis','Electron/Three.js overlay: standby, listening, analysing, speaking'],'Voice interruption while speaking not fully done.']},tech:'Piper · Electron · Three.js'},
+ {id:'cam',x:300,y:340,k:'08',fr:'Caméra & gestes',en:'Camera & gestures',st:'exp',
+  d:{fr:['Percevoir','Module séparé sur CPU, à la demande : présence, orientation de tête, gestes.',['Paume = arrêt, pouce haut/bas = volume','Traitement local, aucune image enregistrée'],'Pas de validation caméra/gestes sur matériel ; pas d’identification faciale.'],
+     en:['Perceive','Separate on-demand CPU module: presence, head orientation, gestures.',['Palm = stop, thumbs up/down = volume','Local processing, no images stored'],'No hardware validation of camera/gestures; no face identification.']},tech:'MediaPipe · OpenCV'}];
+const EDGES=[['mic','brain'],['brain','guard'],['guard','win'],['guard','web'],['guard','vision'],['win','out'],['web','out'],['vision','out'],['cam','guard']];
+const BADGE={real:['b-real','lgReal'],impl:['b-impl','lgImpl'],exp:['b-exp','lgExp']};
+const FEATS=[
+ {st:'real',fr:['Interface','Overlay Windows avec noyau circulaire, modes compact/agrandi, états écoute/analyse/parole.','Le rendu des concepts n’est pas celui du logiciel.'],en:['Interface','Windows overlay with a circular core, compact/expanded modes, listening/analysing/speaking states.','Concept renders differ from the software.']},
+ {st:'real',fr:['Contrôle musical vocal','Lecture et pause rapide à la voix, confirmées par l’utilisateur.','Fiabilité de transcription inégale.'],en:['Voice music control','Play and quick pause by voice, confirmed by the user.','Uneven transcription reliability.']},
+ {st:'impl',fr:['Vision de l’écran','Capture + UI Automation + Qwen2.5-VL 3B pour décrire une fenêtre.','Boucle universelle non achevée.'],en:['Screen vision','Capture + UI Automation + Qwen2.5-VL 3B to describe a window.','Universal loop not finished.']},
+ {st:'impl',fr:['Mémoire locale','Souvenirs persistants, consultables, modifiables et supprimables.','Apprentissage proactif : une ambition.'],en:['Local memory','Persistent memories you can view, edit and delete.','Proactive learning remains an ambition.']},
+ {st:'exp',fr:['Réveil double clap','Détecteur acoustique distinct du LLM, double clap + « Bonjour ORION ».','Premier essai physique en échec ; révision non validée.'],en:['Double-clap wake-up','Acoustic detector separate from the LLM, double clap + “Bonjour ORION”.','First physical test failed; revision not validated.']},
+ {st:'exp',fr:['Gestes caméra','Paume pour arrêter, pouce pour le volume, à la demande.','Pas de validation sur matériel.'],en:['Camera gestures','Palm to stop, thumb for volume, on demand.','Not validated on hardware.']}];
+
+let lang=(()=>{try{return localStorage.getItem('orion-lang')||'fr'}catch(e){return 'fr'}})();
+let current='brain';
+const $=s=>document.querySelector(s);
+const t=k=>I18N[lang][k];
+
+function drawFlow(){
+  const svg=$('#flow'),ns='http://www.w3.org/2000/svg';svg.innerHTML='';
+  const W=160,H=62,by={};NODES.forEach(n=>by[n.id]=n);
+  EDGES.forEach(([a,b],i)=>{const A=by[a],B=by[b];const x1=A.x+W/2,y1=A.y+H/2,x2=B.x+W/2,y2=B.y+H/2;
+    const p=document.createElementNS(ns,'path');const d=`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`;
+    p.setAttribute('d',d);p.setAttribute('class','link');p.id='e'+i;svg.appendChild(p);
+    const c=document.createElementNS(ns,'circle');c.setAttribute('r','3.2');c.setAttribute('class','pulse-dot');
+    const am=document.createElementNS(ns,'animateMotion');am.setAttribute('dur',(2.4+i*.25)+'s');am.setAttribute('repeatCount','indefinite');
+    const mp=document.createElementNS(ns,'mpath');mp.setAttribute('href','#e'+i);am.appendChild(mp);c.appendChild(am);c.classList.add('flowdot');svg.appendChild(c)});
+  NODES.forEach(n=>{const g=document.createElementNS(ns,'g');g.setAttribute('class','node'+(n.id===current?' on':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.setAttribute('aria-label',n[lang]);g.setAttribute('transform',`translate(${n.x},${n.y})`);
+    g.innerHTML=`<rect width="${W}" height="${H}" rx="14"/><text class="k" x="16" y="24">${n.k}</text><text x="16" y="45">${n[lang]}</text><circle cx="${W-16}" cy="18" r="4" fill="${n.st==='real'?'#5fd4a0':n.st==='impl'?'#7aa3ff':'#ffb35c'}"/>`;
+    const go=()=>{current=n.id;drawFlow();showDetail()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});svg.appendChild(g)});
+  if(!motionOn())svg.querySelectorAll('.flowdot').forEach(d=>d.remove());
+}
+function showDetail(){const n=NODES.find(x=>x.id===current),d=n.d[lang],b=BADGE[n.st];
+  $('#detail').innerHTML=`<span class="badge ${b[0]}">${t(b[1])}</span><h3>${n.k} · ${d[0]}</h3><p>${d[1]}</p><ul>${d[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="lim" style="margin-top:14px;font-size:14px;color:#8d93a6"><b style="color:#ffb35c">${t('lim')} —</b> ${d[3]}</p><div class="tech">${t('tech')} · ${n.tech}</div>`}
+function drawFeats(){$('#feat').innerHTML=FEATS.map(f=>{const d=f[lang],b=BADGE[f.st];return `<div class="card"><span class="badge ${b[0]}">${t(b[1])}</span><h3>${d[0]}</h3><p>${d[1]}</p><p class="lim">${d[2]}</p></div>`}).join('')}
+
+function applyLang(){document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(v!=null)el.textContent=v});
+  document.querySelectorAll('[data-i-alt]').forEach(el=>el.alt=t(el.dataset.iAlt));
+  document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.iAria)));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  document.title=lang==='fr'?'ORION · Alexandre Graas':'ORION · Alexandre Graas — case study';
+  drawFlow();showDetail();drawFeats();stateIdx=0;$('#state').textContent=t('states')[0]}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('orion-lang',lang)}catch(e){};applyLang()});
+
+/* noyau : segments + graduations */
+(function(){const g=$('#segs'),tk=$('#ticks'),n=22,cx=200,cy=200,r0=128,r1=160;let h='';
+  for(let k=0;k<n;k++){const a0=k/n*2*Math.PI+.03,a1=(k+1)/n*2*Math.PI-.03,p=(r,a)=>`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`;
+    const top=Math.sin((a0+a1)/2)<0;h+=`<path class="seg" d="M${p(r0,a0)} L${p(r1,a0)} A${r1},${r1} 0 0 1 ${p(r1,a1)} L${p(r0,a1)} A${r0},${r0} 0 0 0 ${p(r0,a0)}Z" fill="${top?'#2f6bff':'#c4123a'}"/>`}
+  g.innerHTML=h;let s='';for(let k=0;k<72;k++){const a=k/72*2*Math.PI,L=k%6?6:13;s+=`<line x1="${cx+174*Math.cos(a)}" y1="${cy+174*Math.sin(a)}" x2="${cx+(174+L)*Math.cos(a)}" y2="${cy+(174+L)*Math.sin(a)}" stroke="#f0c27a" stroke-opacity=".55" stroke-width="1.2"/>`}tk.innerHTML=s})();
+
+/* animations : préférence système + bouton */
+const prm=matchMedia('(prefers-reduced-motion: reduce)');
+let userMotion=(()=>{try{return localStorage.getItem('orion-motion')}catch(e){return null}})();
+const motionOn=()=>userMotion?userMotion==='on':!prm.matches;
+function applyMotion(){const on=motionOn();$('#motion').setAttribute('aria-pressed',on);
+  document.querySelectorAll('.core .spin,.core .spin2,.core .pulse').forEach(e=>e.style.animationPlayState=on?'running':'paused');drawFlow()}
+$('#motion').onclick=()=>{userMotion=motionOn()?'off':'on';try{localStorage.setItem('orion-motion',userMotion)}catch(e){};applyMotion()};
+
+/* états du noyau (illustratifs) */
+let stateIdx=0;setInterval(()=>{if(!motionOn())return;stateIdx=(stateIdx+1)%4;$('#state').textContent=t('states')[stateIdx];
+  document.querySelectorAll('#segs .seg').forEach((s,i)=>s.style.opacity=stateIdx===1?(i%2?'.55':'1'):stateIdx===2?(Math.random()>.5?'1':'.4'):'1')},2600);
+
+/* particules */
+(function(){const c=$('#sparks'),x=c.getContext('2d');let P=[],w,h;function rs(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;
+  P=Array.from({length:Math.min(90,Math.round(w/14))},()=>({a:Math.random()*6.28,r:.18+Math.random()*.32,s:(Math.random()*.6+.2)*(Math.random()<.5?-1:1)*.002,z:Math.random()*1.6+.4,c:Math.random()<.65?'122,163,255':'255,82,119'}))}
+  rs();addEventListener('resize',rs);
+  (function f(){x.clearRect(0,0,w,h);const cx=w/2,cy=h*.36,R=Math.min(w,h);for(const p of P){if(motionOn())p.a+=p.s;const px=cx+Math.cos(p.a)*p.r*R,py=cy+Math.sin(p.a)*p.r*R*.55;
+    x.fillStyle=`rgba(${p.c},${.35+p.z*.3})`;x.beginPath();x.arc(px,py,p.z*devicePixelRatio,0,6.28);x.fill()}requestAnimationFrame(f)})()})();
+
+/* simulation double clap */
+$('#clapBtn').onclick=()=>{const m=$('#mini'),tx=$('#clapTxt');m.classList.remove('awake');const seq=[[0,'clap1'],[450,'clap2'],[1300,'hello'],[2300,'awake']];
+  seq.forEach(([d,k])=>setTimeout(()=>{tx.textContent=t(k);if(k==='awake')m.classList.add('awake')},motionOn()?d:0))};
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+applyLang();applyMotion();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@
 
 1. **Accueil**
    - Hero : « Alexandre Graas. » / sous-titre « Brand & marketing. Des marques qu'on a envie de vivre. » / ligne : « ICN Business School · Nancy → Berlin · En recherche de stage / emploi ». Boutons : « Voir mes projets › » et « Me contacter › ». Image : `00-bureau.jpg`.
-   - **Projets à la une** (4 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, KSI × Meridian, DUO by UNSEEN, Fashion Lab.
+   - **Projets à la une** (5 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, ORION, KSI × Meridian, DUO by UNSEEN, Fashion Lab.
    - **Autres projets** (grille de cartes plus petites) : The Accessible Dream, Umami Bento, MAZIC, Child'N'Fun.
    - **Expériences** (liste sobre) : Printemps, Bandai, Port Douglas (Australie).
    - **Compétences** (une ligne de mots-clés) : Brand management · Positionnement · Identité visuelle · Stratégie de campagne · Études de marché · Product management · UX/UI · IA & automatisation.
@@ -63,6 +63,16 @@
 - **Mon rôle :** concept, product management, direction artistique, UX/UI, pilotage du développement assisté par IA, tests. *(Développé avec l'aide d'outils d'IA générative : ne pas le présenter comme un projet codé seul.)*
 - **Compétences :** Product management · IA & automatisation · UX/UI · Gamification · Design thinking.
 - **Images :** `11-globalcareer-salle.jpg`, `11-globalcareer-ecran-accueil.jpg`, `11-globalcareer-ecran-vol.jpg`, `11-globalcareer-ecran-offres.jpg`, `11-globalcareer-ecran-mobile.jpg`. (Captures réelles de l'interface, avec des données de démonstration.)
+
+### ★ 12 · ORION — Projet personnel · IA locale & product design
+- **Le brief complet est dans `orion/BRIEF_ORION.md`** (préparé avec le ChatGPT qui a accompagné le développement) : le suivre à la lettre, surtout les règles de transparence.
+- **Accroche :** ORION — L'intelligence locale, pensée pour moi. / *Local intelligence, personal by design.*
+- **Page prête à l'emploi :** `orion/page/` est une page d'étude de cas complète, bilingue FR/EN, avec noyau animé, architecture cliquable, fonctionnalités avec badges de statut et simulation du « double clap » (sans micro ni caméra). Sur Wix : soit l'intégrer via **Ajouter > Intégrer > Code HTML / iframe** (en hébergeant le dossier), soit reproduire sa structure en sections Wix.
+- **Toujours distinguer :** « Capture réelle » (images 01 à 03), « Concept art » (04 et 05, non contractuels), « Expérimental · à valider » (réveil double clap, gestes caméra, web de bout en bout).
+- **Ne pas** inventer de démo, de bouton Télécharger ou Live Demo, de chiffres marketing ; ne pas afficher les scores de benchmark comme des KPI.
+- **Écusson FC Barcelona** visible sur certaines captures : appartient à son titulaire, aucune affiliation ; vérifier les droits avant publication publique.
+- **Images :** `12-orion-1_prototype_veille.png`, `12-orion-2_prototype_ecoute.png`, `12-orion-3_conversation_reelle.png` (captures réelles), `12-orion-4_concept_direction_artistique.png`, `12-orion-5_concept_planche_design.png` (concepts).
+- À placer dans les **Projets à la une**, à côté de GlobalCareer (même gabarit premium, fond noir).
 
 ### ★ 07 · KSI × Meridian — Projet personnel · Création de marque
 - **Accroche :** un groupe de luxe imaginé de A à Z.
