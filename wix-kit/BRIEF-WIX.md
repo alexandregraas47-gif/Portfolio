@@ -76,7 +76,7 @@
 - **Toujours distinguer :** « Capture réelle » (images 01 à 03), « Concept art » (04 et 05, non contractuels), « Expérimental · à valider » (réveil double clap, gestes caméra, web de bout en bout).
 - **Ne pas** inventer de démo, de bouton Télécharger ou Live Demo, de chiffres marketing ; ne pas afficher les scores de benchmark comme des KPI.
 - **Écusson FC Barcelona** visible sur certaines captures : appartient à son titulaire, aucune affiliation ; vérifier les droits avant publication publique.
-- **Images :** `12-orion-1_prototype_veille.png`, `12-orion-2_prototype_ecoute.png`, `12-orion-3_conversation_reelle.png` (captures réelles), `12-orion-4_concept_direction_artistique.png`, `12-orion-5_concept_planche_design.png` (concepts).
+- **Images :** `12-orion-salle.jpg` (3D render of the portfolio room), `12-orion-1_prototype_veille.png`, `12-orion-2_prototype_ecoute.png`, `12-orion-3_conversation_reelle.png` (captures réelles), `12-orion-4_concept_direction_artistique.png`, `12-orion-5_concept_planche_design.png` (concepts).
 - À placer dans les **Projets à la une**, à côté de GlobalCareer (même gabarit premium, fond noir).
 
 ### ★ 07 · KSI × Meridian — Projet personnel · Création de marque
@@ -104,7 +104,7 @@
 - **Mention obligatoire :** projet personnel, sans affiliation avec Mercedes-Benz ni Brabus ; modèle 3D d'origine tiers (non créé par moi).
 - **Ne pas publier :** chemins Windows, noms de fichiers ou de scripts internes, liste des touches.
 - **Compétences :** Unreal Engine 5 · Expérience automobile · Design d'interaction · Pilotage de projet avec l'IA.
-- **Images :** `13-w223-autobahn.jpg`, `13-w223-interieur.jpg`, `13-w223-ambiance.jpg`, `13-w223-phares.jpg`, `13-w223-distronic.jpg`, `13-w223-anglemort.jpg`, `13-w223-portes.jpg`.
+- **Images :** `13-w223-salle.jpg` (3D render of the portfolio room), `13-w223-autobahn.jpg`, `13-w223-interieur.jpg`, `13-w223-ambiance.jpg`, `13-w223-phares.jpg`, `13-w223-distronic.jpg`, `13-w223-anglemort.jpg`, `13-w223-portes.jpg`.
 
 ### 02 · The Accessible Dream — Branding · Campagne ICN
 - Campagne de notoriété internationale pour ICN Business School : l'étudiant est le héros, ICN est la rampe de lancement. Trois piliers (Prove it, Live it, Reach it), un court-métrage, des Future Talks et la signature « Dream Big. Start Here. ».
