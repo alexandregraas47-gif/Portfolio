@@ -10,12 +10,6 @@
       "panel": "l"
     },
     {
-      "slug": "duo",
-      "count": 36,
-      "focus": 0.62,
-      "panel": "l"
-    },
-    {
       "slug": "fashion-lab",
       "count": 36,
       "focus": 0.62,
@@ -44,6 +38,12 @@
       "count": 36,
       "focus": 0.5,
       "panel": "l"
+    },
+    {
+      "slug": "w223",
+      "count": 36,
+      "focus": 0.45,
+      "panel": "r"
     },
     {
       "slug": "lobby",
