@@ -63,8 +63,8 @@ for img, th, cx, cy in (('s_ambiance.jpg', TH, SX - SW / 2 - SW / 2 * math.cos(T
               plane('image', SW, SH, (0, -0.027, 0), (math.radians(90), 0, 0), image_mat(img, J(img), emissive=1.4, rough=0.1))):
         o.parent = piv
     cylinder('pied écran', 0.03, SZ - SH / 2, (cx, cy + 0.12, (SZ - SH / 2) / 2), alu)
-text('CLASSE S W223 · BRABUS', J('Inter-SemiBold.otf'), 0.2, (SX, RY1 - 0.05, 3.65), white_txt, extrude=0.004, spacing=1.4, align='CENTER')
-text('SIMULATEUR DE CONDUITE · UNREAL ENGINE 5', J('Inter-Medium.otf'), 0.085, (SX, RY1 - 0.05, 3.42), amber_txt, extrude=0.002, spacing=1.3, align='CENTER')
+text('S-CLASS W223 · BRABUS', J('Inter-SemiBold.otf'), 0.2, (SX, RY1 - 0.05, 3.65), white_txt, extrude=0.004, spacing=1.4, align='CENTER')
+text('DRIVING SIMULATOR · UNREAL ENGINE 5', J('Inter-Medium.otf'), 0.085, (SX, RY1 - 0.05, 3.42), amber_txt, extrude=0.002, spacing=1.3, align='CENTER')
 
 # ---------------------------------------------------------------- cockpit de simulation (face aux écrans)
 CX, CY = 14.6, 2.6
@@ -97,9 +97,9 @@ def framed(img, y, z, w, label):
     plane('tirage', w, h, (RX1 - 0.045, y, z), (math.radians(90), 0, math.radians(-90)), image_mat(img, J(img), emissive=0.5, rough=0.3))
     t = text(label, J('Inter-Medium.otf'), 0.07, (RX1 - 0.05, y, z - h / 2 - 0.12), amber_txt, extrude=0.002, spacing=1.3, align='CENTER')
     t.rotation_euler = (math.radians(90), 0, math.radians(-90))
-framed('s_distronic.jpg', 3.6, 2.35, 1.5, 'DISTRONIC · DISTANCE')
-framed('s_anglemort.jpg', 1.7, 2.35, 1.5, 'ANGLE MORT')
-framed('s_portes.jpg', -0.2, 2.35, 1.5, 'OUVRANTS · ANIMATIONS')
+framed('s_distronic.jpg', 3.6, 2.35, 1.5, 'DISTRONIC · DISTANCE CONTROL')
+framed('s_anglemort.jpg', 1.7, 2.35, 1.5, 'BLIND SPOT')
+framed('s_portes.jpg', -0.2, 2.35, 1.5, 'DOORS · ANIMATIONS')
 spot('mur est', (RX1 - 1.6, 1.7, RH - 0.05), (RX1, 1.7, 2.3), 220, (1.0, 0.9, 0.8), angle=60, soft=0.2)
 
 # ---------------------------------------------------------------- lumières (nuit)

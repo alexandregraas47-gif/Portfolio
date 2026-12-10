@@ -73,7 +73,7 @@ for k in range(10):
 # ---------------------------------------------------------------- mur du fond : panda, nom, valeurs
 LX = 12.6
 plane('logo', 2.2, 2.2 * 720 / 1000, (LX, RY1 - 0.02, 2.5), (math.radians(90), 0, 0), image_mat('logo', J('logo.png'), rough=0.6))
-VAL = 'INCLUSION  ·  EMPATHIE  ·  ÉGALITÉ DES CHANCES  ·  AUTONOMIE'
+VAL = 'INCLUSION  ·  EMPATHY  ·  EQUAL OPPORTUNITY  ·  AUTONOMY'
 text(VAL, J('Inter-SemiBold.otf'), 0.19, (16.4, RY1 - 0.02, 3.7), teal, extrude=0.005, spacing=1.15, align='CENTER')
 
 def frame(img, x, z, w):

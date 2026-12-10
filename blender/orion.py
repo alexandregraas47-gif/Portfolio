@@ -57,10 +57,10 @@ def screen(img, x, z, w, k=1.1, y=RY1):
     return h
 CX = 11.4
 h = screen('04_concept_direction_artistique.png', CX, 2.35, 3.4, 0.9)
-text('CONCEPT VISUEL · DIRECTION ARTISTIQUE', J('Inter-Medium.otf'), 0.07, (CX, RY1 - 0.05, 2.35 - h / 2 - 0.16), txt_gold, extrude=0.002, spacing=1.3, align='CENTER')
+text('VISUAL CONCEPT · ART DIRECTION', J('Inter-Medium.otf'), 0.07, (CX, RY1 - 0.05, 2.35 - h / 2 - 0.16), txt_gold, extrude=0.002, spacing=1.3, align='CENTER')
 text('ORION', J('Inter-SemiBold.otf'), 0.42, (16.3, RY1 - 0.05, 3.75), txt_gold, extrude=0.004, spacing=1.6, align='CENTER')
 text('LOCAL INTELLIGENCE, PERSONAL BY DESIGN', J('Inter-Medium.otf'), 0.085, (16.3, RY1 - 0.05, 3.5), txt_blue, extrude=0.002, spacing=1.3, align='CENTER')
-STEPS = ['VOIX', 'COMPRÉHENSION', 'SÉCURITÉ', 'OUTILS', 'RETOUR']
+STEPS = ['VOICE', 'UNDERSTANDING', 'SAFETY', 'TOOLS', 'FEEDBACK']
 for k, s_ in enumerate(STEPS):
     x = 14.4 + k * 0.95
     bpy.ops.mesh.primitive_torus_add(major_radius=0.16, minor_radius=0.008, location=(x, RY1 - 0.04, 2.95))
