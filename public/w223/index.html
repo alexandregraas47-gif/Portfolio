@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-Class W223 Brabus · Alexandre Graas — case study</title>
+<meta name="description" content="S-Class W223 Brabus — A luxury limousine, simulated down to its headlights. A case study from Alexandre Graas's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#050506;--bg2:#0c0c0f;--panel:#141418;--text:#f2f0ec;--muted:#9a978f;--line:#ffffff1a;--accent:#ffb347;--accent2:#ff6a3d;--on:#120a00;--disp:'Space Grotesk',Inter,sans-serif;--r:22px;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:12px 0 18px}h3{font-size:1.2rem}
+p{margin:0 0 14px}.lead{font-size:clamp(1.05rem,1.8vw,1.28rem);max-width:64ch;color:var(--muted)}
+section{padding:clamp(80px,12vh,140px) 0;position:relative}.alt{background:var(--bg2)}.mt{margin-top:44px}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;transition:background .3s}
+.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .brand{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.top nav{display:flex;gap:8px}
+.btn{border:1px solid #ffffff55;background:#00000033;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px Inter;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.top.solid .btn{color:var(--text);border-color:var(--line);background:transparent}
+.btn[aria-pressed=true]{background:#fff;color:#111}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:30;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(50px,10vh,110px);overflow:hidden;color:#fff;background:#000}
+.hero .bgimg{position:absolute;inset:0;background:center/cover;transform:scale(1.08);animation:kb 26s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 30%,#000c 100%)}
+@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.floor{font:600 13px Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(3rem,11vw,8.5rem);line-height:.95;margin:14px 0 10px}
+.hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);opacity:.92;margin:0 0 20px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff44;border-radius:99px;padding:7px 14px;font-size:14px;background:#0005;backdrop-filter:blur(8px)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero .eyebrow{color:#fff;opacity:.8}
+.badge{display:inline-block;font:600 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:#000a;color:#fff;border:1px solid #ffffff3a;vertical-align:middle;white-space:nowrap}
+.hero .badge{position:absolute;right:20px;bottom:24px;z-index:3}
+.b-anim{background:var(--accent);color:var(--on);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+.role{border-left:3px solid var(--accent);padding-left:20px}
+.hl{counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.hl article{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--panel);position:relative}
+.hl article:before{counter-increment:h;content:counter(h,decimal-leading-zero);font:600 13px Inter;color:var(--accent);letter-spacing:.15em;display:block;margin-bottom:14px}
+.hl p{color:var(--muted);margin:10px 0 0}
+.gal{columns:3 280px;column-gap:16px;margin-top:34px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);position:relative;cursor:zoom-in}
+.gal img{width:100%;transition:transform .6s}.gal figure:hover img{transform:scale(1.03)}
+.gal .badge{position:absolute;left:12px;top:12px}
+.gal figcaption{padding:12px 16px 16px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.quote{font:500 clamp(1.3rem,2.8vw,2rem)/1.35 var(--disp);max-width:30em}
+.note{border:1px dashed var(--line);border-radius:16px;padding:16px 20px;color:var(--muted);font-size:14px;margin-top:40px}
+.team{color:var(--muted)}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:12px 20px;font-weight:600;text-decoration:none}
+footer{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+footer .cta{margin-top:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:90vh;border-radius:12px}
+body.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .bgimg{animation:none}.rv{opacity:1;transform:none}}
+.mx svg{width:100%;border-radius:var(--r);border:1px solid var(--line);margin-top:24px;touch-action:none}
+.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.sb>div{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--panel)}
+.sb h3{display:flex;gap:10px;align-items:center;margin-bottom:10px}.sb i{width:10px;height:10px;border-radius:50%}
+.sb .v{background:#5fd4a0}.sb .p{background:var(--accent)}.sb .n{background:#777}.sb ul{margin:0;padding-left:18px;color:var(--muted)}.sb li{margin:6px 0}
+@media(max-width:860px){.sb{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="top"><span class="brand">S-Class W223 Brabus</span>
+<nav><button class="btn hide-m" id="motion" aria-pressed="false">Reduce motion</button>
+<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Alex's Tower</a></nav></header>
+
+<section class="hero"><div class="bgimg" style="background-image:url(img/w223-salle.webp)" role="img" aria-label="3D render of the S-Class W223 Brabus room in the portfolio tower"></div>
+<span class="badge">3D render · portfolio room</span>
+<div class="wrap"><p class="floor">Floor 01 · Case study</p>
+<h1>S-Class W223 Brabus</h1><p class="tag">A luxury limousine, simulated down to its headlights.</p>
+<p class="eyebrow">Personal project · Automotive simulation · Unreal Engine 5</p><br><span class="pill">Work in progress · Tested in-game after every change</span></div></section>
+
+<section><div class="wrap two">
+<div class="rv"><p class="eyebrow">Context &amp; objective</p><h2>Why it exists.</h2><p class="lead">A driving simulator built in Unreal Engine 5 around a Mercedes S-Class W223 Brabus, on a German autobahn, by day and by night. The aim: reproduce what makes a flagship luxury car feel special — light, ambience, driver assistance — and verify every feature in-game rather than on paper.</p></div>
+<div class="rv role" style="align-self:end"><p class="eyebrow">My role</p><p>Requirements, art direction, leading AI-assisted development (Python scripts in the editor, generated Blueprints) and in-game testing, with a “verified / not verified” status kept up to date.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><p class="eyebrow rv">Highlights</p><h2 class="rv">What we built.</h2>
+<div class="hl"><article class="rv"><h3>Matrix headlights</h3><p>High beams that carve out several vehicles at once — verified at night on a car around 60 m ahead.</p></article><article class="rv"><h3>Day / night and ambient lighting</h3><p>A day/night switch and multi-colour interior ambient lighting.</p></article><article class="rv"><h3>A car that moves like the real one</h3><p>Animated doors, bonnet, boot, seats, windows and roof; rear and driver views.</p></article><article class="rv"><h3>Driver assistance, in progress</h3><p>Distronic distance control, blind-spot monitoring and emergency braking — still being improved (emergency braking remains imprecise).</p></article></div></div></section>
+
+<section class="alt" id="lights"><div class="wrap">
+  <p class="eyebrow">How Matrix headlights work</p><h2>Light everything — except the other drivers.</h2>
+  <p class="lead">Drag the oncoming car: the high beam switches off only the segments that would dazzle it. <span class="badge b-anim">Portfolio animation</span></p>
+  <div class="mx"><svg viewBox="0 0 800 300" id="mx" role="img" aria-label="Illustration of Matrix headlight segments">
+    <defs><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity=".15"/></linearGradient></defs>
+    <rect width="800" height="300" fill="#050507"/><path d="M0 300 L330 120 L470 120 L800 300Z" fill="#111116"/><path d="M398 120 L392 300 M402 120 L408 300" stroke="#ffffff22" stroke-dasharray="14 18"/>
+    <g id="segs"></g><g id="car" style="cursor:grab"><rect x="-26" y="-12" width="52" height="22" rx="6" fill="#26262c"/><circle cx="-15" cy="-2" r="4" fill="#fff"/><circle cx="15" cy="-2" r="4" fill="#fff"/></g>
+  </svg></div>
+</div></section>
+<section id="status"><div class="wrap">
+  <p class="eyebrow">Status board</p><h2>Verified in-game, or not claimed.</h2>
+  <div class="sb">
+    <div><h3><i class="v"></i>Verified in-game</h3><ul><li>Matrix headlights (night, ~60 m)</li><li>Day / night switch</li><li>Multi-colour ambient lighting</li><li>Doors, bonnet, boot, seats, windows, roof</li><li>Rear and driver views</li></ul></div>
+    <div><h3><i class="p"></i>In progress</h3><ul><li>Distronic distance control</li><li>Blind-spot monitoring</li><li>Emergency braking (still imprecise)</li></ul></div>
+    <div><h3><i class="n"></i>Planned</h3><ul><li>Physical movement of the headlight modules</li><li>German-style rest areas and exits</li><li>Lane keeping</li><li>More credible sound and acceleration</li><li>Packaged Windows build</li></ul></div>
+  </div>
+</div></section>
+<section><div class="wrap"><p class="eyebrow rv">Gallery</p><h2 class="rv">Seen up close.</h2>
+<p class="lead rv">Each visual is labelled: real screenshots and photos, AI-generated visuals, in-engine captures and portfolio animations are kept apart.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="img/w223-autobahn.webp" alt="On the autobahn, rear view."><span class="badge">In-engine capture</span><figcaption>On the autobahn, rear view.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-phares.webp" alt="Night driving with the headlights."><span class="badge">In-engine capture</span><figcaption>Night driving with the headlights.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-interieur.webp" alt="Driver view by day."><span class="badge">In-engine capture</span><figcaption>Driver view by day.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-ambiance.webp" alt="Interior ambient lighting at night."><span class="badge">In-engine capture</span><figcaption>Interior ambient lighting at night.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-distronic.webp" alt="Distronic distance control."><span class="badge">In-engine capture</span><figcaption>Distronic distance control.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-anglemort.webp" alt="Blind-spot monitoring."><span class="badge">In-engine capture</span><figcaption>Blind-spot monitoring.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/w223-portes.webp" alt="Animated doors."><span class="badge">In-engine capture</span><figcaption>Animated doors.</figcaption></figure></div>
+
+</div></section>
+
+<section class="alt"><div class="wrap two">
+<div class="rv"><p class="eyebrow">Tools</p><ul class="chips"><li>Unreal Engine 5</li><li>Blueprints</li><li>Python (editor scripting)</li><li>AI-assisted development</li></ul>
+<p class="eyebrow mt">Skills</p><ul class="chips"><li>Automotive experience</li><li>Interaction design</li><li>Testing &amp; QA</li><li>Project leadership with AI</li></ul></div>
+<div class="rv"><p class="eyebrow">What I learned</p><p class="quote">A feature only exists once it has been seen working in-game. Keeping an honest “verified / not verified” list turned a passion project into a real product discipline — and taught me to direct AI-assisted development with precise, testable requests.</p></div>
+</div><div class="wrap"><p class="note rv">Personal project with no affiliation with Mercedes-Benz or Brabus. The 3D car model comes from a third party and was not created by me.</p></div></section>
+
+<footer><span>S-Class W223 Brabus · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin)</span><br>
+<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to Alex's Tower</a></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(()=>{const top=document.getElementById('top'),pr=document.getElementById('prog');
+const on=()=>{top.classList.toggle('solid',scrollY>innerHeight*.7);const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',on,{passive:true});on();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const m=document.getElementById('motion'),K='case-still';const set=v=>{document.body.classList.toggle('still',v);m.setAttribute('aria-pressed',v);try{localStorage.setItem(K,v?'1':'')}catch(e){}};
+let s=matchMedia('(prefers-reduced-motion: reduce)').matches;try{s=s||localStorage.getItem(K)==='1'}catch(e){}set(s);m.onclick=()=>set(!document.body.classList.contains('still'));
+const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.firstChild.src=f.querySelector('img').src;lb.firstChild.alt=f.querySelector('img').alt;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
+(()=>{const svg=document.getElementById('mx'),segs=document.getElementById('segs'),car=document.getElementById('car');const N=16,HY=120,L=110,R=690;let cx=520,cy=190;
+function draw(){const hx=400+(cx-400)*(300-HY)/(300-cy),a=(hx-L)/(R-L),w=.06+.05*(300-cy)/180;let h='';
+for(let i=0;i<N;i++){const a0=i/N,a1=(i+1)/N,off=a1>a-w&&a0<a+w;h+='<path d="M392 300 L408 300 L'+(L+a1*(R-L))+' '+HY+' L'+(L+a0*(R-L))+' '+HY+'Z" fill="url(#beam)" opacity="'+(off?0:0.5)+'" style="transition:opacity .2s"/>'}
+segs.innerHTML=h;car.setAttribute('transform','translate('+cx+' '+cy+') scale('+(.45+(cy-HY)/180*.9)+')')}
+const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*800,(e.clientY-r.top)/r.height*300]};let drag=false;
+const clampX=(x,y)=>{const hw=70+(y-HY)/180*330;return Math.max(400-hw*.95,Math.min(400+hw*.95,x))};
+car.addEventListener('pointerdown',e=>{drag=true;car.setPointerCapture(e.pointerId)});car.addEventListener('pointerup',()=>drag=false);
+car.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);cy=Math.max(135,Math.min(250,y));cx=clampX(x,cy);draw()});
+let t=0;const auto=()=>{if(!drag&&!document.body.classList.contains('still')){t+=.006;cy=190+Math.sin(t*.7)*45;cx=clampX(400+Math.sin(t)*400,cy);draw()}requestAnimationFrame(auto)};draw();auto();})();
+</script>
+</body>
+</html>

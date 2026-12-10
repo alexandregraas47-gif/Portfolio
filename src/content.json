@@ -65,7 +65,8 @@
         "User research",
         "Wix Headless"
       ],
-      "images": []
+      "images": [],
+      "link": "fashion-lab/index.html"
     },
     {
       "slug": "umami-bento",
@@ -126,7 +127,8 @@
         "Partnerships",
         "Communication"
       ],
-      "images": []
+      "images": [],
+      "link": "child-n-fun/index.html"
     },
     {
       "slug": "ksi-meridian",
@@ -144,7 +146,8 @@
         "Visual identity",
         "Websites"
       ],
-      "images": []
+      "images": [],
+      "link": "ksi-meridian/index.html"
     },
     {
       "slug": "printemps",
@@ -236,7 +239,7 @@
       "slug": "w223",
       "n": "13",
       "tag": "Personal project · Automotive simulation · Unreal Engine 5",
-      "title": "Classe S W223 Brabus",
+      "title": "S-Class W223 Brabus",
       "bg": "#0A0A0C",
       "exhibit": "car",
       "text": "A driving simulator built in Unreal Engine 5 around a Mercedes S-Class W223 Brabus, on a German autobahn by day and night. Matrix headlights that carve around several vehicles (verified at night), driver assistance (Distronic, blind spot, emergency braking), interior ambient lighting, animated doors, boot, seats and roof. Developed with AI assistance and tested in-game step by step. A personal project with no affiliation with Mercedes-Benz or Brabus; third-party 3D model.",
@@ -248,7 +251,8 @@
         "Automotive experience",
         "Interaction design"
       ],
-      "images": []
+      "images": [],
+      "link": "w223/index.html"
     }
   ],
   "contact": {

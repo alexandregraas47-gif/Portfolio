@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Lab · Alexandre Graas — case study</title>
+<meta name="description" content="Fashion Lab — Your wardrobe has talent. A case study from Alexandre Graas's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f1ea;--bg2:#efe7dc;--panel:#ffffff;--text:#1d1714;--muted:#6d625a;--line:#1d171422;--accent:#c8102e;--accent2:#8c0b20;--on:#ffffff;--disp:'Playfair Display',Inter,sans-serif;--r:22px;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:12px 0 18px}h3{font-size:1.2rem}
+p{margin:0 0 14px}.lead{font-size:clamp(1.05rem,1.8vw,1.28rem);max-width:64ch;color:var(--muted)}
+section{padding:clamp(80px,12vh,140px) 0;position:relative}.alt{background:var(--bg2)}.mt{margin-top:44px}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;transition:background .3s}
+.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .brand{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.top nav{display:flex;gap:8px}
+.btn{border:1px solid #ffffff55;background:#00000033;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px Inter;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.top.solid .btn{color:var(--text);border-color:var(--line);background:transparent}
+.btn[aria-pressed=true]{background:#fff;color:#111}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:30;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(50px,10vh,110px);overflow:hidden;color:#fff;background:#000}
+.hero .bgimg{position:absolute;inset:0;background:center/cover;transform:scale(1.08);animation:kb 26s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 30%,#000c 100%)}
+@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.floor{font:600 13px Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(3rem,11vw,8.5rem);line-height:.95;margin:14px 0 10px}
+.hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);opacity:.92;margin:0 0 20px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff44;border-radius:99px;padding:7px 14px;font-size:14px;background:#0005;backdrop-filter:blur(8px)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero .eyebrow{color:#fff;opacity:.8}
+.badge{display:inline-block;font:600 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:#000a;color:#fff;border:1px solid #ffffff3a;vertical-align:middle;white-space:nowrap}
+.hero .badge{position:absolute;right:20px;bottom:24px;z-index:3}
+.b-anim{background:var(--accent);color:var(--on);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+.role{border-left:3px solid var(--accent);padding-left:20px}
+.hl{counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.hl article{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--panel);position:relative}
+.hl article:before{counter-increment:h;content:counter(h,decimal-leading-zero);font:600 13px Inter;color:var(--accent);letter-spacing:.15em;display:block;margin-bottom:14px}
+.hl p{color:var(--muted);margin:10px 0 0}
+.gal{columns:3 280px;column-gap:16px;margin-top:34px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);position:relative;cursor:zoom-in}
+.gal img{width:100%;transition:transform .6s}.gal figure:hover img{transform:scale(1.03)}
+.gal .badge{position:absolute;left:12px;top:12px}
+.gal figcaption{padding:12px 16px 16px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.quote{font:500 clamp(1.3rem,2.8vw,2rem)/1.35 var(--disp);max-width:30em}
+.note{border:1px dashed var(--line);border-radius:16px;padding:16px 20px;color:var(--muted);font-size:14px;margin-top:40px}
+.team{color:var(--muted)}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:12px 20px;font-weight:600;text-decoration:none}
+footer{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+footer .cta{margin-top:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:90vh;border-radius:12px}
+body.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .bgimg{animation:none}.rv{opacity:1;transform:none}}
+.fl{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:30px;align-items:center}
+.closet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.piece{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:16px 10px;font:500 14px Inter;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;transition:.25s}
+.piece span{font-size:30px}.piece[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;transform:translateY(-3px)}
+.phone{justify-self:center;width:260px;aspect-ratio:9/18;border-radius:38px;background:#111;padding:12px;box-shadow:0 30px 60px #0003}
+.scr{background:#fff;border-radius:28px;height:100%;padding:22px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ph-h{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0}
+.ph-o{font:500 20px/1.3 var(--disp);margin:0;min-height:5em;color:#1d1714}
+.nudge{border:1px solid #c8102e55;border-radius:14px;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:6px;color:#1d1714;transition:.4s}
+.nudge div{display:flex;gap:6px}.nudge button{flex:1;border:0;border-radius:99px;padding:7px;font:600 11px Inter;cursor:pointer}
+.nudge .yes{background:var(--accent);color:#fff}.nudge .no{background:#eee}
+.nudge.gone{opacity:0;transform:translateY(10px);pointer-events:none}.ph-s{font-size:13px;color:#6d625a;margin:0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--panel)}.plan.hi{border-color:var(--accent)}
+.plan small{font:500 13px Inter;color:var(--muted);margin-left:6px}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tiers button{border:0;border-radius:14px;padding:26px 22px 12px;min-width:120px;text-align:left;font:600 15px Inter;cursor:pointer;background:var(--t);color:#fff;opacity:.55;transition:.25s}
+.tiers button:nth-child(-n+2){color:#1d1714}.tiers button[aria-selected=true]{opacity:1;transform:translateY(-4px);box-shadow:0 14px 30px #0002}
+@media(max-width:760px){.fl,.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="top"><span class="brand">Fashion Lab</span>
+<nav><button class="btn hide-m" id="motion" aria-pressed="false">Reduce motion</button>
+<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Alex's Tower</a></nav></header>
+
+<section class="hero"><div class="bgimg" style="background-image:url(img/fashion-lab-salle.webp)" role="img" aria-label="3D render of the Fashion Lab room in the portfolio tower"></div>
+<span class="badge">3D render · portfolio room</span>
+<div class="wrap"><p class="floor">Floor 06 · Case study</p>
+<h1>Fashion Lab</h1><p class="tag">Your wardrobe has talent.</p>
+<p class="eyebrow">Team project · Business Models &amp; Entrepreneurship · 2026</p><br><span class="pill">Working prototype · Wix Headless · EN / DE / FR</span></div></section>
+
+<section><div class="wrap two">
+<div class="rv"><p class="eyebrow">Context &amp; objective</p><h2>Why it exists.</h2><p class="lead">Fashion Lab is an app concept: you photograph the clothes you own, get daily outfit ideas, chat with an AI stylist, buy or resell pieces and earn loyalty points. Our goal was to prove the concept with a usable prototype, published as a website on Wix Headless in English, German and French, and to test a freemium business model.</p></div>
+<div class="rv role" style="align-self:end"><p class="eyebrow">My role</p><p>Creative direction, product strategy and AI-assisted development leadership within the team: defining features, testing each version on iPhone, iPad and desktop, and sending precise feedback, often with screenshots.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><p class="eyebrow rv">Highlights</p><h2 class="rv">What we built.</h2>
+<div class="hl"><article class="rv"><h3>Wardrobe first</h3><p>A journey built around photographing your real clothes: outfit ideas start from the pieces you own, before any shop suggestion.</p></article><article class="rv"><h3>Built-in resale</h3><p>For every order, a resale button to Vinted or Vestiaire Collective. On the home page, a notification suggests reselling a rarely worn piece, with a generated condition, suggested price and listing text.</p></article><article class="rv"><h3>A conversational AI stylist</h3><p>A real chat that answers in the user’s language and builds outfits from the wardrobe and the shop, with a fallback mode.</p></article><article class="rv"><h3>A business model with our own rules</h3><p>A free plan and an Atelier subscription (proposed at €9.99 per month), built from our “Free vs Atelier” spreadsheet, plus a four-tier loyalty Club.</p></article><article class="rv"><h3>Designed for every screen</h3><p>Separate layouts for iPhone, iPad portrait, iPad landscape and desktop, refined through testing on real devices.</p></article></div></div></section>
+
+<section class="alt" id="try"><div class="wrap">
+  <p class="eyebrow">Try the concept</p><h2>From your closet to an outfit.</h2>
+  <p class="lead">Pick the pieces you own: Fashion Lab starts from them. <span class="badge b-anim">Portfolio animation</span></p>
+  <div class="fl">
+    <div class="closet" role="group" aria-label="Your wardrobe">
+      <button class="piece" aria-pressed="true" data-n="Black leather tote"><span>👜</span>Black leather tote</button><button class="piece" aria-pressed="true" data-n="White shirt"><span>👔</span>White shirt</button><button class="piece" aria-pressed="true" data-n="Straight jeans"><span>👖</span>Straight jeans</button><button class="piece" aria-pressed="false" data-n="Camel coat"><span>🧥</span>Camel coat</button><button class="piece" aria-pressed="false" data-n="White sneakers"><span>👟</span>White sneakers</button><button class="piece" aria-pressed="false" data-n="Burgundy evening gown"><span>👗</span>Burgundy evening gown</button>
+    </div>
+    <div class="phone"><div class="scr">
+      <p class="ph-h">Idea of the day</p><p class="ph-o" id="outfit"></p>
+      <div class="nudge" id="nudge"><b>Not worn in a while</b><span>Burgundy evening gown · resell it?</span>
+        <div><button class="yes">Yes, sell it</button><button class="no">No, I keep it</button></div></div>
+      <p class="ph-s" id="snooze" hidden>Reminder snoozed for 30 days.</p>
+    </div></div>
+  </div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p>Wardrobe, idea of the day, AI stylist, resale buttons.</p></div>
+    <div class="plan hi"><h3>Atelier <small>proposed at €9.99 / month</small></h3><p>The premium plan, with its limits defined in our “Free vs Atelier” spreadsheet (still to be validated).</p></div>
+  </div>
+  <h3 class="mt">The Club · four tiers of Lab Points</h3>
+  <div class="tiers" role="tablist"><button role="tab" aria-selected="true" style="--t:#e9e3d8">Cotton</button><button role="tab" aria-selected="false" style="--t:#d9c7b8">Silk</button><button role="tab" aria-selected="false" style="--t:#7b2236">Velvet</button><button role="tab" aria-selected="false" style="--t:#111">Couture</button></div>
+</div></section>
+<section><div class="wrap"><p class="eyebrow rv">Gallery</p><h2 class="rv">Seen up close.</h2>
+<p class="lead rv">Each visual is labelled: real screenshots and photos, AI-generated visuals, in-engine captures and portfolio animations are kept apart.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="img/fashion-lab-site.webp" alt="The home page: orders in progress, the wardrobe and the idea of the day."><span class="badge">Real screenshot</span><figcaption>The home page: orders in progress, the wardrobe and the idea of the day.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/fashion-lab-app-1.webp" alt="Presentation slide: the platform on mobile."><span class="badge">Real screenshot</span><figcaption>Presentation slide: the platform on mobile.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/fashion-lab-app-2.webp" alt="The “not worn in a while” resale nudge, in dark mode."><span class="badge">Real screenshot</span><figcaption>The “not worn in a while” resale nudge, in dark mode.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/fashion-lab-sondage.webp" alt="Our student survey (Google Forms, 28 respondents, October 2026). Small sample, indicative results."><span class="badge">Real survey data</span><figcaption>Our student survey (Google Forms, 28 respondents, October 2026). Small sample, indicative results.</figcaption></figure></div>
+
+</div></section>
+
+<section class="alt"><div class="wrap two">
+<div class="rv"><p class="eyebrow">Tools</p><ul class="chips"><li>Wix Headless</li><li>Claude (code)</li><li>JavaScript</li><li>Device testing: iPhone · iPad · desktop</li></ul>
+<p class="eyebrow mt">Skills</p><ul class="chips"><li>Product strategy</li><li>Business model</li><li>UX testing</li><li>AI-assisted development</li></ul></div>
+<div class="rv"><p class="eyebrow">What I learned</p><p class="quote">One request at a time, tested on a real device: that short loop was our best method. Every product decision — the name, the loyalty programme, the wardrobe-first approach, resale, the subscription rules — came from the team; AI made them real. I learned to use AI as a development partner without handing it the strategy.</p></div>
+</div><div class="wrap"><p class="note rv">Concept demo: no real payment, prices and plan limits still to be validated, Couture events are examples. Listings on Vinted and Vestiaire Collective are published by the user, with their own account. Vinted and Vestiaire Collective are not partners of the project.</p></div></section>
+
+<footer><span>Fashion Lab · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin)</span><br>
+<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to Alex's Tower</a></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(()=>{const top=document.getElementById('top'),pr=document.getElementById('prog');
+const on=()=>{top.classList.toggle('solid',scrollY>innerHeight*.7);const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',on,{passive:true});on();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const m=document.getElementById('motion'),K='case-still';const set=v=>{document.body.classList.toggle('still',v);m.setAttribute('aria-pressed',v);try{localStorage.setItem(K,v?'1':'')}catch(e){}};
+let s=matchMedia('(prefers-reduced-motion: reduce)').matches;try{s=s||localStorage.getItem(K)==='1'}catch(e){}set(s);m.onclick=()=>set(!document.body.classList.contains('still'));
+const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.firstChild.src=f.querySelector('img').src;lb.firstChild.alt=f.querySelector('img').alt;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
+(()=>{const ps=[...document.querySelectorAll('.piece')],o=document.getElementById('outfit');
+const up=()=>{const s=ps.filter(p=>p.getAttribute('aria-pressed')==='true').map(p=>p.dataset.n);o.textContent=s.length?s.join(' + '):'Pick at least one piece from your wardrobe.'};
+ps.forEach(p=>p.onclick=()=>{p.setAttribute('aria-pressed',p.getAttribute('aria-pressed')!=='true');up()});up();
+const n=document.getElementById('nudge'),z=document.getElementById('snooze');
+n.querySelector('.no').onclick=()=>{n.classList.add('gone');z.hidden=false};
+n.querySelector('.yes').onclick=()=>{n.innerHTML='<b>Listing ready</b><span>Condition, suggested price and text generated → published by you on Vinted or Vestiaire Collective.</span>'};
+const ts=[...document.querySelectorAll('.tiers button')];ts.forEach(t=>t.onclick=()=>ts.forEach(x=>x.setAttribute('aria-selected',x===t)));})();
+</script>
+</body>
+</html>

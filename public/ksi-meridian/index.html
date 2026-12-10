@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSI × Meridian · Alexandre Graas — case study</title>
+<meta name="description" content="KSI × Meridian — Luxury at altitude, grounded in reality. A case study from Alexandre Graas's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{--bg:#070b18;--bg2:#0c1326;--panel:#111a33;--text:#f1ede4;--muted:#a8acb9;--line:#ffffff1c;--accent:#d4af6a;--accent2:#2f7d5b;--on:#0a0e1d;--disp:'Playfair Display',Inter,sans-serif;--r:22px;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:12px 0 18px}h3{font-size:1.2rem}
+p{margin:0 0 14px}.lead{font-size:clamp(1.05rem,1.8vw,1.28rem);max-width:64ch;color:var(--muted)}
+section{padding:clamp(80px,12vh,140px) 0;position:relative}.alt{background:var(--bg2)}.mt{margin-top:44px}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;transition:background .3s}
+.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .brand{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.top nav{display:flex;gap:8px}
+.btn{border:1px solid #ffffff55;background:#00000033;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px Inter;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.top.solid .btn{color:var(--text);border-color:var(--line);background:transparent}
+.btn[aria-pressed=true]{background:#fff;color:#111}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:30;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(50px,10vh,110px);overflow:hidden;color:#fff;background:#000}
+.hero .bgimg{position:absolute;inset:0;background:center/cover;transform:scale(1.08);animation:kb 26s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 30%,#000c 100%)}
+@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.floor{font:600 13px Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(3rem,11vw,8.5rem);line-height:.95;margin:14px 0 10px}
+.hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);opacity:.92;margin:0 0 20px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff44;border-radius:99px;padding:7px 14px;font-size:14px;background:#0005;backdrop-filter:blur(8px)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero .eyebrow{color:#fff;opacity:.8}
+.badge{display:inline-block;font:600 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:#000a;color:#fff;border:1px solid #ffffff3a;vertical-align:middle;white-space:nowrap}
+.hero .badge{position:absolute;right:20px;bottom:24px;z-index:3}
+.b-anim{background:var(--accent);color:var(--on);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+.role{border-left:3px solid var(--accent);padding-left:20px}
+.hl{counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.hl article{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--panel);position:relative}
+.hl article:before{counter-increment:h;content:counter(h,decimal-leading-zero);font:600 13px Inter;color:var(--accent);letter-spacing:.15em;display:block;margin-bottom:14px}
+.hl p{color:var(--muted);margin:10px 0 0}
+.gal{columns:3 280px;column-gap:16px;margin-top:34px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);position:relative;cursor:zoom-in}
+.gal img{width:100%;transition:transform .6s}.gal figure:hover img{transform:scale(1.03)}
+.gal .badge{position:absolute;left:12px;top:12px}
+.gal figcaption{padding:12px 16px 16px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.quote{font:500 clamp(1.3rem,2.8vw,2rem)/1.35 var(--disp);max-width:30em}
+.note{border:1px dashed var(--line);border-radius:16px;padding:16px 20px;color:var(--muted);font-size:14px;margin-top:40px}
+.team{color:var(--muted)}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:12px 20px;font-weight:600;text-decoration:none}
+footer{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+footer .cta{margin-top:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:90vh;border-radius:12px}
+body.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .bgimg{animation:none}.rv{opacity:1;transform:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:99px;padding:9px 16px;font:500 14px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.fleet svg{width:100%;max-width:820px}.fus{fill:#ffffff0d;stroke:#ffffff40}
+.fleet rect{transition:fill .4s}.cls{color:var(--muted);margin-top:10px}.cls b{color:var(--text)}
+.hz{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
+.card{aspect-ratio:1.6;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cg,linear-gradient(135deg,#d9dde3,#8d939c));color:#111;box-shadow:0 20px 50px #0007;transition:background .5s,color .5s}
+.card span{font:600 11px Inter;letter-spacing:.3em}.card b{font:600 2rem var(--disp)}.card small{opacity:.7;font-size:11px}
+.houses{display:grid;gap:10px;margin-top:28px}
+.houses details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--panel)}
+.houses summary{cursor:pointer;font:600 1.15rem var(--disp);display:flex;align-items:center;gap:14px;flex-wrap:wrap;list-style:none}
+.houses summary i{width:14px;height:14px;border-radius:50%;background:var(--h)}.houses summary small{font:400 14px Inter;color:var(--muted)}
+.houses details[open]{border-color:var(--h)}.houses p{margin:12px 0 0 28px}
+.conv{margin-top:36px;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:linear-gradient(120deg,#d4af6a14,#2f7d5b1a)}
+.conv input{width:100%;accent-color:var(--accent)}.out{font-size:1.1rem}
+@media(max-width:760px){.hz{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="top"><span class="brand">KSI × Meridian</span>
+<nav><button class="btn hide-m" id="motion" aria-pressed="false">Reduce motion</button>
+<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Alex's Tower</a></nav></header>
+
+<section class="hero"><div class="bgimg" style="background-image:url(img/ksi-meridian-salle.webp)" role="img" aria-label="3D render of the KSI × Meridian room in the portfolio tower"></div>
+<span class="badge">3D render · portfolio room</span>
+<div class="wrap"><p class="floor">Floor 04 · Case study</p>
+<h1>KSI × Meridian</h1><p class="tag">Luxury at altitude, grounded in reality.</p>
+<p class="eyebrow">Business school competition · Fictional brands · 2026</p><br><span class="pill">Two working demo websites · 9 languages</span></div></section>
+
+<section><div class="wrap two">
+<div class="rv"><p class="eyebrow">Context &amp; objective</p><h2>Why it exists.</h2><p class="lead">For a business school competition, I created KSI Airlines, a fictional airline positioned at the very top of the market, and Meridian Hospitality Group, its hotel group on the ground. My guiding principle was credibility: no “private jet” fantasy, but real airliner cabins, comparable to those of the major competitors. The goal was to build complete brands, from the fleet to the loyalty programme, and make them tangible through fully working demonstration websites.</p></div>
+<div class="rv role" style="align-self:end"><p class="eyebrow">My role</p><p>Creative direction, brand strategy and architecture, and AI-assisted product leadership: I defined the positioning, the offer architecture, the visual identities and every product decision. The code was written with Claude and the images were generated by AI, under my direction.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><p class="eyebrow rv">Highlights</p><h2 class="rv">What we built.</h2>
+<div class="hl"><article class="rv"><h3>A consistent, documented fleet</h3><p>A350-900, A350-900 ULR and 787 in three classes, A321 in two. Each aircraft has its own images and a seat map faithful to its interior.</p></article><article class="rv"><h3>A network designed like a real airline’s</h3><p>One hub per continent, realistic destinations for each aircraft type, and an interactive world map. KSI is a fictional SkyTeam member, with partner lounges.</p></article><article class="rv"><h3>A complete experience</h3><p>Booking with price estimates (Saver and Flex fares), lounge pages, “KSI Sky” in-flight entertainment with 2D and 3D flight maps, and Kai, an in-house assistant.</p></article><article class="rv"><h3>Meridian: five houses, one art of hospitality</h3><p>5 brands and 45 hotels, each with its own colour and promise, and a loyalty account shared with the airline.</p></article><article class="rv"><h3>A global brand</h3><p>Both sites in 9 languages, including Arabic (right-to-left) and Chinese; imagined partnerships with FC Barcelona and Charles Leclerc as brand ambassador.</p></article></div></div></section>
+
+<section class="alt" id="fleet"><div class="wrap">
+  <p class="eyebrow">KSI Airlines · the fleet</p><h2>Real cabins, real aircraft.</h2>
+  <div class="tabs" role="tablist" data-g="fleet"><button role="tab" aria-selected="true" data-i="0">A350-900</button><button role="tab" aria-selected="false" data-i="1">A350-900 ULR</button><button role="tab" aria-selected="false" data-i="2">787</button><button role="tab" aria-selected="false" data-i="3">A321</button></div>
+  <div class="fleet"><svg viewBox="0 0 600 140" aria-hidden="true"><path class="fus" d="M30 70 Q40 48 90 46 L520 46 Q575 50 590 70 Q575 90 520 94 L90 94 Q40 92 30 70Z"/><g id="seats"></g></svg>
+    <p class="cls" id="cls"></p></div>
+  <p class="eyebrow mt">KSI Horizon · loyalty</p>
+  <div class="hz"><div class="card" id="card"><span>KSI HORIZON</span><b id="tier">Silver</b><small>Fictional membership card</small></div>
+    <div class="tabs" role="tablist" data-g="tier"><button role="tab" aria-selected="true" data-i="0">Silver</button><button role="tab" aria-selected="false" data-i="1">Gold</button><button role="tab" aria-selected="false" data-i="2">Midnight</button><button role="tab" aria-selected="false" data-i="3">Onyx</button></div></div>
+</div></section>
+<section id="meridian"><div class="wrap">
+  <p class="eyebrow" style="color:#5fb58c">Meridian Hospitality Group</p><h2>Five houses, one art of hospitality.</h2>
+  <div class="houses"><details style="--h:#2f7d5b"><summary><i></i>Meridian Palace<small>25 urban palaces in every KSI hub</small></summary><p>Paris · New York · Tokyo · Dubai · London · Sydney…</p></details><details style="--h:#7f9bb3"><summary><i></i>Meridian Summit<small>6 mountain retreats</small></summary><p>Courchevel · St. Moritz · Aspen · Zermatt · Verbier · Whistler</p></details><details style="--h:#3fa7b5"><summary><i></i>Meridian Atoll<small>6 island resorts</small></summary><p>Baa Atoll · Mahé · Mauritius · Saint-Barthélemy · Bora Bora · Zanzibar</p></details><details style="--h:#7a1f33"><summary><i></i>Solenne<small>5 premium collection hotels</small></summary><p>Cap-Ferrat · Amalfi · Mykonos · Marbella · Geneva</p></details><details style="--h:#c0673f"><summary><i></i>Aurelia<small>3 lifestyle boutique hotels</small></summary><p>Barcelona · Berlin · Lisbon</p></details></div>
+  <div class="conv"><p><b>Meridian Circle ⇄ KSI Horizon</b> · one shared account. 1 mile = 1 point · 2 points = 1 mile.</p>
+    <label>Miles <input type="range" id="mi" min="0" max="100000" step="1000" value="20000"></label>
+    <p class="out"><span id="miv"></span> miles → <b id="pt"></b> Meridian points → back to <b id="mb"></b> miles</p></div>
+</div></section>
+<section><div class="wrap"><p class="eyebrow rv">Gallery</p><h2 class="rv">Seen up close.</h2>
+<p class="lead rv">Each visual is labelled: real screenshots and photos, AI-generated visuals, in-engine captures and portfolio animations are kept apart.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="img/ksi-site.webp" alt="KSI Airlines home page: “Beyond First Class”."><span class="badge">Real screenshot</span><figcaption>KSI Airlines home page: “Beyond First Class”.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/meridian-site.webp" alt="Meridian Hospitality Group home page."><span class="badge">Real screenshot</span><figcaption>Meridian Hospitality Group home page.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/ksi-visuel-avion.webp" alt="KSI aircraft visual."><span class="badge">AI-generated visual</span><figcaption>KSI aircraft visual.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/ksi-visuel-cabine.webp" alt="Business class cabin, modelled on real airliner interiors."><span class="badge">AI-generated visual</span><figcaption>Business class cabin, modelled on real airliner interiors.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/meridian-visuel.webp" alt="A Meridian Palace lobby."><span class="badge">AI-generated visual</span><figcaption>A Meridian Palace lobby.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/ksi-visuel-residence.webp" alt="Premium cabin visual."><span class="badge">AI-generated visual</span><figcaption>Premium cabin visual.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/ksi-partenariat-barca.webp" alt="Imagined FC Barcelona partnership jersey."><span class="badge">AI-generated visual</span><figcaption>Imagined FC Barcelona partnership jersey.</figcaption></figure></div>
+<div class="links"><a class="cta" href="https://headless-bpzjnqknsqt-alexandregraas47-1410.wix-site-host.com" target="_blank" rel="noopener">Visit KSI Airlines ↗</a><a class="cta" href="https://headless-zxsgqqtegvi-alexandregraas47-1410.wix-site-host.com" target="_blank" rel="noopener">Visit Meridian ↗</a></div>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+<div class="rv"><p class="eyebrow">Tools</p><ul class="chips"><li>Wix Headless (hosting)</li><li>Claude (code)</li><li>AI image generation</li></ul>
+<p class="eyebrow mt">Skills</p><ul class="chips"><li>Brand strategy</li><li>Brand architecture</li><li>Loyalty design</li><li>AI product leadership</li></ul></div>
+<div class="rv"><p class="eyebrow">What I learned</p><p class="quote">Building a credible brand takes as much rigour as imagination: every promise — a cabin, a route, a loyalty tier — had to hold up against the reality of the industry. Managing a brand portfolio forces you to think in systems: each brand must stand apart, yet all must speak the same language.</p></div>
+</div><div class="wrap"><p class="note rv">Entirely fictional brands: KSI Airlines and Meridian Hospitality Group do not exist, and no real booking or payment is possible. The partnerships and ambassadors are imagined for the concept, with no connection to the people and organisations mentioned.</p></div></section>
+
+<footer><span>KSI × Meridian · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin)</span><br>
+<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to Alex's Tower</a></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(()=>{const top=document.getElementById('top'),pr=document.getElementById('prog');
+const on=()=>{top.classList.toggle('solid',scrollY>innerHeight*.7);const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',on,{passive:true});on();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const m=document.getElementById('motion'),K='case-still';const set=v=>{document.body.classList.toggle('still',v);m.setAttribute('aria-pressed',v);try{localStorage.setItem(K,v?'1':'')}catch(e){}};
+let s=matchMedia('(prefers-reduced-motion: reduce)').matches;try{s=s||localStorage.getItem(K)==='1'}catch(e){}set(s);m.onclick=()=>set(!document.body.classList.contains('still'));
+const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.firstChild.src=f.querySelector('img').src;lb.firstChild.alt=f.querySelector('img').alt;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
+(()=>{const F=[{c:[['Business',8,'#d4af6a'],['Premium Economy',10,'#8aa0c8'],['Economy',26,'#46597e']],t:'Three classes: Business, Premium Economy, Economy.'},{c:[['Business',10,'#d4af6a'],['Premium Economy',12,'#8aa0c8'],['Economy',14,'#46597e']],t:'Ultra-long-range version, three classes.'},{c:[['Business',8,'#d4af6a'],['Premium Economy',8,'#8aa0c8'],['Economy',24,'#46597e']],t:'Three classes on the 787.'},{c:[['Business',8,'#d4af6a'],['Economy',30,'#46597e']],t:'Two classes on the A321.'}];
+const g=document.getElementById('seats'),cl=document.getElementById('cls');
+function fleet(i){const f=F[i],n=f.c.reduce((a,c)=>a+c[1],0);let x=100,h='';const w=410/n;f.c.forEach(([_,k,col])=>{for(let j=0;j<k;j++){h+='<rect x="'+(x+1)+'" y="56" width="'+(w-2)+'" height="12" rx="2" fill="'+col+'"/><rect x="'+(x+1)+'" y="72" width="'+(w-2)+'" height="12" rx="2" fill="'+col+'"/>';x+=w}});g.innerHTML=h;
+cl.innerHTML=f.c.map(c=>'<span style="color:'+c[2]+'">■</span> '+c[0]).join('   ')+'<br><b>'+f.t+'</b> Seat map illustrative (portfolio animation).'}
+const T=[['Silver','linear-gradient(135deg,#e6e9ee,#8d939c)','#111'],['Gold','linear-gradient(135deg,#f3dc9b,#b88a3a)','#1a1205'],['Midnight','linear-gradient(135deg,#1b2a55,#070b18)','#e8dcc0'],['Onyx','linear-gradient(135deg,#2a2a2a,#000)','#d4af6a']];
+const card=document.getElementById('card'),tier=document.getElementById('tier');
+document.querySelectorAll('.tabs').forEach(tb=>{const bs=[...tb.children];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));const i=+b.dataset.i;
+if(tb.dataset.g==='fleet')fleet(i);else{card.style.setProperty('--cg',T[i][1]);card.style.color=T[i][2];tier.textContent=T[i][0]}})});fleet(0);
+const mi=document.getElementById('mi'),f=n=>n.toLocaleString('en-US');const cv=()=>{const m=+mi.value;miv.textContent=f(m);pt.textContent=f(m);mb.textContent=f(Math.floor(m/2))};mi.oninput=cv;cv();})();
+</script>
+</body>
+</html>

@@ -22,8 +22,11 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 /* ---------- les stations ---------- */
 const projects = Object.fromEntries(CONTENT.projects.map((p) => [p.slug, p]));
 const LOBBY = TOWER.rooms.find((r) => r.slug === 'lobby');
-const rooms = TOWER.rooms.filter((r) => r.slug !== 'lobby').map((r) => ({ ...r, ...(r.slug === 'office' ? { title: CONTENT.office.title, n: '00' } : projects[r.slug]) }));
-const STATIONS = [...rooms, { slug: LOBBY ? 'lobby' : 'contact', title: CONTENT.contact.title, n: 'RDC', contact: true, focus: LOBBY?.focus }];
+const upper = TOWER.rooms.filter((r) => r.slug !== 'lobby');
+// numéro d'étage = position dans la tour (bureau tout en haut, hall = G)
+const rooms = upper.map((r, i) => ({ ...r, ...(r.slug === 'office' ? { title: CONTENT.office.title } : projects[r.slug]), n: String(upper.length - i).padStart(2, '0') }));
+const STATIONS = [...rooms, { slug: LOBBY ? 'lobby' : 'contact', title: CONTENT.contact.title, n: 'G', contact: true, focus: LOBBY?.focus }];
+const floorLabel = (s) => (s.n === 'G' ? 'Ground floor' : `Floor ${s.n}`);
 const N = STATIONS.length;
 
 /* ---------- chargement des images ---------- */
@@ -203,7 +206,7 @@ function render(t) {
   const k = Math.round(clamp(u, 0, N - 1));
   if (k !== last) {
     last = k;
-    lab.textContent = `${String(k + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    lab.textContent = floorLabel(STATIONS[k]);
     dots.forEach((b, i) => b.classList.toggle('on', i === k));
   }
   hint.style.opacity = scrollY > 40 ? 0 : 1;

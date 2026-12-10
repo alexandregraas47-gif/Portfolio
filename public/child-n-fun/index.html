@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child'N'Fun · Alexandre Graas — case study</title>
+<meta name="description" content="Child'N'Fun — Making disability visible, and inclusion concrete. A case study from Alexandre Graas's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--bg:#fbfaf6;--bg2:#eef6f5;--panel:#ffffff;--text:#17322f;--muted:#5d7370;--line:#17322f1f;--accent:#2a9d8f;--accent2:#e76f51;--on:#ffffff;--disp:'Fredoka',Inter,sans-serif;--r:22px;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:12px 0 18px}h3{font-size:1.2rem}
+p{margin:0 0 14px}.lead{font-size:clamp(1.05rem,1.8vw,1.28rem);max-width:64ch;color:var(--muted)}
+section{padding:clamp(80px,12vh,140px) 0;position:relative}.alt{background:var(--bg2)}.mt{margin-top:44px}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;transition:background .3s}
+.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .brand{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.top nav{display:flex;gap:8px}
+.btn{border:1px solid #ffffff55;background:#00000033;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px Inter;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.top.solid .btn{color:var(--text);border-color:var(--line);background:transparent}
+.btn[aria-pressed=true]{background:#fff;color:#111}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:30;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(50px,10vh,110px);overflow:hidden;color:#fff;background:#000}
+.hero .bgimg{position:absolute;inset:0;background:center/cover;transform:scale(1.08);animation:kb 26s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 30%,#000c 100%)}
+@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.floor{font:600 13px Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(3rem,11vw,8.5rem);line-height:.95;margin:14px 0 10px}
+.hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);opacity:.92;margin:0 0 20px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff44;border-radius:99px;padding:7px 14px;font-size:14px;background:#0005;backdrop-filter:blur(8px)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero .eyebrow{color:#fff;opacity:.8}
+.badge{display:inline-block;font:600 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:#000a;color:#fff;border:1px solid #ffffff3a;vertical-align:middle;white-space:nowrap}
+.hero .badge{position:absolute;right:20px;bottom:24px;z-index:3}
+.b-anim{background:var(--accent);color:var(--on);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+.role{border-left:3px solid var(--accent);padding-left:20px}
+.hl{counter-reset:h;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.hl article{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--panel);position:relative}
+.hl article:before{counter-increment:h;content:counter(h,decimal-leading-zero);font:600 13px Inter;color:var(--accent);letter-spacing:.15em;display:block;margin-bottom:14px}
+.hl p{color:var(--muted);margin:10px 0 0}
+.gal{columns:3 280px;column-gap:16px;margin-top:34px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);position:relative;cursor:zoom-in}
+.gal img{width:100%;transition:transform .6s}.gal figure:hover img{transform:scale(1.03)}
+.gal .badge{position:absolute;left:12px;top:12px}
+.gal figcaption{padding:12px 16px 16px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.quote{font:500 clamp(1.3rem,2.8vw,2rem)/1.35 var(--disp);max-width:30em}
+.note{border:1px dashed var(--line);border-radius:16px;padding:16px 20px;color:var(--muted);font-size:14px;margin-top:40px}
+.team{color:var(--muted)}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:12px 20px;font-weight:600;text-decoration:none}
+footer{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+footer .cta{margin-top:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:90vh;border-radius:12px}
+body.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .bgimg{animation:none}.rv{opacity:1;transform:none}}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.val{border:0;border-radius:24px;padding:26px 20px;min-height:190px;text-align:left;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px #17322f12;transition:.3s;font:inherit}
+.val b{font:600 1.4rem var(--disp);color:var(--accent)}.val span{color:var(--muted);font-size:15px}
+.val:hover{transform:translateY(-4px)}.val[aria-expanded=true]{background:var(--accent)}.val[aria-expanded=true] b,.val[aria-expanded=true] span{color:#fff}
+.tl{list-style:none;padding:0;margin:40px 0 0;position:relative}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 30px 46px;display:flex;flex-direction:column;gap:4px}
+.tl li:before{content:"";position:absolute;left:3px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--bg)}
+.tl i{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--c);font-style:normal}.tl b{font:600 1.2rem var(--disp)}.tl span{color:var(--muted)}
+.tl .ok{--c:var(--accent)}.tl .mid{--c:#e9a23b}.tl .ko{--c:var(--accent2)}.tl .nx{--c:#8aa}
+@media(max-width:860px){.vals{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="top"><span class="brand">Child'N'Fun</span>
+<nav><button class="btn hide-m" id="motion" aria-pressed="false">Reduce motion</button>
+<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Alex's Tower</a></nav></header>
+
+<section class="hero"><div class="bgimg" style="background-image:url(img/childnfun-salle.webp)" role="img" aria-label="3D render of the Child'N'Fun room in the portfolio tower"></div>
+<span class="badge">3D render · portfolio room</span>
+<div class="wrap"><p class="floor">Floor 05 · Case study</p>
+<h1>Child'N'Fun</h1><p class="tag">Making disability visible, and inclusion concrete.</p>
+<p class="eyebrow">Student association · ICN Business School · 2023–2024</p><br><span class="pill">Board term 2023–2024 · Team of 8</span></div></section>
+
+<section><div class="wrap two">
+<div class="rv"><p class="eyebrow">Context &amp; objective</p><h2>Why it exists.</h2><p class="lead">Child'N'Fun is the ICN Business School association that supports children with disabilities and puts disability in the spotlight: adapted activities, direct contact, and awareness-raising at school, on social media and in conferences. During my term, the goal was to create real moments with the children and to make the association better known.</p></div>
+<div class="rv role" style="align-self:end"><p class="eyebrow">My role</p><p>Board member: organising events, building partnerships with medico-social structures, communication (social media, e-mails, posters) and taking part in the end-of-term review.</p><p class="team"><b>Team:</b> Alexandre Graas, Noah Dal Borgo, Fatima Ez Zahraa Rakib, Rania Elksiouar, Cyril Taofifinua, Lyvan Tay, Jordy Mambert, Mathis Varinich</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><p class="eyebrow rv">Highlights</p><h2 class="rv">What we built.</h2>
+<div class="hl"><article class="rv"><h3>Workshops at the IME Raymond Carel</h3><p>With the Mekong association: a morning of painting, gardening and board games in Vandœuvre. Positive feedback from the director and the educators, and the partnership was approved to continue.</p></article><article class="rv"><h3>An awareness video conference</h3><p>1 h 30 with testimonies from Nicolas Zimmer and Nathalie Reis (director of the CAPS). Few participants, but a format now in place for the future, in person or hybrid.</p></article><article class="rv"><h3>An escape game with the arts society</h3><p>Prepared and promoted with the BDA (video, poster), then cancelled for organisational reasons. It still made the association better known.</p></article><article class="rv"><h3>Charity sales</h3><p>At ICN’s Village des Solidarités and during the school’s open days.</p></article></div></div></section>
+
+<section class="alt" id="values"><div class="wrap">
+  <p class="eyebrow">What we stand for</p><h2>Four values, one panda.</h2>
+  <div class="vals"><button class="val" aria-expanded="false" style="--d:0ms"><b>Inclusion</b><span>Children with disabilities belong in every activity, not beside it.</span></button><button class="val" aria-expanded="false" style="--d:90ms"><b>Empathy</b><span>Listening first: to the children, their families and their educators.</span></button><button class="val" aria-expanded="false" style="--d:180ms"><b>Equal opportunity</b><span>Giving access to experiences others take for granted.</span></button><button class="val" aria-expanded="false" style="--d:270ms"><b>Autonomy</b><span>Activities that let each child do, choose and try by themselves.</span></button></div>
+</div></section>
+<section id="term"><div class="wrap">
+  <p class="eyebrow">The term, step by step</p><h2>What happened — honestly.</h2>
+  <ol class="tl">
+    <li class="ok"><i>Kick-off</i><b>Kick-off meeting</b><span>Tasks shared out, deadlines set.</span></li>
+    <li class="ok"><i>Done</i><b>Workshops at the IME</b><span>Painting, gardening, board games — partnership approved to continue.</span></li>
+    <li class="mid"><i>Done · low turnout</i><b>Awareness video conference</b><span>1 h 30, two testimonies. A format to repeat in person.</span></li>
+    <li class="ko"><i>Cancelled</i><b>Escape game with the BDA</b><span>Promoted with a video and a poster, then cancelled for organisational reasons.</span></li>
+    <li class="ok"><i>Done</i><b>Charity sales</b><span>Village des Solidarités and open days.</span></li>
+    <li class="nx"><i>Next</i><b>Retrospective</b><span>Regular IME visits, new partners, an in-person conference, more visibility.</span></li>
+  </ol>
+</div></section>
+<section><div class="wrap"><p class="eyebrow rv">Gallery</p><h2 class="rv">Seen up close.</h2>
+<p class="lead rv">Each visual is labelled: real screenshots and photos, AI-generated visuals, in-engine captures and portfolio animations are kept apart.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="img/childnfun-logo.webp" alt="The association’s identity: the Child’N’Fun panda."><span class="badge">Original poster</span><figcaption>The association’s identity: the Child’N’Fun panda.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/childnfun-equipe-ime.webp" alt="The team on its first visit to the IME, with the Mekong association."><span class="badge">Real photo</span><figcaption>The team on its first visit to the IME, with the Mekong association.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/childnfun-affiche-conference.webp" alt="Poster for the awareness conference."><span class="badge">Original poster</span><figcaption>Poster for the awareness conference.</figcaption></figure><figure class="rv"><img loading="lazy" src="img/childnfun-affiche-escape-game.webp" alt="Promotion for the escape game with the BDA (event later cancelled)."><span class="badge">Original poster</span><figcaption>Promotion for the escape game with the BDA (event later cancelled).</figcaption></figure><figure class="rv"><img loading="lazy" src="img/childnfun-vente-solidaire.webp" alt="A charity sale stand at ICN."><span class="badge">Real photo</span><figcaption>A charity sale stand at ICN.</figcaption></figure></div>
+
+</div></section>
+
+<section class="alt"><div class="wrap two">
+<div class="rv"><p class="eyebrow">Tools</p><ul class="chips"><li>Canva</li><li>Social media</li><li>E-mail campaigns</li><li>Event planning</li></ul>
+<p class="eyebrow mt">Skills</p><ul class="chips"><li>Inclusion</li><li>Project management</li><li>Partnerships</li><li>Communication</li></ul></div>
+<div class="rv"><p class="eyebrow">What I learned</p><p class="quote">Team project management, partnerships with medico-social structures, awareness communication — and knowing how to draw an honest assessment. The term met many obstacles; the association has to reinvent itself to last: regular visits to the IME, new partnerships, an in-person conference, more visibility.</p></div>
+</div><div class="wrap"><p class="note rv">To protect their privacy, no photo of the children is shown on this page.</p></div></section>
+
+<footer><span>Child'N'Fun · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin)</span><br>
+<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to Alex's Tower</a></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(()=>{const top=document.getElementById('top'),pr=document.getElementById('prog');
+const on=()=>{top.classList.toggle('solid',scrollY>innerHeight*.7);const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',on,{passive:true});on();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const m=document.getElementById('motion'),K='case-still';const set=v=>{document.body.classList.toggle('still',v);m.setAttribute('aria-pressed',v);try{localStorage.setItem(K,v?'1':'')}catch(e){}};
+let s=matchMedia('(prefers-reduced-motion: reduce)').matches;try{s=s||localStorage.getItem(K)==='1'}catch(e){}set(s);m.onclick=()=>set(!document.body.classList.contains('still'));
+const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.firstChild.src=f.querySelector('img').src;lb.firstChild.alt=f.querySelector('img').alt;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
+document.querySelectorAll('.val').forEach(v=>v.onclick=()=>v.setAttribute('aria-expanded',v.getAttribute('aria-expanded')!=='true'));
+</script>
+</body>
+</html>
