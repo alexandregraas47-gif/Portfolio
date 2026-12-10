@@ -40,6 +40,12 @@
       "panel": "l"
     },
     {
+      "slug": "orion",
+      "count": 36,
+      "focus": 0.5,
+      "panel": "l"
+    },
+    {
       "slug": "lobby",
       "count": 36,
       "focus": 0.55,
