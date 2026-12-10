@@ -94,6 +94,19 @@
 - **Images :** `03-fashion-lab-salle.jpg`, `03-fashion-lab-site.jpg`, `03-fashion-lab-app-1.jpg`, `03-fashion-lab-app-2.jpg`, `03-fashion-lab-sondage.jpg`.
 - Lien vers le site Wix : À COMPLÉTER.
 
+### 13 · Classe S W223 Brabus — Projet personnel · Simulateur Unreal Engine 5
+- **Accroche :** une limousine de luxe, simulée jusque dans ses phares.
+- **Texte :** un simulateur de conduite construit sous Unreal Engine 5 autour d'une Mercedes Classe S W223 Brabus, sur une autoroute allemande, de jour comme de nuit.
+- **Ce qui fonctionne et a été vérifié en jeu :** phares Matrix (feux de route avec découpage autour de plusieurs véhicules, vérifié de nuit sur une voiture à environ 60 m), bascule jour/nuit, éclairage d'ambiance intérieur à plusieurs couleurs, portes, capot, coffre, sièges, vitres et toit animés, vues arrière et conducteur.
+- **Aides à la conduite simulées :** Distronic (régulation de distance), surveillance d'angle mort, freinage d'urgence — **en cours d'amélioration** (le freinage d'urgence reste imprécis).
+- **À venir :** mouvement physique des modules de phares, aires de repos et sorties à l'allemande, maintien de voie, son et accélération plus crédibles, version Windows empaquetée.
+- **Méthode :** développement assisté par IA (scripts Python dans l'éditeur, Blueprints générés), test en jeu après chaque changement, état « vérifié / non vérifié » tenu à jour.
+- **Mon rôle :** cahier des charges, direction artistique, pilotage du développement assisté par IA, tests.
+- **Mention obligatoire :** projet personnel, sans affiliation avec Mercedes-Benz ni Brabus ; modèle 3D d'origine tiers (non créé par moi).
+- **Ne pas publier :** chemins Windows, noms de fichiers ou de scripts internes, liste des touches.
+- **Compétences :** Unreal Engine 5 · Expérience automobile · Design d'interaction · Pilotage de projet avec l'IA.
+- **Images :** `13-w223-autobahn.jpg`, `13-w223-interieur.jpg`, `13-w223-ambiance.jpg`, `13-w223-phares.jpg`, `13-w223-distronic.jpg`, `13-w223-anglemort.jpg`, `13-w223-portes.jpg`.
+
 ### 02 · The Accessible Dream — Branding · Campagne ICN
 - Campagne de notoriété internationale pour ICN Business School : l'étudiant est le héros, ICN est la rampe de lancement. Trois piliers (Prove it, Live it, Reach it), un court-métrage, des Future Talks et la signature « Dream Big. Start Here. ».
 - Avec Axelle Thomas, Adrita Dam, Gerardo Hidalgo.

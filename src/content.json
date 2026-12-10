@@ -230,6 +230,24 @@
       ],
       "images": [],
       "link": "orion/index.html"
+    },
+    {
+      "slug": "w223",
+      "n": "13",
+      "tag": "Projet personnel · Simulation automobile · Unreal Engine 5",
+      "title": "Classe S W223 Brabus",
+      "bg": "#0A0A0C",
+      "exhibit": "car",
+      "text": "Un simulateur de conduite construit sous Unreal Engine 5 autour d'une Mercedes Classe S W223 Brabus, sur une autoroute allemande de jour comme de nuit. Phares Matrix avec découpage autour de plusieurs véhicules (vérifié de nuit), aides à la conduite (Distronic, angle mort, freinage d'urgence), éclairage d'ambiance intérieur, portes, coffre, sièges et toit animés. Développé avec l'assistance de l'IA, testé en jeu étape par étape. Projet personnel, sans affiliation avec Mercedes-Benz ni Brabus ; modèle 3D d'origine tiers.",
+      "role": "Cahier des charges, direction artistique, pilotage du développement assisté par IA, tests en jeu",
+      "team": [],
+      "chips": [
+        "Projet personnel",
+        "Unreal Engine 5",
+        "Expérience automobile",
+        "Design d'interaction"
+      ],
+      "images": []
     }
   ],
   "contact": {
@@ -270,6 +288,11 @@
       "slug": "orion",
       "focus": 0.5,
       "panel": "l"
+    },
+    {
+      "slug": "w223",
+      "focus": 0.45,
+      "panel": "r"
     },
     {
       "slug": "lobby",
