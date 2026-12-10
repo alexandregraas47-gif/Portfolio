@@ -77,23 +77,23 @@ STATIONS.forEach((s, k) => {
   } else if (s.contact) {
     sec.classList.add('end');
     const S = CONTENT.site || {};
-    const links = (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '<span>[email à ajouter]</span>')
-      + (S.linkedin ? `<a href="${esc(S.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '<span>[LinkedIn à ajouter]</span>')
+    const links = (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '<span>[email to add]</span>')
+      + (S.linkedin ? `<a href="${esc(S.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '<span>[LinkedIn to add]</span>')
       + (S.pdf ? `<a href="${esc(BASE + S.pdf)}" download>Portfolio PDF ↓</a>` : '');
-    sec.innerHTML = `<div class="box"><span class="tag accent">Une idée, un projet ?</span><h2 class="big">Parlons-en.</h2><div class="links">${links}</div><button class="pill" data-top type="button">Remonter au bureau ↑</button></div>`;
+    sec.innerHTML = `<div class="box"><span class="tag accent">An idea, a project?</span><h2 class="big">Let's talk.</h2><div class="links">${links}</div><button class="pill" data-top type="button">Back to the office ↑</button></div>`;
   } else {
     sec.classList.add(s.panel === 'r' ? 'r' : 'l');
-    const extra = (s.role ? `<p class="role"><b>Mon rôle :</b> ${esc(s.role)}</p>` : '')
-      + (s.team?.length ? `<p class="team"><span class="serif">avec</span> ${s.team.map(esc).join(', ')}</p>` : '');
-    sec.innerHTML = `<div class="box"><span class="num big" aria-hidden="true">${esc(s.n)}</span><span class="tag">${esc(s.tag)}</span><h2 class="big">${esc(s.title)}</h2><div class="more"><p>${esc(s.text)}</p>${extra}<ul class="chips">${(s.chips || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${s.link ? `<a class="pill case" href="${esc(BASE + s.link)}">Voir l'étude de cas ↗</a>` : ''}</div><button class="toggle" type="button" aria-expanded="false">En savoir plus</button></div>`;
+    const extra = (s.role ? `<p class="role"><b>My role:</b> ${esc(s.role)}</p>` : '')
+      + (s.team?.length ? `<p class="team"><span class="serif">with</span> ${s.team.map(esc).join(', ')}</p>` : '');
+    sec.innerHTML = `<div class="box"><span class="num big" aria-hidden="true">${esc(s.n)}</span><span class="tag">${esc(s.tag)}</span><h2 class="big">${esc(s.title)}</h2><div class="more"><p>${esc(s.text)}</p>${extra}<ul class="chips">${(s.chips || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${s.link ? `<a class="pill case" href="${esc(BASE + s.link)}">View the case study ↗</a>` : ''}</div><button class="toggle" type="button" aria-expanded="false">Read more</button></div>`;
     const tg = sec.querySelector('.toggle');
-    tg.addEventListener('click', () => { const o = sec.classList.toggle('open'); tg.setAttribute('aria-expanded', o); tg.textContent = o ? 'Réduire' : 'En savoir plus'; });
+    tg.addEventListener('click', () => { const o = sec.classList.toggle('open'); tg.setAttribute('aria-expanded', o); tg.textContent = o ? 'Show less' : 'Read more'; });
   }
   hud.insertBefore(sec, $('#hint'));
   panels.push(sec);
   const b = document.createElement('button');
   b.type = 'button';
-  b.setAttribute('aria-label', `Aller à : ${s.title}`);
+  b.setAttribute('aria-label', `Go to: ${s.title}`);
   b.addEventListener('click', () => goto(k));
   dotsEl.appendChild(b);
 });

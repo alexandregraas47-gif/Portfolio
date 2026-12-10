@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -402,7 +402,7 @@ const FEATS=[
  {st:'exp',fr:['Réveil double clap','Détecteur acoustique distinct du LLM, double clap + « Bonjour ORION ».','Premier essai physique en échec ; révision non validée.'],en:['Double-clap wake-up','Acoustic detector separate from the LLM, double clap + “Bonjour ORION”.','First physical test failed; revision not validated.']},
  {st:'exp',fr:['Gestes caméra','Paume pour arrêter, pouce pour le volume, à la demande.','Pas de validation sur matériel.'],en:['Camera gestures','Palm to stop, thumb for volume, on demand.','Not validated on hardware.']}];
 
-let lang=(()=>{try{return localStorage.getItem('orion-lang')||'fr'}catch(e){return 'fr'}})();
+let lang=(()=>{try{return localStorage.getItem('orion-lang')||'en'}catch(e){return 'fr'}})();
 let current='brain';
 const $=s=>document.querySelector(s);
 const t=k=>I18N[lang][k];

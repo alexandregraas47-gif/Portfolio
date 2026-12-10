@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobalCareer · Alexandre Graas</title>
+<meta name="description" content="GlobalCareer — une plateforme de recherche professionnelle assistée par IA qui transforme la mobilité internationale en voyage. Étude de cas du portfolio d'Alexandre Graas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#070b13;--bg2:#0b111d;--panel:#121a28;--line:#ffffff1c;--text:#f7f7fa;--muted:#a8b2c3;--gold:#f0d4af;--gold2:#d9b07a;--blue:#5d8bff;--ok:#5fd4a0;--demo:#7aa3ff;--exp:#ffb35c;--r:24px;--max:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font:600 12px/1 Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;margin:16px 0 20px}
+h3{font-size:1.25rem;letter-spacing:-.01em}
+p{color:#cfd5e2;margin:0 0 14px}
+.lead{font-size:clamp(1.08rem,1.9vw,1.35rem);color:#dde2ee;max-width:60ch}
+section{position:relative;padding:clamp(90px,14vh,170px) 0}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#070b13ee,#070b1300)}
+.brand{font-weight:700;letter-spacing:-.02em}.brand b{color:var(--gold)}
+.top nav{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#ffffff0d;color:var(--text);border-radius:999px;padding:8px 14px;font:500 13px Inter;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#ffffff44}.btn[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);padding:8px 12px;font:600 12px Inter;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.progress{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:31;width:0}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px;border:1px solid}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-real{color:var(--ok);border-color:#5fd4a055;background:#5fd4a012}
+.b-demo{color:var(--demo);border-color:#7aa3ff55;background:#7aa3ff12}
+.b-anim{color:var(--gold);border-color:#f0d4af55;background:#f0d4af10}
+.b-exp{color:var(--exp);border-color:#ffb35c55;background:#ffb35c12}
+
+/* 1 · hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px 0 50px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 42%,#5d8bff26,transparent 70%),radial-gradient(35% 30% at 50% 70%,#f0d4af14,transparent 70%)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.globeWrap{position:relative;width:min(78vw,460px);aspect-ratio:1;margin:0 auto 18px}
+.globeWrap canvas{width:100%;height:100%}
+.hero h1{font-size:clamp(3rem,10vw,7rem);line-height:.95;letter-spacing:-.045em}
+.hero h1 .dot{color:var(--gold)}
+.hero .sub{font-size:clamp(1.3rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;margin:8px 0 18px}
+.hero .lead{margin:0 auto 22px;color:var(--muted)}
+.chip{display:inline-flex;gap:8px;align-items:center;font:500 13px Inter;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+
+/* 2 · problème */
+.chaos{position:relative;height:min(70vh,560px);margin-top:30px}
+.frag{position:absolute;left:50%;top:50%;width:min(260px,62vw);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 20px 60px #0008;will-change:transform}
+.frag small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.frag b{font-weight:600;font-size:15px}
+.frag .x{color:#ff6b7d}.frag .w{color:var(--exp)}
+.solve{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;width:min(560px,90vw)}
+.solve h3{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.03em}
+
+/* 3 · meet */
+.device{position:relative;margin:40px auto 0;max-width:980px}
+.laptop{border-radius:22px;padding:10px;background:linear-gradient(#1b2436,#0d1320);border:1px solid #ffffff22;box-shadow:0 40px 120px #000a,0 0 0 1px #000}
+.laptop img{border-radius:14px}
+.phone{position:absolute;right:-2%;bottom:-8%;width:20%;min-width:110px;border-radius:26px;padding:6px;background:#0d1320;border:1px solid #ffffff2a;box-shadow:0 30px 80px #000c}
+.phone img{border-radius:20px}
+.cap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:30px;color:var(--muted);font-size:14px}
+
+/* 4 · explore (collant) */
+.explore{padding:0}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;max-width:var(--max);margin:0 auto;padding:80px 20px 40px}
+.stage .globeWrap{width:min(46vw,520px)}
+.trip{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.trip .route{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;letter-spacing:-.03em;margin:10px 0 4px}
+.trip .km{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;color:var(--gold);line-height:1}
+.trip .lbl{font:600 11px Inter;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:6px}
+.legs{display:flex;gap:6px;margin-top:18px}
+.legs span{flex:1;height:3px;border-radius:3px;background:#ffffff1a;overflow:hidden}
+.legs span i{display:block;height:100%;width:0;background:var(--gold)}
+.spacer{height:420vh}
+.realFlight{margin-top:18px}
+.realFlight img{border-radius:16px;border:1px solid var(--line)}
+
+/* 5 · pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px;position:relative}
+.pipe::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:2px;background:linear-gradient(90deg,#ffffff14,#f0d4af66,#ffffff14)}
+.st{position:relative;text-align:center;padding-top:0}
+.st .ic{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font:700 15px Inter;color:var(--gold);transition:all .5s;position:relative;z-index:1}
+.st.on .ic{border-color:var(--gold);box-shadow:0 0 0 6px #f0d4af14,0 0 30px #f0d4af44;color:var(--text)}
+.st h3{font-size:1rem;margin-bottom:6px}
+.st p{font-size:14px;color:var(--muted);margin:0}
+.when{display:flex;gap:10px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.when span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;background:#ffffff08}
+.when span b{color:var(--gold)}
+
+/* 6 · studio */
+.studio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.card .n{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--gold),#f0d4af22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h3{margin:14px 0 8px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+.doc{margin-top:18px;height:120px;border-radius:12px;background:#0b111d;border:1px solid var(--line);padding:12px;display:grid;gap:7px;align-content:start}
+.doc i{display:block;height:7px;border-radius:4px;background:#ffffff1c}
+.doc i.hl{background:#f0d4af66}.doc i.flag{background:#ff6b7d88}
+.card.on{border-color:#f0d4af66}
+.guard{margin-top:22px;text-align:center;font-weight:600;color:var(--gold)}
+
+/* 7 · idée → produit */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.step{border-top:2px solid var(--gold2);padding-top:16px}
+.step h3{font-size:1.05rem;margin-bottom:6px}.step p{font-size:15px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{padding:9px 0;border-bottom:1px solid var(--line);color:#cfd5e2;font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;background:#ffffff08}
+.big{font-size:clamp(3rem,9vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--gold)}
+
+/* 8 · au-delà */
+.aud{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+.aud span{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;background:var(--panel);font-weight:600;font-size:15px}
+.note{font-size:14px;color:#8f98ab;margin-top:16px}
+.closing{font-size:clamp(1.6rem,4.2vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;max-width:22ch;margin:0 auto}
+.closing em{font-style:normal;color:var(--gold)}
+.role{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0}
+.role span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+footer{padding:40px 0 70px;text-align:center;color:var(--muted);font-size:14px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;gap:10px;padding-top:70px}
+  .stage .globeWrap{width:min(68vw,340px)}
+  .pipe{grid-template-columns:repeat(3,1fr);row-gap:26px}.pipe::before{display:none}
+  .studio,.timeline,.cols{grid-template-columns:1fr}
+  .aud{grid-template-columns:repeat(2,1fr)}
+  .top .hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top">
+  <span class="brand">GlobalCareer<b>.</b></span>
+  <nav>
+    <a class="btn hide-m" href="../" data-i="back" onclick="if(history.length>1){history.back();return false}">← La Tour d'Alex</a>
+    <button class="btn" id="motion" aria-pressed="true" data-i="motion">Animations</button>
+    <div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+</header>
+
+<!-- 1 · THE WORLD IS YOUR WORKPLACE -->
+<section class="hero" aria-labelledby="h1">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="globeWrap"><canvas id="globeHero" role="img" data-i-aria="globeAlt" aria-label="Globe animé avec des trajectoires de vol (animation du portfolio)"></canvas></div>
+    <p class="eyebrow" data-i="s1k">The world is your workplace</p>
+    <h1 id="h1">GlobalCareer<span class="dot">.</span></h1>
+    <p class="sub" data-i="head">Votre prochaine destination commence ici.</p>
+    <p class="lead" data-i="subt">Une plateforme de recherche professionnelle assistée par intelligence artificielle qui transforme la mobilité internationale en une expérience personnalisée, automatisée et immersive.</p>
+    <span class="chip"><i></i><span data-i="status">Prototype fonctionnel · Projet personnel · Développé avec l'assistance de l'IA</span></span>
+  </div>
+</section>
+
+<!-- 2 · THE PROBLEM -->
+<section id="problem" aria-labelledby="h2p" style="padding-bottom:40px">
+  <div class="wrap center">
+    <p class="eyebrow reveal" data-i="s2k">Le problème</p>
+    <h2 id="h2p" class="reveal" data-i="s2t">Chercher à l'étranger, c'est se perdre.</h2>
+    <p class="lead reveal" data-i="s2l">Alexandre voulait partir travailler à l'international — en Australie notamment. Il a trouvé une recherche fastidieuse, éparpillée et démotivante.</p>
+  </div>
+  <div class="chaos" id="chaos">
+    <div class="frag" data-x="-330" data-y="-170" data-r="-8"><small data-i="f1k">12 onglets ouverts</small><b data-i="f1">Jobboards, sites carrières, LinkedIn…</b></div>
+    <div class="frag" data-x="210" data-y="-190" data-r="6"><small data-i="f2k">Annonce</small><b><span class="x" data-i="f2">Expirée</span> <span data-i="f2b">depuis 3 semaines</span></b></div>
+    <div class="frag" data-x="-380" data-y="60" data-r="5"><small data-i="f3k">Visa</small><b><span class="w" data-i="f3">Éligibilité ?</span> <span data-i="f3b">Conditions introuvables</span></b></div>
+    <div class="frag" data-x="260" data-y="40" data-r="-5"><small data-i="f4k">Document</small><b>CV_final_v7_<span data-i="f4">vraimentfinal</span>.pdf</b></div>
+    <div class="frag" data-x="-120" data-y="200" data-r="3"><small data-i="f5k">Suivi</small><b data-i="f5">« J'ai déjà postulé là-bas ? »</b></div>
+    <div class="frag" data-x="120" data-y="230" data-r="-3"><small data-i="f6k">Doublon</small><b data-i="f6">La même offre, sur trois sites</b></div>
+    <div class="solve" id="solve"><span class="badge b-anim" data-i="illu">Illustration</span><h3 style="margin-top:14px" data-i="solve">Et si la recherche ressemblait à un voyage ?</h3></div>
+  </div>
+</section>
+
+<!-- 3 · MEET GLOBALCAREER -->
+<section aria-labelledby="h3m">
+  <div class="wrap center">
+    <p class="eyebrow reveal" data-i="s3k">Découvrez GlobalCareer</p>
+    <h2 id="h3m" class="reveal" data-i="s3t">Rechercher un emploi comme on explore le monde.</h2>
+    <p class="lead reveal" data-i="s3l">Une application web privée, accessible depuis l'ordinateur, la tablette ou le téléphone. La veille tourne seule, dans le cloud : l'ordinateur d'Alexandre n'a pas besoin de rester allumé.</p>
+    <div class="device reveal">
+      <div class="laptop"><img src="img/ui_home.webp" width="1600" height="900" loading="lazy" data-i-alt="alt1" alt="Capture réelle de l'accueil de GlobalCareer : globe et pays"></div>
+      <div class="phone"><img src="img/ui_phone.webp" width="430" height="932" loading="lazy" data-i-alt="alt2" alt="Capture réelle de GlobalCareer sur téléphone"></div>
+    </div>
+    <div class="cap"><span class="badge b-real" data-i="real">Capture réelle</span><span class="badge b-demo" data-i="demo">Données de démonstration</span><span data-i="cap1">L'interface v2, avec des offres fictives pour protéger les vraies données.</span></div>
+  </div>
+</section>
+
+<!-- 4 · EXPLORE YOUR FUTURE -->
+<section class="explore" aria-labelledby="h4e">
+  <div class="stage">
+    <div class="globeWrap"><canvas id="globeTrip" role="img" data-i-aria="tripAlt" aria-label="Globe : voyage animé entre plusieurs villes"></canvas></div>
+    <div>
+      <p class="eyebrow" data-i="s4k">Explorez votre avenir</p>
+      <h2 id="h4e" style="font-size:clamp(2rem,4.6vw,3.6rem)" data-i="s4t">Chaque offre devient une destination.</h2>
+      <div class="trip" aria-live="polite">
+        <span class="badge b-anim" data-i="anim">Animation du portfolio</span>
+        <div class="route" id="route">Berlin → Tokyo</div>
+        <div class="km" id="km">8 920 km</div>
+        <div class="lbl" data-i="ortho">Distance orthodromique</div>
+        <div class="legs" id="legs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      </div>
+      <p style="margin-top:16px;font-size:15px;color:var(--muted)" data-i="s4l">Dans l'application, on fait glisser le globe, on choisit un pays, et un vol animé part de Berlin vers la destination, avec sa distance et sa durée. Ici, le défilement fait le voyage à votre place.</p>
+
+    </div>
+  </div>
+  <div class="spacer" id="tripSpacer"></div>
+  <figure class="realFlight wrap reveal" style="margin:0 auto 60px;max-width:900px"><img src="img/ui_flight.webp" width="1600" height="900" loading="lazy" data-i-alt="alt3" alt="Capture réelle : vol animé Berlin → Japon dans GlobalCareer"><figcaption class="cap" style="justify-content:flex-start;margin-top:10px"><span class="badge b-real" data-i="real">Capture réelle</span><span data-i="cap3">Le vrai vol Berlin → Japon de l'application.</span></figcaption></figure>
+</section>
+
+<!-- 5 · INTELLIGENCE BEHIND THE JOURNEY -->
+<section aria-labelledby="h5i" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))">
+  <div class="wrap center">
+    <p class="eyebrow reveal" data-i="s5k">L'intelligence derrière le voyage</p>
+    <h2 id="h5i" class="reveal" data-i="s5t">Une veille qui travaille pendant que vous dormez.</h2>
+    <p class="lead reveal" data-i="s5l">Le moteur collecte, vérifie, dédoublonne et classe les pistes, puis l'interface les transforme en destinations.</p>
+    <div class="pipe" id="pipe">
+      <div class="st"><div class="ic">01</div><h3 data-i="p1">Sources</h3><p data-i="p1d">Sites carrières d'entreprises et plateformes de recrutement compatibles</p></div>
+      <div class="st"><div class="ic">02</div><h3 data-i="p2">Automatisation</h3><p data-i="p2d">GitHub Actions lance la veille, sans ordinateur allumé</p></div>
+      <div class="st"><div class="ic">03</div><h3 data-i="p3">Moteur Python</h3><p data-i="p3d">Collecte, extraction des dates et contrats, doublons écartés, classement</p></div>
+      <div class="st"><div class="ic">04</div><h3 data-i="p4">Vérification</h3><p data-i="p4d">Disponibilité des liens contrôlée quand la source le permet</p></div>
+      <div class="st"><div class="ic">05</div><h3 data-i="p5">Google Sheets</h3><p data-i="p5d">Le registre : pistes, offres, suivi, journal des veilles</p></div>
+      <div class="st"><div class="ic">06</div><h3 data-i="p6">L'application</h3><p data-i="p6d">Apps Script sert l'interface : globe, fiches, suivi, Studio</p></div>
+    </div>
+    <div class="when reveal"><span><b>09:00</b> Berlin</span><span><b>17:00</b> Berlin</span><span data-i="twice">Deux veilles par jour</span></div>
+    <p class="note reveal" data-i="s5n">Les informations confirmées sont distinguées de celles qui restent à vérifier ; les pistes trop anciennes sont archivées, jamais supprimées.</p>
+  </div>
+</section>
+
+<!-- 6 · YOUR APPLICATION, REIMAGINED -->
+<section aria-labelledby="h6s">
+  <div class="wrap center">
+    <p class="eyebrow reveal" data-i="s6k">Votre candidature, réinventée</p>
+    <h2 id="h6s" class="reveal" data-i="s6t">Application Studio.</h2>
+    <p class="lead reveal" data-i="s6l">Trois étapes avec Google Gemini, pour une candidature sur mesure et honnête.</p>
+    <div class="studio" id="studio">
+      <div class="card"><div class="n">1</div><h3 data-i="a1">Analyser</h3><p data-i="a1d">L'annonce est lue et comparée au profil : compatibilité, attentes, points à vérifier.</p><div class="doc"><i style="width:90%"></i><i class="hl" style="width:60%"></i><i style="width:75%"></i><i class="hl" style="width:40%"></i><i style="width:82%"></i></div></div>
+      <div class="card"><div class="n">2</div><h3 data-i="a2">Personnaliser</h3><p data-i="a2d">Le CV est adapté et une lettre de motivation personnalisée est rédigée, à relire et modifier.</p><div class="doc"><i style="width:50%;background:#f0d4af"></i><i style="width:88%"></i><i style="width:70%"></i><i style="width:92%"></i><i style="width:64%"></i></div></div>
+      <div class="card"><div class="n">3</div><h3 data-i="a3">Auditer</h3><p data-i="a3d">Une relecture IA traque les incohérences, les exagérations et les informations non justifiées.</p><div class="doc"><i style="width:86%"></i><i class="flag" style="width:46%"></i><i style="width:78%"></i><i style="width:90%"></i><i class="flag" style="width:30%"></i></div></div>
+    </div>
+    <p class="guard reveal" data-i="guard">Vous gardez la main : GlobalCareer n'envoie aucune candidature automatiquement.</p>
+    <p class="note reveal" data-i="s6n">Un mode local, sans clé, prépare aussi une base à relire ; l'appel à Gemini demande un consentement explicite dans l'interface.</p>
+  </div>
+</section>
+
+<!-- l'expérience aviation -->
+<section aria-labelledby="h6b" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="cols" style="align-items:center;grid-template-columns:1fr 1fr">
+      <div class="reveal">
+        <p class="eyebrow" data-i="avK">Une expérience inspirée de l'aviation</p>
+        <h2 id="h6b" style="font-size:clamp(2rem,4.6vw,3.4rem)" data-i="avT">Du design émotionnel pour une tâche ingrate.</h2>
+        <ul class="list">
+          <li data-i="av1">Globe terrestre interactif et avion en 3D</li>
+          <li data-i="av2">Déplacements animés entre les destinations</li>
+          <li data-i="av3">Photographies des villes</li>
+          <li data-i="av4">Interface inspirée des écrans de divertissement à bord</li>
+          <li data-i="av5">Carillons et ambiances sonores originales, désactivables</li>
+        </ul>
+        <p class="note" data-i="avN">Bleu nuit, noir et champagne : l'identité vise une connexion émotionnelle avec chaque destination, et une recherche plus engageante.</p>
+      </div>
+      <figure class="reveal" style="margin:0"><img src="img/ui_offers.webp" width="1180" height="820" loading="lazy" style="border-radius:18px;border:1px solid var(--line)" data-i-alt="alt4" alt="Capture réelle : page d'offres d'un pays dans GlobalCareer"><figcaption class="cap" style="justify-content:flex-start"><span class="badge b-real" data-i="real">Capture réelle</span><span class="badge b-demo" data-i="demo">Données de démonstration</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FROM IDEA TO PRODUCT -->
+<section aria-labelledby="h7">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i="s7k">De l'idée au produit</p>
+    <h2 id="h7" class="reveal" data-i="s7t">Concevoir, piloter, tester, recommencer.</h2>
+    <div class="timeline reveal">
+      <div class="step"><h3 data-i="t1">Le besoin</h3><p data-i="t1d">Une frustration personnelle transformée en cahier des charges.</p></div>
+      <div class="step"><h3 data-i="t2">Le concept</h3><p data-i="t2d">La recherche d'emploi comme un voyage : identité aéronautique premium.</p></div>
+      <div class="step"><h3 data-i="t3">Le prototype</h3><p data-i="t3d">Moteur, automatisation, interface, Studio : construits avec l'assistance de l'IA.</p></div>
+      <div class="step"><h3 data-i="t4">L'itération</h3><p data-i="t4d">Tests personnels, anomalies relevées, version 2 de l'interface.</p></div>
+    </div>
+    <div class="cols reveal">
+      <div class="card">
+        <p class="eyebrow" data-i="resK">Résultat au 4 décembre 2026</p>
+        <div class="big" style="margin-top:14px">155</div>
+        <p style="margin-top:8px" data-i="res">pistes professionnelles détectées dans l'interface — des opportunités repérées, pas 155 offres toutes vérifiées ou compatibles.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow" data-i="limK">Ce qui reste à améliorer</p>
+        <ul class="list">
+          <li data-i="l1">Accès automatisé à certaines annonces LinkedIn</li>
+          <li data-i="l2">Qualification des pistes et informations parfois incomplètes</li>
+          <li data-i="l3">Dépendance aux sources externes et aux quotas</li>
+          <li data-i="l4">Conçu pour un seul utilisateur</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:30px">
+      <p class="eyebrow" data-i="skK">Compétences mobilisées</p>
+      <div class="skills"><span>Product Management</span><span>Brand Management</span><span>UX/UI Design</span><span>AI Integration</span><span>Workflow Automation</span><span>Gamification</span><span>Design Thinking</span><span>Rapid Prototyping</span><span>Customer Experience</span><span>Entrepreneurial Mindset</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · BEYOND THE PROTOTYPE -->
+<section aria-labelledby="h8" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+  <div class="wrap center">
+    <p class="eyebrow reveal" data-i="s8k">Au-delà du prototype</p>
+    <h2 id="h8" class="reveal" data-i="s8t">Et si d'autres partaient aussi ?</h2>
+    <p class="lead reveal" data-i="s8l">GlobalCareer pourrait un jour servir d'autres candidats à la mobilité internationale.</p>
+    <div class="aud reveal"><span data-i="u1">Étudiants</span><span data-i="u2">Jeunes diplômés</span><span data-i="u3">Candidats à l'international</span><span data-i="u4">Écoles de commerce</span><span data-i="u5">Services carrières</span></div>
+    <p class="note reveal" data-i="s8n">Pistes à étudier : freemium, abonnement, licence institutionnelle. Ce n'est pas une entreprise : aucune validation commerciale ni aucun revenu à ce jour. Il faudrait d'abord valider le marché, une architecture multi-utilisateur sécurisée, les droits des visuels et la conformité.</p>
+    <div style="margin-top:80px" class="reveal">
+      <div class="role"><span>Project Creator</span><span>Product Designer</span><span>Product Manager</span><span>Creative Director</span><span>AI-assisted Product Builder</span></div>
+      <p class="lead" style="margin:0 auto 30px" data-i="role">Alexandre a défini la vision, les fonctionnalités, les parcours, l'identité visuelle, les animations et les exigences, puis testé et amélioré chaque version. Le code a été développé avec l'assistance d'intelligences artificielles génératives.</p>
+      <p class="closing" data-i="close">GlobalCareer, ce n'est pas seulement trouver un emploi. <em>C'est redessiner le voyage.</em></p>
+    </div>
+  </div>
+</section>
+
+<footer><span data-i="foot">GlobalCareer · un projet d'Alexandre Graas · Brand & Marketing Management, ICN Business School (Berlin)</span><br><br><a class="btn" href="../" data-i="back" onclick="if(history.length>1){history.back();return false}">← La Tour d'Alex</a></footer>
+
+<script>
+const T={fr:{back:"← La Tour d'Alex",motion:"Animations",globeAlt:"Globe animé avec des trajectoires de vol (animation du portfolio)",tripAlt:"Globe : voyage animé entre plusieurs villes",
+s1k:"The world is your workplace",head:"Votre prochaine destination commence ici.",subt:"Une plateforme de recherche professionnelle assistée par intelligence artificielle qui transforme la mobilité internationale en une expérience personnalisée, automatisée et immersive.",status:"Prototype fonctionnel · Projet personnel · Développé avec l'assistance de l'IA",
+s2k:"Le problème",s2t:"Chercher à l'étranger, c'est se perdre.",s2l:"Alexandre voulait partir travailler à l'international — en Australie notamment. Il a trouvé une recherche fastidieuse, éparpillée et démotivante.",f1k:"12 onglets ouverts",f1:"Jobboards, sites carrières, LinkedIn…",f2k:"Annonce",f2:"Expirée",f2b:"depuis 3 semaines",f3k:"Visa",f3:"Éligibilité ?",f3b:"Conditions introuvables",f4k:"Document",f4:"vraimentfinal",f5k:"Suivi",f5:"« J'ai déjà postulé là-bas ? »",f6k:"Doublon",f6:"La même offre, sur trois sites",illu:"Illustration",solve:"Et si la recherche ressemblait à un voyage ?",
+s3k:"Découvrez GlobalCareer",s3t:"Rechercher un emploi comme on explore le monde.",s3l:"Une application web privée, accessible depuis l'ordinateur, la tablette ou le téléphone. La veille tourne seule, dans le cloud : l'ordinateur d'Alexandre n'a pas besoin de rester allumé.",real:"Capture réelle",demo:"Données de démonstration",cap1:"L'interface v2, avec des offres fictives pour protéger les vraies données.",alt1:"Capture réelle de l'accueil de GlobalCareer : globe et pays",alt2:"Capture réelle de GlobalCareer sur téléphone",alt3:"Capture réelle : vol animé Berlin → Japon dans GlobalCareer",alt4:"Capture réelle : page d'offres d'un pays dans GlobalCareer",
+s4k:"Explorez votre avenir",s4t:"Chaque offre devient une destination.",anim:"Animation du portfolio",ortho:"Distance orthodromique",s4l:"Dans l'application, on fait glisser le globe, on choisit un pays, et un vol animé part de Berlin vers la destination, avec sa distance et sa durée. Ici, le défilement fait le voyage à votre place.",cap3:"Le vrai vol Berlin → Japon de l'application.",
+s5k:"L'intelligence derrière le voyage",s5t:"Une veille qui travaille pendant que vous dormez.",s5l:"Le moteur collecte, vérifie, dédoublonne et classe les pistes, puis l'interface les transforme en destinations.",p1:"Sources",p1d:"Sites carrières d'entreprises et plateformes de recrutement compatibles",p2:"Automatisation",p2d:"GitHub Actions lance la veille, sans ordinateur allumé",p3:"Moteur Python",p3d:"Collecte, extraction des dates et contrats, doublons écartés, classement",p4:"Vérification",p4d:"Disponibilité des liens contrôlée quand la source le permet",p5:"Google Sheets",p5d:"Le registre : pistes, offres, suivi, journal des veilles",p6:"L'application",p6d:"Apps Script sert l'interface : globe, fiches, suivi, Studio",twice:"Deux veilles par jour",s5n:"Les informations confirmées sont distinguées de celles qui restent à vérifier ; les pistes trop anciennes sont archivées, jamais supprimées.",
+s6k:"Votre candidature, réinventée",s6t:"Application Studio.",s6l:"Trois étapes avec Google Gemini, pour une candidature sur mesure et honnête.",a1:"Analyser",a1d:"L'annonce est lue et comparée au profil : compatibilité, attentes, points à vérifier.",a2:"Personnaliser",a2d:"Le CV est adapté et une lettre de motivation personnalisée est rédigée, à relire et modifier.",a3:"Auditer",a3d:"Une relecture IA traque les incohérences, les exagérations et les informations non justifiées.",guard:"Vous gardez la main : GlobalCareer n'envoie aucune candidature automatiquement.",s6n:"Un mode local, sans clé, prépare aussi une base à relire ; l'appel à Gemini demande un consentement explicite dans l'interface.",
+avK:"Une expérience inspirée de l'aviation",avT:"Du design émotionnel pour une tâche ingrate.",av1:"Globe terrestre interactif et avion en 3D",av2:"Déplacements animés entre les destinations",av3:"Photographies des villes",av4:"Interface inspirée des écrans de divertissement à bord",av5:"Carillons et ambiances sonores originales, désactivables",avN:"Bleu nuit, noir et champagne : l'identité vise une connexion émotionnelle avec chaque destination, et une recherche plus engageante.",
+s7k:"De l'idée au produit",s7t:"Concevoir, piloter, tester, recommencer.",t1:"Le besoin",t1d:"Une frustration personnelle transformée en cahier des charges.",t2:"Le concept",t2d:"La recherche d'emploi comme un voyage : identité aéronautique premium.",t3:"Le prototype",t3d:"Moteur, automatisation, interface, Studio : construits avec l'assistance de l'IA.",t4:"L'itération",t4d:"Tests personnels, anomalies relevées, version 2 de l'interface.",resK:"Résultat au 4 décembre 2026",res:"pistes professionnelles détectées dans l'interface — des opportunités repérées, pas 155 offres toutes vérifiées ou compatibles.",limK:"Ce qui reste à améliorer",l1:"Accès automatisé à certaines annonces LinkedIn",l2:"Qualification des pistes et informations parfois incomplètes",l3:"Dépendance aux sources externes et aux quotas",l4:"Conçu pour un seul utilisateur",skK:"Compétences mobilisées",
+s8k:"Au-delà du prototype",s8t:"Et si d'autres partaient aussi ?",s8l:"GlobalCareer pourrait un jour servir d'autres candidats à la mobilité internationale.",u1:"Étudiants",u2:"Jeunes diplômés",u3:"Candidats à l'international",u4:"Écoles de commerce",u5:"Services carrières",s8n:"Pistes à étudier : freemium, abonnement, licence institutionnelle. Ce n'est pas une entreprise : aucune validation commerciale ni aucun revenu à ce jour. Il faudrait d'abord valider le marché, une architecture multi-utilisateur sécurisée, les droits des visuels et la conformité.",role:"Alexandre a défini la vision, les fonctionnalités, les parcours, l'identité visuelle, les animations et les exigences, puis testé et amélioré chaque version. Le code a été développé avec l'assistance d'intelligences artificielles génératives.",close:"GlobalCareer, ce n'est pas seulement trouver un emploi. <em>C'est redessiner le voyage.</em>",foot:"GlobalCareer · un projet d'Alexandre Graas · Brand & Marketing Management, ICN Business School (Berlin)",km:"km"},
+en:{back:"← Alex's Tower",motion:"Motion",globeAlt:"Animated globe with flight paths (portfolio animation)",tripAlt:"Globe: animated journey between several cities",
+s1k:"The world is your workplace",head:"Your next destination starts here.",subt:"An AI-powered career platform reimagining how people discover, explore and pursue international professional opportunities.",status:"Working prototype · Personal project · Built with AI assistance",
+s2k:"The problem",s2t:"Searching abroad means getting lost.",s2l:"Alexandre wanted to work abroad — in Australia especially. He found the search tedious, fragmented and demotivating.",f1k:"12 open tabs",f1:"Job boards, career sites, LinkedIn…",f2k:"Job ad",f2:"Expired",f2b:"three weeks ago",f3k:"Visa",f3:"Eligible?",f3b:"Conditions nowhere to be found",f4k:"Document",f4:"reallyfinal",f5k:"Tracking",f5:"“Did I already apply there?”",f6k:"Duplicate",f6:"The same job, on three sites",illu:"Illustration",solve:"What if job hunting felt like a journey?",
+s3k:"Meet GlobalCareer",s3t:"Search for work the way you explore the world.",s3l:"A private web app, reachable from laptop, tablet or phone. The search runs on its own in the cloud: Alexandre's computer doesn't need to stay on.",real:"Real screenshot",demo:"Demo data",cap1:"The v2 interface, shown with fictional jobs to protect real data.",alt1:"Real screenshot of GlobalCareer's home: globe and countries",alt2:"Real screenshot of GlobalCareer on a phone",alt3:"Real screenshot: animated Berlin → Japan flight in GlobalCareer",alt4:"Real screenshot: a country's job page in GlobalCareer",
+s4k:"Explore your future",s4t:"Every opportunity becomes a destination.",anim:"Portfolio animation",ortho:"Great-circle distance",s4l:"In the app you spin the globe, pick a country, and an animated flight leaves Berlin for the destination, with its distance and duration. Here, scrolling takes the trip for you.",cap3:"The app's real Berlin → Japan flight.",
+s5k:"Intelligence behind the journey",s5t:"A search that works while you sleep.",s5l:"The engine collects, checks, de-duplicates and ranks leads; the interface turns them into destinations.",p1:"Sources",p1d:"Company career sites and compatible recruiting platforms",p2:"Automation",p2d:"GitHub Actions runs the search, no computer needed",p3:"Python engine",p3d:"Collection, date and contract extraction, duplicates removed, ranking",p4:"Verification",p4d:"Link availability checked when the source allows it",p5:"Google Sheets",p5d:"The register: leads, jobs, tracking, search log",p6:"The app",p6d:"Apps Script serves the interface: globe, job cards, tracking, Studio",twice:"Two searches a day",s5n:"Confirmed information is kept apart from what still needs checking; old leads are archived, never deleted.",
+s6k:"Your application, reimagined",s6t:"Application Studio.",s6l:"Three steps with Google Gemini, for a tailored and honest application.",a1:"Analyse",a1d:"The job ad is read and matched against the profile: fit, expectations, points to check.",a2:"Personalise",a2d:"The CV is adapted and a tailored cover letter is drafted, ready to review and edit.",a3:"Audit",a3d:"An AI review hunts for inconsistencies, exaggerations and unsupported claims.",guard:"You stay in control: GlobalCareer never sends an application on its own.",s6n:"A local mode, with no key, also prepares a draft to review; calling Gemini requires explicit consent in the interface.",
+avK:"An aviation-inspired experience",avT:"Emotional design for a thankless task.",av1:"Interactive globe and 3D aircraft",av2:"Animated journeys between destinations",av3:"City photography",av4:"An interface inspired by in-flight entertainment screens",av5:"Original chimes and soundscapes, can be turned off",avN:"Midnight blue, black and champagne: the identity builds an emotional bond with each destination and makes the search more engaging.",
+s7k:"From idea to product",s7t:"Design, lead, test, repeat.",t1:"The need",t1d:"A personal frustration turned into requirements.",t2:"The concept",t2d:"Job hunting as a journey: a premium aviation identity.",t3:"The prototype",t3d:"Engine, automation, interface, Studio: built with AI assistance.",t4:"Iteration",t4d:"Personal testing, issues logged, a second version of the interface.",resK:"Result as of 4 December 2026",res:"professional leads detected in the interface — opportunities spotted, not 155 fully verified or compatible jobs.",limK:"Still to improve",l1:"Automated access to some LinkedIn listings",l2:"Lead qualification and sometimes incomplete information",l3:"Reliance on external sources and quotas",l4:"Built for a single user",skK:"Skills involved",
+s8k:"Beyond the prototype",s8t:"What if others could take off too?",s8l:"GlobalCareer could one day serve other candidates for international mobility.",u1:"Students",u2:"Recent graduates",u3:"International candidates",u4:"Business schools",u5:"Career services",s8n:"Options to explore: freemium, subscription, institutional licence. It is not a company: no commercial validation and no revenue so far. Market validation, a secure multi-user architecture, image rights and compliance would come first.",role:"Alexandre defined the vision, features, user journeys, visual identity, animations and requirements, then tested and improved every version. The code was developed with the help of generative AI.",close:"GlobalCareer is not just about finding a job. <em>It's about redesigning the journey.</em>",foot:"GlobalCareer · a project by Alexandre Graas · Brand & Marketing Management, ICN Business School (Berlin)",km:"km"}};
+
+let lang=(()=>{try{return localStorage.getItem('gc-lang')||'en'}catch(e){return 'fr'}})();
+const $=s=>document.querySelector(s), t=k=>T[lang][k];
+function applyLang(){document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(v!=null){if(v.includes('<em>'))el.innerHTML=v;else el.textContent=v}});
+  document.querySelectorAll('[data-i-alt]').forEach(el=>el.alt=t(el.dataset.iAlt));
+  document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.iAria)));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  lastLeg=-1;onScroll()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('gc-lang',lang)}catch(e){};applyLang()});
+
+/* animations */
+const prm=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=(()=>{try{const v=localStorage.getItem('gc-motion');return v?v==='on':!prm.matches}catch(e){return !prm.matches}})();
+$('#motion').onclick=()=>{motion=!motion;try{localStorage.setItem('gc-motion',motion?'on':'off')}catch(e){};$('#motion').setAttribute('aria-pressed',motion)};
+$('#motion').setAttribute('aria-pressed',motion);
+
+/* ---------- globe (projection orthographique de la texture Terre) ---------- */
+const CITIES={Berlin:[52.52,13.40],Tokyo:[35.68,139.69],Sydney:[-33.87,151.21],Toronto:[43.65,-79.38],Singapore:[1.35,103.82],Melbourne:[-37.81,144.96],Vancouver:[49.28,-123.12],Luxembourg:[49.61,6.13]};
+const NAMES={fr:{Berlin:'Berlin',Tokyo:'Tokyo',Sydney:'Sydney',Toronto:'Toronto',Singapore:'Singapour'},en:{Berlin:'Berlin',Tokyo:'Tokyo',Sydney:'Sydney',Toronto:'Toronto',Singapore:'Singapore'}};
+const rad=d=>d*Math.PI/180;
+function hav(a,b){const [la1,lo1]=a.map(rad),[la2,lo2]=b.map(rad);const h=Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2;return 2*6371*Math.asin(Math.sqrt(h))}
+function v3(lat,lon){const la=rad(lat),lo=rad(lon);return [Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]}
+function slerp(a,b,t){const d=Math.min(1,Math.max(-1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),om=Math.acos(d),s=Math.sin(om)||1;return a.map((x,i)=>(Math.sin((1-t)*om)*x+Math.sin(t*om)*b[i])/s)}
+const tex=new Image();tex.src='img/earth.webp';let texData=null,TW=0,TH=0;
+tex.onload=()=>{const c=document.createElement('canvas');c.width=TW=tex.width;c.height=TH=tex.height;const x=c.getContext('2d');x.drawImage(tex,0,0);texData=x.getImageData(0,0,TW,TH).data};
+function makeGlobe(cv,size){cv.width=cv.height=size;const ctx=cv.getContext('2d'),img=ctx.createImageData(size,size),R=size*0.46,c=size/2;
+  // vue : centre (lat0, lon0)
+  return function draw(lat0,lon0,arcs,plane){
+    if(texData){const sl=Math.sin(rad(lat0)),cl=Math.cos(rad(lat0)),d=img.data;
+      for(let y=0;y<size;y++){const yy=(c-y)/R;for(let x=0;x<size;x++){const xx=(x-c)/R,r2=xx*xx+yy*yy,i=(y*size+x)*4;
+        if(r2>1){d[i+3]=0;continue}const z=Math.sqrt(1-r2);
+        // rotation inverse : point écran -> lat/lon
+        const Y=yy*cl+z*sl, Z=-yy*sl+z*cl; const lat=Math.asin(Y), lon=Math.atan2(xx,Z)+rad(lon0);
+        let u=((lon/Math.PI+1)/2)%1;if(u<0)u+=1;const v=(0.5-lat/Math.PI);const ti=((Math.min(TH-1,v*TH|0))*TW+(u*TW|0))*4;
+        const shade=0.35+0.65*Math.max(0,z*0.9+xx*-0.15+yy*0.25);
+        d[i]=texData[ti]*shade;d[i+1]=texData[ti+1]*shade;d[i+2]=Math.min(255,texData[ti+2]*shade+8);d[i+3]=255}}
+      ctx.putImageData(img,0,0)}else{ctx.clearRect(0,0,size,size);ctx.fillStyle='#16233f';ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill()}
+    // halo
+    const g=ctx.createRadialGradient(c,c,R*0.92,c,c,R*1.08);g.addColorStop(0,'rgba(93,139,255,0)');g.addColorStop(.5,'rgba(93,139,255,.35)');g.addColorStop(1,'rgba(93,139,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R*1.08,0,7);ctx.fill();
+    const P=(p)=>{const sl=Math.sin(rad(lat0)),cl=Math.cos(rad(lat0)),lo=rad(lon0);// monde -> écran
+      const x0=p[0]*Math.cos(-lo)-p[1]*Math.sin(-lo),y0=p[0]*Math.sin(-lo)+p[1]*Math.cos(-lo),z0=p[2];// tourner lon
+      const X=y0, Zf=x0*cl+z0*sl, Y=-x0*sl+z0*cl;return [c+X*R,c-Y*R,Zf]};
+    ctx.lineCap='round';
+    for(const a of arcs){const A=v3(...a.from),B=v3(...a.to),n=64,end=Math.max(0,Math.min(1,a.t??1));ctx.beginPath();let pen=false;
+      for(let k=0;k<=n*end;k++){const tt=k/n;let p=slerp(A,B,tt);const lift=1+0.12*Math.sin(Math.PI*tt);p=p.map(x=>x*lift);const [sx,sy,sz]=P(p);
+        if(sz<-0.05){pen=false;continue}if(!pen){ctx.moveTo(sx,sy);pen=true}else ctx.lineTo(sx,sy)}
+      ctx.strokeStyle=a.dim?'rgba(240,212,175,.35)':'rgba(240,212,175,.95)';ctx.lineWidth=a.dim?1.2:2.4;ctx.shadowColor='#f0d4af';ctx.shadowBlur=a.dim?0:10;ctx.stroke();ctx.shadowBlur=0}
+    for(const [k,ll] of Object.entries(CITIES)){const [sx,sy,sz]=P(v3(...ll));if(sz<0)continue;ctx.fillStyle='#f0d4af';ctx.beginPath();ctx.arc(sx,sy,size*0.008,0,7);ctx.fill()}
+    if(plane){const A=v3(...plane.from),B=v3(...plane.to),tt=plane.t;let p=slerp(A,B,tt),q=slerp(A,B,Math.min(1,tt+0.02));const l1=1+0.12*Math.sin(Math.PI*tt),l2=1+0.12*Math.sin(Math.PI*Math.min(1,tt+.02));
+      const [x1,y1,z1]=P(p.map(x=>x*l1)),[x2,y2]=P(q.map(x=>x*l2));if(z1>-0.05){const ang=Math.atan2(y2-y1,x2-x1);ctx.save();ctx.translate(x1,y1);ctx.rotate(ang);const s=size*0.03;
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.6,s*.18);ctx.lineTo(-s*.6,-s*.18);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(s*.1,0);ctx.lineTo(-s*.25,s*.75);ctx.lineTo(-s*.4,s*.75);ctx.lineTo(-s*.15,0);ctx.lineTo(-s*.4,-s*.75);ctx.lineTo(-s*.25,-s*.75);ctx.closePath();ctx.fill();ctx.restore()}}
+  }}
+const dpr=Math.min(2,devicePixelRatio||1);
+const heroCv=$('#globeHero'),tripCv=$('#globeTrip');
+const drawHero=makeGlobe(heroCv,Math.round(Math.min(460,innerWidth*0.78)*dpr*0.75));
+const drawTrip=makeGlobe(tripCv,Math.round(Math.min(520,innerWidth*0.6)*dpr*0.75));
+let lon=20,ht=0;
+const DEST=['Tokyo','Sydney','Toronto','Singapore','Vancouver','Melbourne','Luxembourg'];
+function heroFrame(){if(motion){lon=(lon+0.12)%360;ht=(ht+0.006)%1}
+  const arcs=DEST.map((d,i)=>({from:CITIES.Berlin,to:CITIES[d],dim:true}));
+  const di=Math.floor(Date.now()/4200)%3,dest=['Tokyo','Singapore','Sydney'][di];
+  drawHero(18,lon,arcs,{from:CITIES.Berlin,to:CITIES[dest],t:motion?ht:0.5});}
+/* voyage au défilement */
+const LEGS=[['Berlin','Tokyo'],['Tokyo','Sydney'],['Sydney','Toronto'],['Toronto','Singapore']];
+let lastLeg=-1,tripP=0;
+function tripFrame(){const n=LEGS.length,u=Math.min(n-1e-4,Math.max(0,tripP*n)),k=Math.floor(u),f=u-k,[a,b]=LEGS[k];
+  const A=v3(...CITIES[a]),B=v3(...CITIES[b]),m=slerp(A,B,Math.min(1,f)),lat=Math.asin(m[2])*180/Math.PI*0.7,lo=Math.atan2(m[1],m[0])*180/Math.PI;
+  const arcs=LEGS.slice(0,k).map(([x,y])=>({from:CITIES[x],to:CITIES[y],dim:true}));arcs.push({from:CITIES[a],to:CITIES[b],t:f});
+  drawTrip(lat,lo,arcs,{from:CITIES[a],to:CITIES[b],t:Math.min(.999,f)});
+  if(k!==lastLeg){lastLeg=k;$('#route').textContent=`${NAMES[lang][a]} → ${NAMES[lang][b]}`;
+    $('#km').textContent=Math.round(hav(CITIES[a],CITIES[b])/10)*10>0?(Math.round(hav(CITIES[a],CITIES[b])/10)*10).toLocaleString(lang==='fr'?'fr-FR':'en-GB')+' km':''}
+  document.querySelectorAll('#legs i').forEach((el,i)=>el.style.width=(i<k?100:i===k?f*100:0)+'%')}
+
+/* ---------- défilement ---------- */
+const frags=[...document.querySelectorAll('.frag')];
+function onScroll(){const H=document.documentElement;$('#progress').style.width=(scrollY/(H.scrollHeight-innerHeight)*100)+'%';
+  // 2 · fragments qui se rassemblent puis disparaissent
+  const ch=$('#chaos').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*0.85-ch.top)/(ch.height+innerHeight*0.3)));
+  const sc=Math.min(1,innerWidth/900);
+  frags.forEach((el,i)=>{const x=+el.dataset.x*sc,y=+el.dataset.y,r=+el.dataset.r,gather=Math.min(1,Math.max(0,(p-0.35)/0.35)),fade=1-Math.min(1,Math.max(0,(p-0.62)/0.15));
+    el.style.transform=`translate(-50%,-50%) translate(${x*(1-gather)}px,${y*(1-gather)}px) rotate(${r*(1-gather)}deg) scale(${1-gather*0.35})`;el.style.opacity=fade});
+  $('#solve').style.opacity=Math.min(1,Math.max(0,(p-0.7)/0.15));
+  // 4 · voyage
+  const sp=$('#tripSpacer').getBoundingClientRect();tripP=Math.min(1,Math.max(0,(-sp.top+innerHeight*0.2)/(sp.height-innerHeight*0.2)));tripFrame();
+  // 5 · pipeline
+  const pp=$('#pipe').getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight*0.9-pp.top)/(innerHeight*0.7)));
+  document.querySelectorAll('#pipe .st').forEach((el,i)=>el.classList.toggle('on',q*6>i+0.3));
+  const st=$('#studio').getBoundingClientRect(),s=Math.min(1,Math.max(0,(innerHeight*0.85-st.top)/(innerHeight*0.6)));
+  document.querySelectorAll('#studio .card').forEach((el,i)=>el.classList.toggle('on',s*3>i+0.4));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* étoiles */
+(function(){const c=$('#stars'),x=c.getContext('2d');let S=[];function rs(){c.width=c.offsetWidth*dpr;c.height=c.offsetHeight*dpr;S=Array.from({length:120},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()*1.2+.2,Math.random()*6])}rs();addEventListener('resize',rs);
+  (function f(t){x.clearRect(0,0,c.width,c.height);for(const s of S){x.fillStyle=`rgba(255,255,255,${.25+.35*Math.abs(Math.sin((motion?t/1400:0)+s[3]))})`;x.fillRect(s[0],s[1],s[2]*dpr,s[2]*dpr)}requestAnimationFrame(f)})(0)})();
+
+(function loop(){heroFrame();if(motion||!texData)tripFrame();requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+applyLang();
+</script>
+</body>
+</html>

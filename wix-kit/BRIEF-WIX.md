@@ -1,5 +1,9 @@
 # Kit Wix · Portfolio d'Alexandre Graas
 
+> **IMPORTANT — LANGUAGE: the portfolio is in ENGLISH. Write every page, title, button and caption in English** (translate the French content of this brief; the final English texts for KSI Airlines, Meridian Hospitality Group and Fashion Lab are ready in `FICHES-KSI-MERIDIAN-FASHIONLAB.md`). **DUO by UNSEEN has been removed from the portfolio: do not include it.**
+> Ready-made interactive case-study pages (bilingual, English by default): `globalcareer/page/` and `orion/page/`.
+
+
 À donner tel quel à l'assistant qui construit le site sur Wix, avec le dossier `images/`.
 
 ---
@@ -29,7 +33,7 @@
 
 1. **Accueil**
    - Hero : « Alexandre Graas. » / sous-titre « Brand & marketing. Des marques qu'on a envie de vivre. » / ligne : « ICN Business School · Nancy → Berlin · En recherche de stage / emploi ». Boutons : « Voir mes projets › » et « Me contacter › ». Image : `00-bureau.jpg`.
-   - **Projets à la une** (5 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, ORION, KSI × Meridian, DUO by UNSEEN, Fashion Lab.
+   - **Projets à la une** (5 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, ORION, KSI Airlines × Meridian, Fashion Lab, Mercedes S-Class W223 simulator.
    - **Autres projets** (grille de cartes plus petites) : The Accessible Dream, Umami Bento, MAZIC, Child'N'Fun.
    - **Expériences** (liste sobre) : Printemps, Bandai, Port Douglas (Australie).
    - **Compétences** (une ligne de mots-clés) : Brand management · Positionnement · Identité visuelle · Stratégie de campagne · Études de marché · Product management · UX/UI · IA & automatisation.
@@ -49,6 +53,7 @@
 - Bonus : lien vers « La Tour d'Alex », mon portfolio immersif en 3D (lien À COMPLÉTER une fois partagé).
 
 ### ★ 11 · GlobalCareer — Projet personnel · Innovation digitale & IA
+- **Page d'étude de cas prête :** `globalcareer/page/` (8 séquences au défilement, globe animé, voyage entre les villes, moteur de veille, Application Studio ; FR/EN, anglais par défaut). À intégrer via Ajouter > Intégrer > Code HTML / iframe, ou à reproduire en sections Wix.
 - **Accroche :** *From career search to career journey.* Reimagining the international job search experience.
 - **Le défi :** chercher un stage à l'international, c'est des offres éparpillées sur des dizaines de sites, des conditions de visa floues, des annonces expirées et des CV à réécrire sans fin.
 - **La solution :** une application web qui transforme la recherche en voyage.
@@ -80,12 +85,6 @@
 - **Compétences :** Architecture de marque · Identité visuelle · Sites web · Direction artistique.
 - **Images :** `07-ksi-meridian-salle.jpg`, `07-ksi-site.jpg`, `07-meridian-site.jpg`, `07-ksi-visuel-avion.jpg`, `07-ksi-visuel-cabine.jpg`, `07-ksi-visuel-residence.jpg`, `07-meridian-visuel.jpg`, `07-ksi-partenariat-barca.jpg`.
 - Liens vers les deux sites Wix : À COMPLÉTER.
-
-### ★ 01 · DUO by UNSEEN — Brand Management · Projet final
-- **Accroche :** *Feel What You Cannot See.*
-- **Texte :** un duo de parfums premium inspiré des *Amants* de Magritte. Deux flacons complémentaires qui forment une seule sculpture, le mantra « Feel What You Cannot See », une persona de créatif urbain, une musique de Satie et une publicité imprimée.
-- **Compétences :** Positionnement · Identité de marque · Storytelling · Extensions de gamme.
-- **Images :** `01-duo-salle.jpg`, `01-duo-affiche.jpg`, `01-duo-marque.jpg`, `01-duo-planche.jpg`.
 
 ### ★ 03 · Fashion Lab — Business Models & Entrepreneurship
 - **Accroche :** ta garde-robe, stylée par l'IA.

@@ -6,36 +6,36 @@
     "pdf": ""
   },
   "office": {
-    "title": "Mon bureau",
-    "tag": "Dernier étage"
+    "title": "My office",
+    "tag": "Top floor"
   },
   "projects": [
     {
       "slug": "duo",
       "n": "01",
-      "tag": "Brand Management · Projet final",
+      "tag": "Brand Management · Final project",
       "title": "DUO by UNSEEN",
       "bg": "#FFC3E6",
       "exhibit": "duo",
-      "text": "Un duo de parfums premium inspiré des Amants de Magritte. Deux flacons complémentaires qui forment une seule sculpture, le mantra « Feel What You Cannot See », une persona de créatif urbain, une musique de Satie et une publicité imprimée.",
+      "text": "A premium fragrance duo inspired by Magritte's The Lovers. Two complementary bottles that form a single sculpture, the mantra “Feel What You Cannot See”, an urban creative persona, a Satie soundtrack and a print ad.",
       "role": "",
       "team": [],
       "chips": [
-        "Positionnement",
-        "Identité de marque",
+        "Positioning",
+        "Brand identity",
         "Storytelling",
-        "Extensions de gamme"
+        "Line extensions"
       ],
       "images": []
     },
     {
       "slug": "accessible-dream",
       "n": "02",
-      "tag": "Branding · Campagne ICN",
+      "tag": "Branding · ICN campaign",
       "title": "The Accessible Dream",
       "bg": "#FFE3A3",
       "exhibit": "dream",
-      "text": "Campagne de notoriété internationale pour ICN Business School : l'étudiant est le héros, ICN est la rampe de lancement. Trois piliers (Prove it, Live it, Reach it), un court-métrage, des Future Talks et la signature « Dream Big. Start Here. ».",
+      "text": "An international awareness campaign for ICN Business School: the student is the hero, ICN is the launchpad. Three pillars (Prove it, Live it, Reach it), a short film, Future Talks and the signature “Dream Big. Start Here.”",
       "role": "",
       "team": [
         "Axelle Thomas",
@@ -43,61 +43,61 @@
         "Gerardo Hidalgo"
       ],
       "chips": [
-        "Stratégie de campagne",
-        "Réseaux sociaux",
-        "Gestion de crise"
+        "Campaign strategy",
+        "Social media",
+        "Crisis management"
       ],
       "images": []
     },
     {
       "slug": "fashion-lab",
       "n": "03",
-      "tag": "Business Models & Entrepreneurship",
+      "tag": "Business Models & Entrepreneurship · Team project",
       "title": "Fashion Lab",
       "bg": "#E4D2FF",
       "exhibit": "closet",
-      "text": "Une app de styliste personnel IA qui transforme sa garde-robe en tenues, avec revente en un geste et récompenses. Sondage de 28 réponses, business model canvas, analyse de valeur durable, seuil de rentabilité, et un site web sur Wix.",
-      "role": "",
+      "text": "A digital wardrobe app concept: photograph the clothes you own, get daily outfit ideas, chat with an AI stylist, buy or resell pieces and earn Lab Points. Wardrobe-first journeys, built-in resale to Vinted and Vestiaire Collective, a freemium Atelier subscription built from our own pricing table, and layouts for every screen. Published on Wix Headless in English, German and French, built with Claude.",
+      "role": "Creative direction, product strategy, AI-assisted development and device testing",
       "team": [],
       "chips": [
-        "App IA",
+        "AI app",
         "Business model",
-        "Étude utilisateurs",
-        "Site Wix"
+        "User research",
+        "Wix Headless"
       ],
       "images": []
     },
     {
       "slug": "umami-bento",
       "n": "04",
-      "tag": "Étude de marché · 2025",
+      "tag": "Market study · 2025",
       "title": "Umami Bento",
       "bg": "#D8F3E6",
       "exhibit": "bento",
-      "text": "Étude de marché de la marque Umami Bento : marché du bento en Europe, offre, SWOT, PESTEL, segmentation avec persona, plan de communication et extensions de gamme (bento chauffant, gourdes).",
+      "text": "A market study of the Umami Bento brand: the European bento market, the offer, SWOT, PESTEL, segmentation with a persona, a communication plan and line extensions (heated bento, bottles).",
       "role": "",
       "team": [],
       "chips": [
-        "Étude de marché",
+        "Market research",
         "SWOT & PESTEL",
         "Persona",
-        "Extension de gamme"
+        "Line extension"
       ],
       "images": []
     },
     {
       "slug": "mazic",
       "n": "05",
-      "tag": "Étude qualitative · 2024",
+      "tag": "Qualitative study · 2024",
       "title": "MAZIC",
       "bg": "#C9D4FF",
       "exhibit": "mazic",
-      "text": "Étude qualitative de MAZIC, une entreprise qui utilise la musique pour améliorer le bien-être au travail : ses offres, ses concurrents, ses clients, un guide d'entretien, un SWOT et une revue de littérature.",
+      "text": "A qualitative study of MAZIC, a company using music to improve wellbeing at work: its offers, competitors and clients, an interview guide, a SWOT and a literature review.",
       "role": "",
       "team": [],
       "chips": [
-        "Entretiens",
-        "Concurrence",
+        "Interviews",
+        "Competition",
         "SWOT"
       ],
       "images": []
@@ -105,11 +105,11 @@
     {
       "slug": "child-n-fun",
       "n": "06",
-      "tag": "Engagement · Association · 2024",
+      "tag": "Student association · ICN Business School · 2024",
       "title": "Child'N'Fun",
       "bg": "#FFD0BF",
       "exhibit": "heart",
-      "text": "Un mandat au bureau de Child'N'Fun, l'association d'ICN qui aide des enfants en situation de handicap et met le handicap en lumière. Quatre valeurs : inclusion, empathie, égalité des chances, autonomie. Une matinée d'ateliers à l'IME Raymond Carel avec l'association Mekong (peinture, jardinage, jeux de société), saluée par l'équipe éducative et prolongée en partenariat ; une visioconférence de sensibilisation avec des témoignages ; un escape game avec le BDA, préparé puis annulé. Un bilan honnête : l'association doit se réinventer pour durer.",
+      "text": "A term on the board of Child'N'Fun, the ICN association that supports children with disabilities and raises awareness of disability. Four values: inclusion, empathy, equal opportunity, autonomy. A morning of workshops at the IME Raymond Carel with the Mekong association (painting, gardening, board games), praised by the staff and extended into a partnership; an awareness video conference with testimonies; an escape game with the arts society, prepared then cancelled. An honest assessment: the association has to reinvent itself to last.",
       "role": "",
       "team": [
         "Noah Dal Borgo",
@@ -122,8 +122,8 @@
       ],
       "chips": [
         "Inclusion",
-        "Gestion de projet",
-        "Partenariats",
+        "Project management",
+        "Partnerships",
         "Communication"
       ],
       "images": []
@@ -131,102 +131,103 @@
     {
       "slug": "ksi-meridian",
       "n": "07",
-      "tag": "Projet personnel · Création de marque",
+      "tag": "Business school competition · Fictional brands",
       "title": "KSI × Meridian",
       "bg": "#0B1A4A",
       "exhibit": "plane",
-      "text": "Un groupe de luxe imaginé de A à Z. KSI Airlines, compagnie « hyper-premium » : quatre classes, sept avions, 32 hubs et son programme de fidélité KSI Horizon. Meridian Hospitality Group : cinq marques d'hôtels installées dans chaque hub KSI. Deux identités, bleu nuit et émeraude, reliées par l'or, et deux sites web en neuf langues.",
-      "role": "",
+      "text": "Two fictional brands imagined from scratch for a business school competition. KSI Airlines: an ultra-premium airline with real airliner cabins (A350-900, A350-900 ULR, 787, A321), one hub per continent, the KSI Horizon loyalty programme (Silver, Gold, Midnight, Onyx), KSI Sky in-flight entertainment and Kai, its assistant. Meridian Hospitality Group: 5 hotel brands and 45 hotels, with Meridian Circle loyalty shared with KSI. Two websites on Wix Headless in 9 languages, built with Claude and AI-generated images.",
+      "role": "Creative direction, brand strategy and AI-assisted product leadership",
       "team": [],
       "chips": [
-        "Projet personnel",
-        "Architecture de marque",
-        "Identité visuelle",
-        "Sites web"
+        "Fictional brands",
+        "Brand architecture",
+        "Visual identity",
+        "Websites"
       ],
       "images": []
     },
     {
       "slug": "printemps",
       "n": "08",
-      "tag": "Expérience professionnelle",
+      "tag": "Work experience",
       "title": "Printemps",
       "bg": "#E6E6F5",
       "exhibit": "bag",
-      "text": "Mon expérience chez Printemps : missions et visuels à compléter.",
+      "text": "My experience at Printemps: missions and visuals to come.",
       "role": "",
       "team": [],
       "chips": [
-        "À compléter"
+        "To complete"
       ],
       "images": []
     },
     {
       "slug": "bandai",
       "n": "09",
-      "tag": "Expérience professionnelle",
+      "tag": "Work experience",
       "title": "Bandai",
       "bg": "#FFE3A3",
       "exhibit": "blocks",
-      "text": "Mon expérience chez Bandai : missions et visuels à compléter.",
+      "text": "My experience at Bandai: missions and visuals to come.",
       "role": "",
       "team": [],
       "chips": [
-        "À compléter"
+        "To complete"
       ],
       "images": []
     },
     {
       "slug": "port-douglas",
       "n": "10",
-      "tag": "Volontariat · 2 mois",
+      "tag": "Volunteering · 2 months",
       "title": "Port Douglas",
       "bg": "#C9D4FF",
       "exhibit": "globe",
-      "text": "Wildlife Habitat, en Australie : nettoyage des enclos, préparation de la nourriture, accueil des visiteurs et logistique. Un terrain où l'on apprend la rigueur et le contact avec le public.",
+      "text": "Wildlife Habitat, Australia: cleaning enclosures, preparing food, welcoming visitors and logistics. Fieldwork that teaches rigour and how to deal with the public.",
       "role": "",
       "team": [],
       "chips": [
-        "Australie",
-        "Terrain",
-        "Accueil du public"
+        "Australia",
+        "Fieldwork",
+        "Visitor experience"
       ],
       "images": []
     },
     {
       "slug": "globalcareer",
       "n": "11",
-      "tag": "Projet personnel · Innovation digitale & IA",
+      "tag": "Personal project · Digital innovation & AI",
       "title": "GlobalCareer",
       "bg": "#070B13",
       "exhibit": "globe",
-      "text": "Chercher un stage à l'international, c'est des offres éparpillées, des visas flous et des CV à réécrire sans fin. GlobalCareer en fait un voyage : une veille automatique deux fois par jour, un globe interactif où chaque offre devient une destination, une interface inspirée des écrans de bord en avion, et un Application Studio avec Gemini qui analyse l'offre, adapte le CV et la lettre puis contrôle les exagérations. Aucune candidature n'est envoyée sans moi. Au 4 décembre 2026 : 155 pistes détectées (pas encore toutes vérifiées). Prototype fonctionnel, développé avec l'aide de l'IA.",
-      "role": "Concept, product management, direction artistique, UX/UI, pilotage du développement assisté par IA",
+      "text": "Searching for an internship abroad means scattered listings, unclear visas and endlessly rewritten CVs. GlobalCareer turns it into a journey: an automated search twice a day, an interactive globe where every opportunity becomes a destination, an interface inspired by in-flight entertainment, and an Application Studio with Gemini that analyses the listing, tailors the CV and cover letter, then audits them for exaggerations. Nothing is sent without me. As of 4 December 2026: 155 leads detected (not all verified yet). A working prototype, built with AI assistance.",
+      "role": "Concept, product management, art direction, UX/UI, leading AI-assisted development",
       "team": [],
       "chips": [
-        "Projet personnel",
+        "Personal project",
         "Product management",
-        "IA & automatisation",
+        "AI & automation",
         "UX/UI",
         "Gamification"
       ],
-      "images": []
+      "images": [],
+      "link": "globalcareer/index.html"
     },
     {
       "slug": "orion",
       "n": "12",
-      "tag": "Projet personnel · IA locale & product design",
+      "tag": "Personal project · Local AI & product design",
       "title": "ORION",
       "bg": "#05060A",
       "exhibit": "core",
-      "text": "Un prototype d'assistant personnel Windows : écouter, comprendre, agir. Un noyau visuel bleu, grenat et or, une voix (Faster-Whisper, Piper), un LLM local (Qwen2.5 7B via Ollama) qui choisit des outils sous contrôle : musique et pause à la voix, applications, calculatrice, vision d'une fenêtre, mémoire locale. Local d'abord, sans abonnement. Le réveil « double clap » et les gestes restent expérimentaux.",
-      "role": "Vision produit, direction artistique, interactions, contraintes techniques, benchmarks et tests réels ; code développé avec assistance IA",
+      "text": "A personal Windows assistant prototype: listen, understand, act. A blue, garnet and gold visual core, a voice (Faster-Whisper, Piper), a local LLM (Qwen2.5 7B via Ollama) that picks tools under control: music and pause by voice, apps, calculator, window vision, local memory. Local first, no subscription. The double-clap wake-up and gestures remain experimental.",
+      "role": "Product vision, art direction, interactions, technical constraints, benchmarks and real-world testing; code developed with AI assistance",
       "team": [],
       "chips": [
-        "Projet personnel",
-        "IA locale",
+        "Personal project",
+        "Local AI",
         "Product management",
-        "Design d'interaction"
+        "Interaction design"
       ],
       "images": [],
       "link": "orion/index.html"
@@ -234,35 +235,30 @@
     {
       "slug": "w223",
       "n": "13",
-      "tag": "Projet personnel · Simulation automobile · Unreal Engine 5",
+      "tag": "Personal project · Automotive simulation · Unreal Engine 5",
       "title": "Classe S W223 Brabus",
       "bg": "#0A0A0C",
       "exhibit": "car",
-      "text": "Un simulateur de conduite construit sous Unreal Engine 5 autour d'une Mercedes Classe S W223 Brabus, sur une autoroute allemande de jour comme de nuit. Phares Matrix avec découpage autour de plusieurs véhicules (vérifié de nuit), aides à la conduite (Distronic, angle mort, freinage d'urgence), éclairage d'ambiance intérieur, portes, coffre, sièges et toit animés. Développé avec l'assistance de l'IA, testé en jeu étape par étape. Projet personnel, sans affiliation avec Mercedes-Benz ni Brabus ; modèle 3D d'origine tiers.",
-      "role": "Cahier des charges, direction artistique, pilotage du développement assisté par IA, tests en jeu",
+      "text": "A driving simulator built in Unreal Engine 5 around a Mercedes S-Class W223 Brabus, on a German autobahn by day and night. Matrix headlights that carve around several vehicles (verified at night), driver assistance (Distronic, blind spot, emergency braking), interior ambient lighting, animated doors, boot, seats and roof. Developed with AI assistance and tested in-game step by step. A personal project with no affiliation with Mercedes-Benz or Brabus; third-party 3D model.",
+      "role": "Requirements, art direction, leading AI-assisted development, in-game testing",
       "team": [],
       "chips": [
-        "Projet personnel",
+        "Personal project",
         "Unreal Engine 5",
-        "Expérience automobile",
-        "Design d'interaction"
+        "Automotive experience",
+        "Interaction design"
       ],
       "images": []
     }
   ],
   "contact": {
-    "title": "Accueil",
-    "tag": "Rez-de-chaussée"
+    "title": "Lobby",
+    "tag": "Ground floor"
   },
   "tower": [
     {
       "slug": "office",
       "focus": 0.6
-    },
-    {
-      "slug": "duo",
-      "focus": 0.62,
-      "panel": "l"
     },
     {
       "slug": "fashion-lab",
