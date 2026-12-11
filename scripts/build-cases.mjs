@@ -398,7 +398,7 @@ ${x.css}
 <div class="prog" id="prog"></div>
 <header class="top" id="top"><span class="brand">${esc(c.title)}</span>
 <nav><button class="btn hide-m" id="motion" aria-pressed="false">Reduce motion</button>
-<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Alex's Tower</a></nav></header>
+<a class="btn" href="../" onclick="if(history.length>1){history.back();return false}">← Portfolio</a></nav></header>
 
 <section class="hero"><div class="bgimg" style="background-image:url(${img(c.hero[0])})" role="img" aria-label="3D render of the ${esc(c.title)} room in the portfolio tower"></div>
 <span class="badge">${BADGE[c.hero[1]]}</span>
@@ -427,7 +427,7 @@ ${c.links ? `<div class="links">${c.links.map(([l, u]) => `<a class="cta" href="
 </div><div class="wrap"><p class="note rv">${md(c.note)}</p></div></section>
 
 <footer><span>${esc(c.title)} · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin)</span><br>
-<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to Alex's Tower</a></footer>
+<a class="cta" href="../" onclick="if(history.length>1){history.back();return false}">← Back to the portfolio</a></footer>
 <div class="lb" id="lb"><img alt=""></div>
 <script>
 (()=>{const top=document.getElementById('top'),pr=document.getElementById('prog');

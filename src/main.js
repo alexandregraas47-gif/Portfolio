@@ -16,7 +16,7 @@ const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const sg = (f, a, b) => clamp((f - a) / (b - a), 0, 1);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BASE = import.meta.env.BASE_URL;
+const BASE = document.body.dataset.base ?? import.meta.env.BASE_URL;
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /* ---------- les stations ---------- */
