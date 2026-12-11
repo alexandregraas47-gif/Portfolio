@@ -44,10 +44,29 @@ box('mur nord', (RX1 - RX0, 0.2, RH), ((RX0 + RX1) / 2, RY0 - 0.1, RH / 2), wall
 box('mur ascenseur', (0.2, RY1 - RY0, RH), (RX0 - 0.1, 0, RH / 2), wall)
 box('mur est', (0.2, RY1 - RY0, RH), (RX1 + 0.1, 0, RH / 2), wall)
 # liserés d'ambiance (comme l'éclairage intérieur)
-box('liseré fond', (RX1 - RX0, 0.02, 0.012), ((RX0 + RX1) / 2, RY1 - 0.02, 0.9), amber)
-box('liseré est', (0.02, RY1 - RY0, 0.012), (RX1 - 0.02, 0, 0.9), amber)
+# éclairage d'ambiance multicolore, comme celui de la W223 : dégradé violet → bleu → cyan → magenta
+AMB = [(0.55, 0.1, 1.0), (0.15, 0.25, 1.0), (0.0, 0.75, 1.0), (1.0, 0.1, 0.6)]
+def amb_col(t):
+    t = (t % 1.0) * len(AMB); i = int(t); f = t - i; a_, b_ = AMB[i], AMB[(i + 1) % len(AMB)]
+    return tuple(a_[k] * (1 - f) + b_[k] * f for k in range(3))
+NS = 24
+for k in range(NS):
+    c = amb_col(k / NS)
+    m = emission('ambiance %d' % k, c, 9.0)
+    w = (RX1 - RX0) / NS
+    box('liseré fond', (w, 0.02, 0.014), (RX0 + w * (k + 0.5), RY1 - 0.02, 0.9), m)
+    box('gorge fond', (w, 0.02, 0.014), (RX0 + w * (k + 0.5), RY1 - 0.02, RH - 0.3), m)
+    h = (RY1 - RY0) / NS
+    m2 = emission('ambiance est %d' % k, amb_col(0.5 + k / NS), 9.0)
+    box('liseré est', (0.02, h, 0.014), (RX1 - 0.02, RY0 + h * (k + 0.5), 0.9), m2)
+    box('gorge est', (0.02, h, 0.014), (RX1 - 0.02, RY0 + h * (k + 0.5), RH - 0.3), m2)
+# lavages de couleur sur les murs
+for x, c in ((10.5, (0.5, 0.1, 1.0)), (14.6, (0.1, 0.3, 1.0)), (18.8, (0.0, 0.7, 1.0))):
+    area('lavage fond', (x, RY1 - 0.6, 0.1), (x, RY1, 3.0), 1.5, 120, c, size_y=0.3)
+for y, c in ((4.0, (0.0, 0.7, 1.0)), (0.5, (1.0, 0.1, 0.6)), (-3.0, (0.6, 0.1, 1.0))):
+    area('lavage est', (RX1 - 0.6, y, 0.1), (RX1, y, 3.0), 1.5, 120, c, size_y=0.3)
 for y in (-1.5, 1.5, 4.5):
-    box('rampe plafond', (RX1 - RX0 - 2, 0.03, 0.008), ((RX0 + RX1) / 2, y, RH - 0.004), emission('rampe', (0.9, 0.93, 1.0), 2.0))
+    box('rampe plafond', (RX1 - RX0 - 2, 0.03, 0.008), ((RX0 + RX1) / 2, y, RH - 0.004), emission('rampe', amb_col(y / 9 + 0.3), 4.0))
 
 # ---------------------------------------------------------------- triple écran incurvé
 SX, SZ, SW = 14.6, 1.9, 2.3          # centre, hauteur, largeur d'un écran
