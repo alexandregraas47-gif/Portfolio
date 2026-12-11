@@ -115,3 +115,40 @@ body{background:var(--ink);color:var(--paper);font-family:var(--disp);font-size:
   .st .num{font-size:2.4rem}
   .st .toggle{display:inline-block;margin-top:12px;background:none;border:1.5px solid var(--pink);color:var(--pink);font:inherit;font-weight:700;font-size:.8rem;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
 }
+
+/* ---------- rendu photo : filtre, grain, vignetage + interface éditoriale (moins « jeu vidéo ») ---------- */
+#gl{filter:saturate(.78) contrast(.94) brightness(1.03) sepia(.07)}
+.photo{position:fixed;inset:0;z-index:1;pointer-events:none}
+.photo .vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 45%,transparent 55%,rgba(8,8,10,.38) 100%)}
+.photo .grain{position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,-2%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.photo .grain{animation:none}}
+
+/* typographie : moins « écran de menu », plus magazine */
+.st h2.big,.st.intro h1,.st.end h2,.st.intro h2{font-variation-settings:"wdth" 100;font-weight:700;letter-spacing:-.03em}
+.st h2{text-transform:none;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1}
+.st .tag,.tag{letter-spacing:.18em;font-weight:500}
+.st .tag{color:rgba(241,237,250,.7)}
+.floorlab{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--pink);margin-bottom:10px}
+
+/* panneaux : verre neutre, filet fin, angles plus sobres */
+.st .box{background:rgba(14,14,18,.5);border:1px solid rgba(255,255,255,.12);border-radius:10px;backdrop-filter:blur(14px) saturate(.9);-webkit-backdrop-filter:blur(14px) saturate(.9);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.chips li{border:1px solid rgba(255,255,255,.28);font-weight:500;color:rgba(241,237,250,.88)}
+.pill{background:var(--paper);color:#111;font-weight:600;border-radius:99px}
+.st .toggle{border-color:rgba(255,255,255,.4)!important;color:var(--paper)!important;font-weight:500!important}
+
+/* HUD discret : barre fine, points minuscules, indicateur d'étage façon vraie cabine */
+.bar{height:2px;background:rgba(241,237,250,.7)}
+.dots button{width:7px;height:7px;border:1px solid rgba(241,237,250,.6)}
+.dots button.on{background:var(--paper);transform:scale(1.2)}
+.lift{background:none;border:0;padding:0;top:22px;gap:10px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.lift .arr{font-size:.7rem;color:var(--paper);opacity:.8}
+.lift b{font-variation-settings:"wdth" 100;font-weight:500;font-size:1.05rem;color:var(--paper);letter-spacing:.08em}
+.lift small{opacity:.75;font-weight:500}
+.top .tag{font-weight:500;letter-spacing:.24em}
+.hint{color:var(--paper);opacity:.8}
+@media (max-aspect-ratio:1/1){.st .box{background:rgba(14,14,18,.72)}}
+.st.intro .box,.st.end .box{box-shadow:none;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lift{background:rgba(12,12,16,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 14px;border-radius:99px}
