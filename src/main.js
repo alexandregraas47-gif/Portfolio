@@ -83,7 +83,7 @@ STATIONS.forEach((s, k) => {
     const links = (S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : '<span>[email to add]</span>')
       + (S.linkedin ? `<a href="${esc(S.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : '<span>[LinkedIn to add]</span>')
       + (S.pdf ? `<a href="${esc(BASE + S.pdf)}" download>Portfolio PDF ↓</a>` : '');
-    sec.innerHTML = `<div class="box"><span class="tag accent">An idea, a project?</span><h2 class="big">Let's talk.</h2><div class="links">${links}</div><button class="pill" data-top type="button">Back to the office ↑</button></div>`;
+    sec.innerHTML = `<div class="box"><span class="tag accent">An idea, a project?</span><h2 class="big">Let's talk.</h2><div class="links">${links}</div><a class="pill" href="../index.html">Back to the portfolio</a> <button class="pill ghost" data-top type="button">Ride up again ↑</button></div>`;
   } else {
     sec.classList.add(s.panel === 'r' ? 'r' : 'l');
     const extra = (s.role ? `<p class="role"><b>My role:</b> ${esc(s.role)}</p>` : '')

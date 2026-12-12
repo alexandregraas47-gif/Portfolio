@@ -470,7 +470,7 @@ ${x.css}
 <header class="local"><b>${esc(c.title)}</b><nav>
 <a class="lk" href="#overview">Overview</a><a class="lk" href="#highlights">Highlights</a><a class="lk" href="#gallery">Gallery</a>
 <button class="lk" id="motion" style="background:none;border:0;cursor:pointer;font:inherit" aria-pressed="false">Reduce motion</button>
-<a class="pill" href="../" onclick="if(history.length>1){history.back();return false}">← Portfolio</a></nav></header>
+<a class="pill" href="../index.html">← Portfolio</a></nav></header>
 
 <section class="hero" id="top">
 <h2 class="word" style="font-size:clamp(3rem,${Math.min(16, 150 / e.word.length).toFixed(1)}vw,13rem)">${esc(e.word)}</h2>
@@ -507,7 +507,7 @@ ${c.links ? `<div class="links">${c.links.map(([l, u]) => `<a class="pill big" h
 
 <section class="more"><div class="wrap"><h2 class="headline rv" style="font-size:clamp(2rem,4vw,3rem)">Keep exploring.</h2></div>
 <div class="rail">${others.map(([s, n, im]) => `<a class="mcard" href="../${s}/index.html"><div class="ph"><img loading="lazy" src="../${im}" alt="${esc(n)}"></div><b>${esc(n)}</b><small>View the case study ›</small></a>`).join('')}</div></section>
-<footer>${esc(c.title)} · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin) · <a href="../">Portfolio</a></footer>
+<footer>${esc(c.title)} · a project by Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin) · <a href="../index.html">Portfolio</a></footer>
 <div class="lb" id="lb"><img alt=""></div>
 <script>
 (()=>{const still=()=>document.body.classList.contains('still');
