@@ -131,13 +131,13 @@
       "link": "child-n-fun/index.html"
     },
     {
-      "slug": "ksi-meridian",
+      "slug": "ksi-saturn",
       "n": "07",
       "tag": "Business school competition · Fictional brands",
-      "title": "KSI × Meridian",
+      "title": "KSI × Saturn",
       "bg": "#0B1A4A",
       "exhibit": "plane",
-      "text": "Two fictional brands imagined from scratch for a business school competition. KSI Airlines: an ultra-premium airline with real airliner cabins (A350-900, A350-900 ULR, 787, A321), one hub per continent, the KSI Horizon loyalty programme (Silver, Gold, Midnight, Onyx), KSI Sky in-flight entertainment and Kai, its assistant. Meridian Hospitality Group: 5 hotel brands and 45 hotels, with Meridian Circle loyalty shared with KSI. Two websites on Wix Headless in 9 languages, built with Claude and AI-generated images.",
+      "text": "Two fictional brands imagined from scratch for a business school competition. KSI Airlines: an ultra-premium airline with real airliner cabins (A350-900, A350-900 ULR, 787, A321), one hub per continent, the KSI Horizon loyalty programme (Silver, Gold, Midnight, Onyx), KSI Sky in-flight entertainment and Kai, its assistant. Saturn Hospitality Group: 5 hotel brands and 45 hotels, with Saturn Circle loyalty shared with KSI. Two websites on Wix Headless in 9 languages, built with Claude and AI-generated images. Partners shown (FC Barcelona, Charles Leclerc, SkyTeam, American Express, Accor) are real names in imagined partnerships, with no affiliation or endorsement.",
       "role": "Creative direction, brand strategy and AI-assisted product leadership",
       "team": [],
       "chips": [
@@ -147,7 +147,7 @@
         "Websites"
       ],
       "images": [],
-      "link": "ksi-meridian/index.html"
+      "link": "ksi-saturn/index.html"
     },
     {
       "slug": "printemps",
@@ -275,7 +275,7 @@
       "panel": "r"
     },
     {
-      "slug": "ksi-meridian",
+      "slug": "ksi-saturn",
       "focus": 0.45,
       "panel": "r"
     },

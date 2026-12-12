@@ -1,6 +1,6 @@
 # Kit Wix · Portfolio d'Alexandre Graas
 
-> **IMPORTANT — LANGUAGE: the portfolio is in ENGLISH. Write every page, title, button and caption in English** (translate the French content of this brief; the final English texts for KSI Airlines, Meridian Hospitality Group and Fashion Lab are ready in `FICHES-KSI-MERIDIAN-FASHIONLAB.md`). **DUO by UNSEEN has been removed from the portfolio: do not include it.**
+> **IMPORTANT — LANGUAGE: the portfolio is in ENGLISH. Write every page, title, button and caption in English** (translate the French content of this brief; the final English texts for KSI Airlines, Saturn Hospitality Group and Fashion Lab are ready in `FICHES-KSI-SATURN-FASHIONLAB.md`). **DUO by UNSEEN has been removed from the portfolio: do not include it.**
 > Ready-made interactive case-study pages (bilingual, English by default): `globalcareer/page/` and `orion/page/`.
 
 
@@ -33,7 +33,7 @@
 
 1. **Accueil**
    - Hero : « Alexandre Graas. » / sous-titre « Brand & marketing. Des marques qu'on a envie de vivre. » / ligne : « ICN Business School · Nancy → Berlin · En recherche de stage / emploi ». Boutons : « Voir mes projets › » et « Me contacter › ». Image : `00-bureau.jpg`.
-   - **Projets à la une** (5 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, ORION, KSI Airlines × Meridian, Fashion Lab, Mercedes S-Class W223 simulator.
+   - **Projets à la une** (5 grandes cartes, une par section, en alternant fond clair / fond noir) : GlobalCareer, ORION, KSI Airlines × Saturn, Fashion Lab, Mercedes S-Class W223 simulator.
    - **Autres projets** (grille de cartes plus petites) : The Accessible Dream, Umami Bento, MAZIC, Child'N'Fun.
    - **Expériences** (liste sobre) : Printemps, Bandai, Port Douglas (Australie).
    - **Compétences** (une ligne de mots-clés) : Brand management · Positionnement · Identité visuelle · Stratégie de campagne · Études de marché · Product management · UX/UI · IA & automatisation.
@@ -79,11 +79,13 @@
 - **Images :** `12-orion-salle.jpg` (3D render of the portfolio room), `12-orion-1_prototype_veille.png`, `12-orion-2_prototype_ecoute.png`, `12-orion-3_conversation_reelle.png` (captures réelles), `12-orion-4_concept_direction_artistique.png`, `12-orion-5_concept_planche_design.png` (concepts).
 - À placer dans les **Projets à la une**, à côté de GlobalCareer (même gabarit premium, fond noir).
 
-### ★ 07 · KSI × Meridian — Projet personnel · Création de marque
+### ★ 07 · KSI × Saturn — Projet personnel · Création de marque
 - **Accroche :** un groupe de luxe imaginé de A à Z.
-- **Texte :** KSI Airlines, compagnie « hyper-premium » : quatre classes, sept avions, 32 hubs et son programme de fidélité KSI Horizon. Meridian Hospitality Group : cinq marques d'hôtels installées dans chaque hub KSI. Deux identités, bleu nuit et émeraude, reliées par l'or, et deux sites web en neuf langues.
+- **Texte :** KSI Airlines, compagnie « hyper-premium » : quatre classes, sept avions, 32 hubs et son programme de fidélité KSI Horizon. Saturn Hospitality Group : cinq marques d'hôtels installées dans chaque hub KSI. Deux identités, bleu nuit et émeraude, reliées par l'or, et deux sites web en neuf langues.
 - **Compétences :** Architecture de marque · Identité visuelle · Sites web · Direction artistique.
-- **Images :** `07-ksi-meridian-salle.jpg`, `07-ksi-site.jpg`, `07-meridian-site.jpg`, `07-ksi-visuel-avion.jpg`, `07-ksi-visuel-cabine.jpg`, `07-ksi-visuel-residence.jpg`, `07-meridian-visuel.jpg`, `07-ksi-partenariat-barca.jpg`.
+- **Partenaires (à afficher clairement sur la page KSI × Saturn et en pied de page) :** FC Barcelona (Pedri, Gavi, Raphinha), Charles Leclerc, SkyTeam, American Express et Accor sont de vrais noms utilisés dans des partenariats **imaginés** pour un projet étudiant : aucune affiliation, aucun sponsoring, aucune approbation, personne n'a été contacté, les marques appartiennent à leurs titulaires. Reprendre le texte « About the partners » des fiches.
+- **Nom :** le groupe hôtelier s'appelle désormais **Saturn Hospitality Group** (ex-Meridian, trop proche d'une vraie chaîne).
+- **Images :** `07-ksi-saturn-salle.jpg`, `07-ksi-site.jpg`, `07-ksi-visuel-avion.jpg`, `07-ksi-visuel-cabine.jpg`, `07-ksi-visuel-residence.jpg`, `07-saturn-visuel.jpg`, `07-ksi-partenariat-barca.jpg`.
 - Liens vers les deux sites Wix : À COMPLÉTER.
 
 ### ★ 03 · Fashion Lab — Business Models & Entrepreneurship

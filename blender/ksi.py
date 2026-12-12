@@ -1,10 +1,10 @@
 """
-Étage · KSI × Meridian — projet personnel : une compagnie aérienne hyper-premium et son groupe hôtelier.
+Étage · KSI × Saturn — projet personnel : une compagnie aérienne hyper-premium et son groupe hôtelier.
 
 Un seul étage coupé en deux par un portique doré :
 - à gauche, le salon première classe KSI Airlines (bleu nuit et or) : maquette d'avion sur socle, fauteuils
   de salon, écran du site KSI ;
-- à droite, le lobby Meridian Hospitality Group (émeraude et or) : lustre en cristal, palmier, écran du site Meridian.
+- à droite, le lobby Saturn Hospitality Group (émeraude et or) : lustre en cristal, palmier, écran du site Saturn.
 L'or (filet au sol, portique, lettrages) relie les deux marques.
 
 Usage :  python blender/ksi.py -- --in <assets> --out <image.png> [--w --h --samples --seq]
@@ -41,13 +41,13 @@ bezel, _ = principled('cadre écran', (0.01, 0.01, 0.01), 0.3, 0.5)
 
 # ---------------------------------------------------------------- salle
 box('plafond', (RX1 - RX0, RY1 - RY0, 0.2), ((RX0 + RX1) / 2, 0, RH + 0.1), ceiling)
-# sol : moquette côté KSI, marbre côté Meridian, filet d'or à la frontière
+# sol : moquette côté KSI, marbre côté Saturn, filet d'or à la frontière
 box('sol ksi', (SPLIT - RX0, RY1 - RY0, 0.2), ((RX0 + SPLIT) / 2, 0, -0.1), carpet)
-box('sol meridian', (RX1 - SPLIT, RY1 - RY0, 0.2), ((SPLIT + RX1) / 2, 0, -0.1), marble)
+box('sol saturn', (RX1 - SPLIT, RY1 - RY0, 0.2), ((SPLIT + RX1) / 2, 0, -0.1), marble)
 box('filet or', (0.05, RY1 - RY0, 0.012), (SPLIT, 0, 0.006), gold)
 # murs du fond : bleu nuit à gauche, émeraude à droite
 box('mur ksi', (SPLIT - RX0, 0.2, RH), ((RX0 + SPLIT) / 2, RY1 + 0.1, RH / 2), navy)
-box('mur meridian', (RX1 - SPLIT, 0.2, RH), ((SPLIT + RX1) / 2, RY1 + 0.1, RH / 2), emerald)
+box('mur saturn', (RX1 - SPLIT, 0.2, RH), ((SPLIT + RX1) / 2, RY1 + 0.1, RH / 2), emerald)
 box('mur nord', (RX1 - RX0, 0.2, RH), ((RX0 + RX1) / 2, RY0 - 0.1, RH / 2), navy)
 box('mur ascenseur', (0.2, RY1 - RY0, RH), (RX0 - 0.1, 0, RH / 2), navy)
 box('mur est', (0.2, RY1 - RY0, RH), (RX1 + 0.1, 0, RH / 2), emerald)
@@ -58,7 +58,7 @@ box('linteau', (1.04, 0.16, 0.12), (SPLIT, RY1 - 0.08, RH - 0.44), gold, bevel=0
 # filets d'or horizontaux sur le mur KSI (esprit cabine première classe)
 for z in (0.9, 3.6):
     box('filet mur', (SPLIT - 0.6 - RX0, 0.01, 0.02), ((RX0 + SPLIT - 0.6) / 2, RY1 - 0.005, z), gold)
-# pilastres + corniche dorés sur le mur Meridian (esprit palace)
+# pilastres + corniche dorés sur le mur Saturn (esprit palace)
 for x in (16.6, 19.6):
     box('pilastre', (0.24, 0.06, RH - 0.3), (x, RY1 - 0.03, (RH - 0.3) / 2), gold, bevel=0.008)
 box('corniche', (RX1 - SPLIT - 0.5, 0.1, 0.1), ((SPLIT + 0.5 + RX1) / 2, RY1 - 0.05, RH - 0.25), gold, bevel=0.01)
@@ -89,7 +89,7 @@ GX = 12.55   # axe de la galerie KSI
 frame('p_sovereign.jpg', GX, 0, 2.62, 2.2)
 for dx, img in ((-1.12, 'p_residence.jpg'), (0.0, 'p_executive.jpg'), (1.12, 'p_lounge.jpg')):
     frame(img, GX + dx, 0, 1.45, 0.9)
-# --- Meridian : le lobby, le palace, les Maldives, Accor
+# --- Saturn : le lobby, le palace, les Maldives, Accor
 frame('p_mer_home3.jpg', 18.1, 0, 2.25, 2.45)
 frame('p_mer_home1.jpg', 0, 4.1, 2.4, 1.6, wall='east')
 frame('p_mer_brand2.jpg', 0, 1.6, 2.4, 1.6, wall='east')
@@ -97,7 +97,7 @@ frame('p_accor.jpg', 0, -0.9, 2.4, 1.6, wall='east')
 serif, serif_i = J('playfair-normal.ttf'), J('playfair-italic.ttf')
 text('KSI AIRLINES', serif, 0.2, (GX, RY1 - 0.03, 3.78), gold, 0.006, spacing=1.25, align='CENTER')
 text('Beyond First Class', serif_i, 0.11, (GX, RY1 - 0.03, 3.55), gold, 0.004, align='CENTER')
-text('MERIDIAN', serif, 0.24, (18.1, RY1 - 0.03, 3.7), gold, 0.008, spacing=1.25, align='CENTER')
+text('SATURN', serif, 0.24, (18.1, RY1 - 0.03, 3.7), gold, 0.008, spacing=1.25, align='CENTER')
 text('Where the world’s finest journeys end', serif_i, 0.1, (18.1, RY1 - 0.03, 3.45), gold, 0.004, align='CENTER')
 
 # ---------------------------------------------------------------- côté KSI : maquette d'avion sur socle
@@ -198,7 +198,7 @@ spot('spot maillot', (VX - 0.3, VY - 1.4, RH - 0.05), (VX, VY, 1.25), 420, (1.0,
 # photo des ambassadeurs, petit format sur le pupitre à côté
 
 
-# ---------------------------------------------------------------- côté Meridian : lustre, palmier, banquette
+# ---------------------------------------------------------------- côté Saturn : lustre, palmier, banquette
 LX, LY = 17.6, 2.6
 cylinder('tige lustre', 0.012, 0.9, (LX, LY, RH - 0.45), gold)
 for k, (r, z, n) in enumerate([(0.75, RH - 1.15, 36), (0.55, RH - 1.35, 28), (0.33, RH - 1.55, 18)]):
@@ -234,7 +234,7 @@ def palm(px, py):
         lf = mesh_obj('palme', bm); lf.data.materials.append(leafm)
         for p in lf.data.polygons: p.use_smooth = True
         lf.location = (px, py, 1.95); lf.rotation_euler = (rnd.uniform(-0.2, 0.2), -0.25, ang)
-# banquette de velours émeraude sous l'écran Meridian
+# banquette de velours émeraude sous l'écran Saturn
 box('banquette', (2.0, 0.6, 0.42), (18.1, RY1 - 0.65, 0.25), velvet, bevel=0.1, segments=5)
 box('pieds banquette', (1.9, 0.5, 0.05), (18.1, RY1 - 0.65, 0.025), gold)
 
@@ -242,7 +242,7 @@ box('pieds banquette', (1.9, 0.5, 0.05), (18.1, RY1 - 0.65, 0.025), gold)
 WARM = (1.0, 0.82, 0.62)
 spot('spot avion', (PX - 0.8, PY - 1.4, RH - 0.05), (PX, PY, 1.25), 700, (1.0, 0.92, 0.85), angle=26, soft=0.08)
 spot('spot ksi', (12.4, RY1 - 1.8, RH - 0.05), (12.4, RY1, 2.4), 380, (0.85, 0.9, 1.0), angle=45, soft=0.1)
-spot('spot meridian', (18.1, RY1 - 1.8, RH - 0.05), (18.1, RY1, 2.4), 380, WARM, angle=45, soft=0.1)
+spot('spot saturn', (18.1, RY1 - 1.8, RH - 0.05), (18.1, RY1, 2.4), 380, WARM, angle=45, soft=0.1)
 spot('portique', (SPLIT, RY1 - 1.2, RH - 0.05), (SPLIT, RY1, 2.0), 300, WARM, angle=30, soft=0.1)
 area('gorge ksi', ((RX0 + SPLIT) / 2, RY1 - 0.4, RH - 0.15), ((RX0 + SPLIT) / 2, RY1, 1.5), 12, 220, (0.6, 0.7, 1.0), size_y=0.1)
 area('remplissage', (10.0, -2.0, 3.2), (15, 2, 1), 3, 160, (1.0, 0.92, 0.85))

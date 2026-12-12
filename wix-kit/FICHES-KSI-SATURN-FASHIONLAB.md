@@ -1,4 +1,7 @@
-# Portfolio entries — KSI Airlines, Meridian Hospitality Group, Fashion Lab
+# Portfolio entries — KSI Airlines, Saturn Hospitality Group, Fashion Lab
+
+> **About the partners (to display on the site, visibly).** KSI Airlines and Saturn Hospitality Group are fictional brands created for a business school competition. The partners that appear in this concept — FC Barcelona and its players Pedri, Gavi and Raphinha, Charles Leclerc, SkyTeam, American Express and Accor — are real organisations and people. These partnerships are entirely imagined for a student project: there is no affiliation, sponsorship or endorsement, none of them was contacted, and all trademarks belong to their owners.
+
 
 Language: English. Professional yet creative tone, no invented figures. All facts come from Alexandre's descriptions and the "FashionLab Website Story" document.
 
@@ -34,25 +37,25 @@ Website: https://headless-bpzjnqknsqt-alexandregraas47-1410.wix-site-host.com
 
 ---
 
-## Meridian Hospitality Group
+## Saturn Hospitality Group
 
 ### Five houses, one art of hospitality.
 *The hotel group of the KSI universe: a multi-brand architecture imagined from scratch — a fictional brand created for a business school competition.*
 
 **Context and objective**
-Meridian extends the KSI Airlines universe on the ground. Built on the KSI model — the same booking, loyalty and assistant logic — it brings the experience to hospitality. The ambition: design a multi-brand group in the spirit of the major hotel groups, where each brand has its own territory and colour.
+Saturn extends the KSI Airlines universe on the ground. Built on the KSI model — the same booking, loyalty and assistant logic — it brings the experience to hospitality. The ambition: design a multi-brand group in the spirit of the major hotel groups, where each brand has its own territory and colour.
 
 **My role**
 Creative direction, brand strategy and architecture, and AI-assisted product leadership: defining the brand portfolio, each brand's positioning and visual codes, and the website journeys.
 
 **Highlights**
 - **A clear brand architecture**: 5 brands and 45 hotels, each with its own colour and promise:
-  - Meridian Palace (emerald): 25 urban palaces in every KSI hub (Paris, New York, Tokyo, Dubai, London, Sydney…);
-  - Meridian Summit: 6 mountain retreats (Courchevel, St. Moritz, Aspen, Zermatt, Verbier, Whistler);
-  - Meridian Atoll: 6 island resorts (Baa Atoll, Mahé, Mauritius, Saint-Barthélemy, Bora Bora, Zanzibar);
+  - Saturn Palace (emerald): 25 urban palaces in every KSI hub (Paris, New York, Tokyo, Dubai, London, Sydney…);
+  - Saturn Summit: 6 mountain retreats (Courchevel, St. Moritz, Aspen, Zermatt, Verbier, Whistler);
+  - Saturn Atoll: 6 island resorts (Baa Atoll, Mahé, Mauritius, Saint-Barthélemy, Bora Bora, Zanzibar);
   - Solenne (burgundy): 5 premium collection hotels (Cap-Ferrat, Amalfi, Mykonos, Marbella, Geneva);
   - Aurelia (terracotta): 3 lifestyle boutique hotels (Barcelona, Berlin, Lisbon).
-- **Loyalty shared with the airline**: the Meridian Circle account is shared with KSI Horizon, with a simple exchange rule (1 mile = 1 point, 2 points = 1 mile).
+- **Loyalty shared with the airline**: the Saturn Circle account is shared with KSI Horizon, with a simple exchange rule (1 mile = 1 point, 2 points = 1 mile).
 - **A partner ecosystem**: KSI Airlines, FC Barcelona and American Express (fictional partnerships).
 - **An experience aligned with KSI**: booking with price estimates, an assistant, and a site in 9 languages.
 - **A visual identity for each brand**: AI-generated images, one per brand, and dedicated images already in place for some hotels.
@@ -61,9 +64,9 @@ Creative direction, brand strategy and architecture, and AI-assisted product lea
 Wix Headless (hosting), Claude (code), AI image generation.
 
 **What I learned**
-Managing a brand portfolio forces you to think in systems: each brand must stand apart, yet all must speak the same language. Connecting Meridian to KSI taught me to design an ecosystem where loyalty, partners and journeys reinforce one another.
+Managing a brand portfolio forces you to think in systems: each brand must stand apart, yet all must speak the same language. Connecting Saturn to KSI taught me to design an ecosystem where loyalty, partners and journeys reinforce one another.
 
-*Entirely fictional brand: Meridian Hospitality Group and its hotels do not exist; booking is limited to a price estimate, with no payment. The partnerships are imagined for the concept.*
+*Entirely fictional brand: Saturn Hospitality Group and its hotels do not exist; booking is limited to a price estimate, with no payment. The partnerships are imagined for the concept.*
 
 Website: https://headless-zxsgqqtegvi-alexandregraas47-1410.wix-site-host.com
 
