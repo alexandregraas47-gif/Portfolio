@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .eyebrow{font:600 12px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
@@ -134,6 +134,7 @@ footer{padding:50px 0 70px;color:var(--muted);font-size:14px;text-align:center}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+@media(max-width:860px){.top{padding:10px 12px;background:#070b13f2}.top nav{gap:6px}.top .btn{padding:7px 11px;font-size:12px}#motion{display:none}}
 </style>
 </head>
 <body>

@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .eyebrow{font:600 12px/1 Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:700}
@@ -145,6 +145,7 @@ footer{padding:40px 0 70px;text-align:center;color:var(--muted);font-size:14px}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+@media(max-width:860px){.top{padding:10px 12px;background:#070b13f2}.top nav{gap:6px}.top .btn{padding:7px 11px;font-size:12px}#motion{display:none}}
 </style>
 </head>
 <body>
@@ -222,6 +223,8 @@ footer{padding:40px 0 70px;text-align:center;color:var(--muted);font-size:14px}
     </div>
   </div>
   <div class="spacer" id="tripSpacer"></div>
+</section>
+<section class="flightShot" style="padding:40px 0 60px;position:relative;z-index:2;background:var(--bg)">
   <figure class="realFlight wrap reveal" style="margin:0 auto 60px;max-width:900px"><img src="img/ui_flight.webp" width="1600" height="900" loading="lazy" data-i-alt="alt3" alt="Capture réelle : vol animé Berlin → Japon dans GlobalCareer"><figcaption class="cap" style="justify-content:flex-start;margin-top:10px"><span class="badge b-real" data-i="real">Capture réelle</span><span data-i="cap3">Le vrai vol Berlin → Japon de l'application.</span></figcaption></figure>
 </section>
 
