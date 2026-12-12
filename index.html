@@ -7,132 +7,211 @@
 <meta name="description" content="Portfolio of Alexandre Graas, Brand & Marketing Management student at ICN Business School (Berlin): brand strategy, digital products and AI-assisted projects.">
 <meta property="og:title" content="Alexandre Graas · Brand & Marketing portfolio">
 <meta property="og:description" content="Brand strategy, digital products and AI-assisted projects.">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#fbfbfd;--bg2:#f2f2f5;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#e0528f;--max:1180px;--r:22px}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--bg2:#101012;--card:#161618;--text:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e}}
+/* Esprit apple.com : tuiles pleine largeur, titre centré, deux pilules, grande image produit. Toujours clair. */
+:root{--g:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--blue:#0071e3;--blue2:#2997ff;--gap:12px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
-h1,h2,h3{margin:0;letter-spacing:-.025em;font-weight:600}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-weight:600;letter-spacing:-.025em}
 
-/* navigation */
-nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px}
-nav.top b{font-weight:600;font-size:15px}
-nav.top ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px}
-nav.top a{text-decoration:none;color:var(--muted)}nav.top a:hover{color:var(--text)}
+/* barre de navigation fine */
+.nav{position:sticky;top:0;z-index:50;height:44px;background:rgba(250,250,252,.8);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px)}
+.nav ul{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:12px;color:#333}
+.nav li a{opacity:.85}.nav li a:hover{opacity:1}
+.nav .me{font-weight:600;font-size:14px;opacity:1}
+@media(max-width:820px){.nav .opt{display:none}}
 
-/* accueil */
-.hero{padding:clamp(80px,14vh,150px) 0 clamp(50px,8vh,90px)}
-.hero h1{font-size:clamp(3rem,8.4vw,6.6rem);line-height:.98;max-width:12ch}
-.hero h1 .serif{color:var(--accent)}
-.hero p.lead{font-size:clamp(1.15rem,2vw,1.45rem);color:var(--muted);max-width:40ch;margin:26px 0 0}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 22px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid transparent}
-.btn.primary{background:var(--text);color:var(--bg)}
-.btn.ghost{border-color:var(--line)}
-.btn:hover{opacity:.85}
-.facts{display:flex;gap:36px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.facts b{display:block;color:var(--text);font-weight:600;font-size:16px}
+/* tuiles */
+main{display:flex;flex-direction:column;gap:var(--gap);padding-bottom:var(--gap)}
+.tile{position:relative;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;padding:54px 20px 0}
+.tile.full{min-height:690px}
+.tile h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1.07}
+.tile .tag{font-size:clamp(1.2rem,2.1vw,1.75rem);line-height:1.2;margin:6px 0 0;font-weight:400;letter-spacing:-.01em}
+.tile .kick{font-size:14px;font-weight:600;color:var(--sub);margin:0 0 4px;letter-spacing:0}
+.pills{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.p{display:inline-block;border-radius:99px;padding:10px 20px;font-size:17px;line-height:1.1;border:1px solid var(--blue);transition:background .2s,color .2s}
+.p.fill{background:var(--blue);color:#fff}.p.fill:hover{background:#0077ed}
+.p.line{color:var(--blue)}.p.line:hover{background:var(--blue);color:#fff}
+.dark{background:#000;color:#f5f5f7}.dark .kick{color:#86868b}
+.dark .p.line{color:var(--blue2);border-color:var(--blue2)}.dark .p.line:hover{background:var(--blue2);color:#000}
+.grey{background:var(--g)}
+.visual{margin-top:auto;padding-top:34px;width:100%;display:flex;justify-content:center;align-items:flex-end}
+.cap{font-size:12px;color:var(--sub);margin:10px 0 18px}.dark .cap{color:#86868b}
 
-/* projets */
-section{padding:clamp(70px,11vh,120px) 0}
-.alt{background:var(--bg2)}
-h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.04}
-.sub{color:var(--muted);font-size:1.15rem;max-width:52ch;margin:16px 0 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:46px}
-.card{background:var(--card);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 40px rgba(0,0,0,.05);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
-.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 20px 60px rgba(0,0,0,.1)}
-.card .media{aspect-ratio:16/10;overflow:hidden;background:#111;position:relative}
-.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.card:hover .media img{transform:scale(1.03)}
-.card .media.contain img{object-fit:contain;background:#fff}
-.badge{position:absolute;left:14px;top:14px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:5px 9px;border-radius:99px;backdrop-filter:blur(6px)}
-.card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .tag{font-size:13px;color:var(--muted);font-weight:500}
-.card h3{font-size:1.6rem}
-.card p{margin:0;color:var(--muted)}
-.card .more{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:500;font-size:15px}
+/* appareils (CSS) */
+.laptop{width:min(860px,92vw)}
+.laptop .scr{background:#0d0d0f;border-radius:18px 18px 0 0;padding:2.2% 2.2% 0;box-shadow:0 0 0 1px #2a2a2d inset}
+.laptop .scr img{border-radius:6px 6px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.laptop .base{height:16px;background:linear-gradient(#d9d9de,#a7a7ad);border-radius:0 0 14px 14px;margin:0 -6%;position:relative}
+.laptop .base:after{content:"";position:absolute;left:50%;top:0;width:15%;height:6px;transform:translateX(-50%);background:#bcbcc2;border-radius:0 0 8px 8px}
+.phone{width:min(250px,48vw);border-radius:44px;background:#1d1d1f;padding:10px;box-shadow:0 0 0 2px #3a3a3c,0 30px 60px rgba(0,0,0,.18)}
+.phone img{border-radius:35px;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:0}
+.duo .laptop{width:min(720px,72vw)}
+.duo .phone{width:min(190px,22vw);margin-left:-70px;margin-bottom:-26px;position:relative;z-index:2}
+.frame{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.22)}
 
-/* à propos */
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:start}
-.about p{font-size:1.15rem;margin:0 0 16px}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.skills h3{font-size:1rem;margin-bottom:10px}
-.skills ul{list-style:none;padding:0;margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+/* grille 2 colonnes */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:0 var(--gap)}
+.grid .tile{min-height:580px;padding-top:50px}
+.grid .tile h2{font-size:clamp(2rem,3.6vw,2.6rem)}
+.grid .tile .tag{font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.grid .visual img.cover{width:100%;max-width:560px;border-radius:16px 16px 0 0;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.tile.full{min-height:600px}.duo .phone{margin-left:-40px}}
 
-/* tour 3D */
-.tower{position:relative;border-radius:28px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
-.tower img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
-.tower:hover img{transform:scale(1.03)}
-.tower:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 65%)}
-.tower .in{position:relative;z-index:2;padding:clamp(24px,4vw,48px)}
-.tower h2{max-width:16ch}.tower p{opacity:.85;max-width:46ch;margin:12px 0 22px}
-.tower .btn{background:#fff;color:#111}
+/* fonds de marque */
+.ksi{background:radial-gradient(120% 90% at 50% 0%,#14244a 0%,#070b18 60%);color:#f1ede4}.ksi .kick{color:#d4af6a}
+.ksi .p.fill{background:#d4af6a;border-color:#d4af6a;color:#0a0e1d}.ksi .p.line{color:#d4af6a;border-color:#d4af6a}.ksi .p.line:hover{background:#d4af6a;color:#0a0e1d}
+.fl{background:#f4ede4}.fl .kick{color:#c8102e}
+.gc{background:linear-gradient(180deg,#04122b,#0b2a5c);color:#fff}.gc .kick{color:#e8c37a}
+.mer{background:#0f2a20;color:#f3efe6}.mer .kick{color:#d9b46a}
+.cnf{background:#e6f4f2}.cnf .kick{color:#2a9d8f}
+.w{background:#000;color:#f5f5f7}.w .kick{color:#ffb347}
+.or{background:#05060a;color:#eef0f6}.or .kick{color:#f0c27a}
 
-/* contact */
-.contact{text-align:center}
-.contact h2{font-size:clamp(2.8rem,8vw,6rem)}
-.contact .ctas{justify-content:center}
-footer{padding:40px 0 60px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+/* bannière couleur, façon « Gifts » */
+.banner{display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;min-height:420px;margin:0 var(--gap);border-radius:0;overflow:hidden}
+.banner>div{position:relative;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.banner .mid{background:#e0528f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.banner .mid h2{font-size:clamp(2rem,3.6vw,3rem)}.banner .mid p{font-size:1.2rem;margin:8px 0 18px}
+.banner .p.fill{background:#fff;color:#e0528f;border-color:#fff}
+@media(max-width:820px){.banner{grid-template-columns:1fr}.banner>div:not(.mid){height:220px}}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@media (max-width:800px){.grid,.about,.skills{grid-template-columns:1fr}nav.top ul li.hm{display:none}nav.top ul{gap:18px}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{transition:none!important}}
+/* à propos + contact */
+.about{background:var(--g);padding:90px 20px;text-align:center}
+.about h2{font-size:clamp(2.4rem,5vw,3.5rem)}
+.about p{max-width:640px;margin:18px auto 0;font-size:1.25rem;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:30px auto 0;padding:0;list-style:none}
+.chips li{background:#fff;border-radius:99px;padding:8px 16px;font-size:15px}
+.contact{background:#fff;padding:100px 20px;text-align:center}
+.contact h2{font-size:clamp(3rem,7vw,5rem)}
+
+footer{background:var(--g);color:var(--sub);font-size:12px;padding:20px 22px 40px}
+footer .in{max-width:980px;margin:0 auto}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #d2d2d7}
+footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:8px}
+footer a{display:block;margin:6px 0}footer a:hover{text-decoration:underline}
+footer p{margin:16px 0 0}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>Alexandre Graas</b>
-<ul><li><a href="#work">Work</a></li><li class="hm"><a href="#about">About</a></li><li class="hm"><a href="tower/index.html">3D Tower</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<nav class="nav"><ul>
+<li><a class="me" href="#">Alexandre Graas</a></li>
+<li class="opt"><a href="ksi-meridian/index.html">KSI × Meridian</a></li>
+<li class="opt"><a href="fashion-lab/index.html">Fashion Lab</a></li>
+<li class="opt"><a href="globalcareer/index.html">GlobalCareer</a></li>
+<li class="opt"><a href="orion/index.html">ORION</a></li>
+<li class="opt"><a href="child-n-fun/index.html">Child'N'Fun</a></li>
+<li class="opt"><a href="w223/index.html">W223</a></li>
+<li class="opt"><a href="tower/index.html">3D Tower</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav>
 
-<header class="hero"><div class="wrap">
-<p class="eyebrow rv">Brand &amp; Marketing Management · ICN Business School · Berlin</p>
-<h1 class="rv">I build brands, <span class="serif">end to end.</span></h1>
-<p class="lead rv">From strategy and identity to working digital products — airlines, hotel groups, apps and assistants — using AI as a development partner while keeping the brand in my hands.</p>
-<div class="ctas rv"><a class="btn primary" href="#work">See my work</a><a class="btn ghost" href="tower/index.html">Explore the 3D tower ↗</a></div>
-<div class="facts rv"><span><b>Double degree</b>MSc / Programme Grande École</span><span><b>Nancy → Berlin</b>ICN Business School</span><span><b>Open to</b>Internships &amp; jobs in brand and marketing</span></div>
-</div></header>
+<main>
+<!-- accueil -->
+<section class="tile full grey">
+  <h2 class="rv" style="font-size:clamp(3rem,7vw,5rem)">Alexandre Graas</h2>
+  <p class="tag rv">Brand &amp; marketing. Built end to end.</p>
+  <div class="pills rv"><a class="p fill" href="#work">See the work</a><a class="p line" href="#contact">Get in touch</a></div>
+  <div class="visual rv"><div class="duo">
+    <div class="laptop"><div class="scr"><img src="ksi-meridian/img/ksi-site.webp" alt="KSI Airlines website"></div><div class="base"></div></div>
+    <div class="phone"><img src="globalcareer/img/ui_phone.webp" alt="GlobalCareer on mobile (demo data)"></div>
+  </div></div>
+  <p class="cap">ICN Business School · Double degree MSc / PGE · Berlin</p>
+</section>
 
-<section class="alt" id="work"><div class="wrap">
-<p class="eyebrow rv">Selected work</p>
-<h2 class="rv">Six projects, <span class="serif">one method.</span></h2>
-<p class="sub rv">Each project has its own case study: context, my role, what we built, and what I learned. Real screenshots, photos and AI-generated visuals are always labelled.</p>
-<div class="grid">
-<a class="card rv" href="ksi-meridian/index.html"><div class="media"><img loading="lazy" src="ksi-meridian/img/ksi-site.webp" alt="KSI Airlines website home page"><span class="badge">Real screenshot</span></div><div class="body"><span class="tag">Business school competition · Fictional brands</span><h3>KSI × Meridian</h3><p>An ultra-premium airline and its hotel group, imagined from scratch: fleet, network, loyalty, five hotel brands and two working websites in 9 languages.</p><span class="more">View the case study →</span></div></a>
-<a class="card rv" href="fashion-lab/index.html"><div class="media"><img loading="lazy" src="fashion-lab/img/fashion-lab-site.webp" alt="Fashion Lab home page"><span class="badge">Real screenshot</span></div><div class="body"><span class="tag">Team project · Business Models &amp; Entrepreneurship</span><h3>Fashion Lab</h3><p>A digital wardrobe app to wear, style and resell what you already own — a working prototype and a freemium model tested with users.</p><span class="more">View the case study →</span></div></a>
-<a class="card rv" href="globalcareer/index.html"><div class="media"><img loading="lazy" src="globalcareer/img/ui_home.webp" alt="GlobalCareer interface"><span class="badge">Real screenshot · demo data</span></div><div class="body"><span class="tag">Personal project · Digital innovation &amp; AI</span><h3>GlobalCareer</h3><p>Turning the search for an internship abroad into a journey: automated search twice a day, an interactive globe and an application studio.</p><span class="more">View the case study →</span></div></a>
-<a class="card rv" href="orion/index.html"><div class="media"><img loading="lazy" src="orion/img/01_prototype_veille.webp" alt="ORION prototype in standby"><span class="badge">Real screenshot</span></div><div class="body"><span class="tag">Personal project · Local AI &amp; product design</span><h3>ORION</h3><p>A personal Windows assistant prototype that listens, understands and acts — local first, with a distinctive visual identity.</p><span class="more">View the case study →</span></div></a>
-<a class="card rv" href="child-n-fun/index.html"><div class="media contain"><img loading="lazy" src="child-n-fun/img/childnfun-logo.webp" alt="Child'N'Fun panda logo"><span class="badge">Association identity</span></div><div class="body"><span class="tag">Student association · ICN Business School</span><h3>Child'N'Fun</h3><p>A board term supporting children with disabilities: workshops at an IME, an awareness conference, charity sales — and an honest assessment.</p><span class="more">View the case study →</span></div></a>
-<a class="card rv" href="w223/index.html"><div class="media"><img loading="lazy" src="w223/img/w223-autobahn.webp" alt="S-Class W223 on the autobahn in the simulator"><span class="badge">In-engine capture</span></div><div class="body"><span class="tag">Personal project · Unreal Engine 5</span><h3>S-Class W223 Brabus</h3><p>A driving simulator built around a flagship limousine: Matrix headlights, ambient lighting and driver assistance, verified in-game.</p><span class="more">View the case study →</span></div></a>
-</div></div></section>
+<!-- KSI -->
+<section class="tile full ksi" id="work">
+  <p class="kick rv">Business school competition · Fictional brand</p>
+  <h2 class="rv">KSI Airlines</h2>
+  <p class="tag rv">Luxury at altitude, grounded in reality.</p>
+  <div class="pills rv"><a class="p fill" href="ksi-meridian/index.html">Case study</a><a class="p line" href="https://headless-bpzjnqknsqt-alexandregraas47-1410.wix-site-host.com" target="_blank" rel="noopener">Visit the site</a></div>
+  <div class="visual rv"><div class="laptop"><div class="scr"><img src="ksi-meridian/img/ksi-visuel-cabine.webp" alt="KSI business class cabin (AI-generated visual)"></div><div class="base"></div></div></div>
+  <p class="cap">AI-generated visual · KSI Airlines is a fictional brand</p>
+</section>
 
-<section id="about"><div class="wrap about">
-<div class="rv"><p class="eyebrow">About</p><h2>Strategy first, <span class="serif">then make it real.</span></h2></div>
-<div class="rv"><p>I'm Alexandre, a student in the double degree MSc / Programme Grande École in Brand &amp; Marketing Management at ICN Business School, on the Berlin campus.</p>
-<p>I like taking a brand from an idea to something people can actually use. I define the positioning, the offer and the identity, then lead AI-assisted development to build working prototypes — testing each version on real devices.</p>
-<div class="skills"><div><h3>Brand &amp; marketing</h3><ul><li>Brand strategy &amp; architecture</li><li>Positioning &amp; offer design</li><li>Loyalty programmes</li><li>Campaigns &amp; communication</li></ul></div>
-<div><h3>Product &amp; tools</h3><ul><li>AI-assisted product leadership</li><li>Wix Headless · Claude</li><li>Canva · Blender · Unreal Engine 5</li><li>User testing on real devices</li></ul></div></div></div>
-</div></section>
+<!-- bannière couleur -->
+<section class="banner rv">
+  <div><img src="w223/img/w223-ambiance.webp" alt="W223 ambient lighting, in-engine capture"></div>
+  <div class="mid"><h2>Six projects.<br>One method.</h2><p>Strategy first, then make it real.</p><a class="p fill" href="#more">Explore them all</a></div>
+  <div><img src="orion/img/04_concept_direction_artistique.webp" alt="ORION concept art"></div>
+</section>
 
-<section class="alt"><div class="wrap">
-<a class="tower rv" href="tower/index.html"><img loading="lazy" src="frames/lobby/036.webp" alt="3D render of the tower's lobby"><div class="in"><p class="eyebrow" style="color:#fff;opacity:.8">Bonus · Interactive experience</p><h2>Ride down Alex's Tower.</h2><p>The same projects, presented as an interactive 3D building: one floor per project, from my office to the lobby. Best on desktop.</p><span class="btn">Enter the tower ↗</span></div></a>
-</div></section>
+<!-- grille -->
+<div class="grid" id="more">
+  <section class="tile fl">
+    <p class="kick rv">Team project · App concept</p><h2 class="rv">Fashion Lab</h2><p class="tag rv">Your wardrobe has talent.</p>
+    <div class="pills rv"><a class="p fill" href="fashion-lab/index.html">Case study</a></div>
+    <div class="visual rv"><img class="cover" src="fashion-lab/img/fashion-lab-site.webp" alt="Fashion Lab home page"></div>
+  </section>
+  <section class="tile gc">
+    <p class="kick rv">Personal project · AI</p><h2 class="rv">GlobalCareer</h2><p class="tag rv">From career search to career journey.</p>
+    <div class="pills rv"><a class="p fill" href="globalcareer/index.html">Case study</a></div>
+    <div class="visual rv"><img class="cover" src="globalcareer/img/ui_home.webp" alt="GlobalCareer home (demo data)"></div>
+  </section>
+  <section class="tile or">
+    <p class="kick rv">Personal project · Local AI</p><h2 class="rv">ORION</h2><p class="tag rv">Local intelligence, personal by design.</p>
+    <div class="pills rv"><a class="p fill" href="orion/index.html">Case study</a></div>
+    <div class="visual rv" style="padding-bottom:40px"><img class="frame" style="width:min(300px,70%)" src="orion/img/01_prototype_veille.webp" alt="ORION prototype in standby"></div>
+  </section>
+  <section class="tile mer">
+    <p class="kick rv">Fictional hotel group</p><h2 class="rv">Meridian</h2><p class="tag rv">Five houses, one art of hospitality.</p>
+    <div class="pills rv"><a class="p fill" href="ksi-meridian/index.html#meridian">Case study</a></div>
+    <div class="visual rv"><img class="cover" src="ksi-meridian/img/meridian-visuel.webp" alt="Meridian Palace lobby (AI-generated visual)"></div>
+  </section>
+  <section class="tile cnf">
+    <p class="kick rv">Student association · ICN</p><h2 class="rv">Child'N'Fun</h2><p class="tag rv">Making inclusion concrete.</p>
+    <div class="pills rv"><a class="p fill" href="child-n-fun/index.html">Case study</a></div>
+    <div class="visual rv" style="padding-bottom:40px"><img class="frame" style="width:min(380px,80%);background:#fff" src="child-n-fun/img/childnfun-logo.webp" alt="Child'N'Fun panda logo"></div>
+  </section>
+  <section class="tile w">
+    <p class="kick rv">Personal project · Unreal Engine 5</p><h2 class="rv">S-Class W223</h2><p class="tag rv">Simulated down to its headlights.</p>
+    <div class="pills rv"><a class="p fill" href="w223/index.html">Case study</a></div>
+    <div class="visual rv"><img class="cover" src="w223/img/w223-autobahn.webp" alt="W223 on the autobahn (in-engine capture)"></div>
+  </section>
+</div>
 
-<section class="contact" id="contact"><div class="wrap">
-<p class="eyebrow rv">Contact</p><h2 class="rv">Let's <span class="serif">talk.</span></h2>
-<p class="sub rv" style="margin-inline:auto">Open to internships and jobs in brand and marketing.</p>
-<div class="ctas rv"><span class="btn primary" id="mail">[email to add]</span><span class="btn ghost" id="li">[LinkedIn to add]</span></div>
-</div></section>
-<footer>© 2026 Alexandre Graas · Brand &amp; Marketing Management, ICN Business School (Berlin) · KSI Airlines and Meridian are fictional brands.</footer>
+<!-- tour -->
+<section class="tile full dark" style="min-height:620px">
+  <p class="kick rv">Bonus · Interactive experience</p>
+  <h2 class="rv">Alex's Tower</h2>
+  <p class="tag rv">One floor per project. Ride it down.</p>
+  <div class="pills rv"><a class="p fill" href="tower/index.html">Enter the tower</a></div>
+  <div class="visual rv"><img class="cover" style="width:min(980px,94vw);border-radius:18px 18px 0 0;aspect-ratio:16/8;object-fit:cover" src="frames/lobby/036.webp" alt="3D render of the tower lobby"></div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="rv">Strategy first.<br>Then make it real.</h2>
+  <p class="rv">Student in Brand &amp; Marketing Management at ICN Business School, Berlin campus. I define the positioning, the offer and the identity, then lead AI-assisted development to build working prototypes — tested on real devices.</p>
+  <ul class="chips rv"><li>Brand strategy</li><li>Brand architecture</li><li>Loyalty design</li><li>Campaigns</li><li>AI product leadership</li><li>Wix Headless</li><li>Canva</li><li>Blender</li><li>Unreal Engine 5</li></ul>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="rv">Let's talk.</h2>
+  <p class="tag rv" style="color:var(--sub)">Open to internships and jobs in brand and marketing.</p>
+  <div class="pills rv"><span class="p fill">[email to add]</span><span class="p line">[LinkedIn to add]</span></div>
+</section>
+</main>
+
+<footer><div class="in">
+<div class="cols"><div><b>Work</b><a href="ksi-meridian/index.html">KSI × Meridian</a><a href="fashion-lab/index.html">Fashion Lab</a><a href="globalcareer/index.html">GlobalCareer</a></div>
+<div><b>&nbsp;</b><a href="orion/index.html">ORION</a><a href="child-n-fun/index.html">Child'N'Fun</a><a href="w223/index.html">S-Class W223</a></div>
+<div><b>More</b><a href="tower/index.html">Alex's Tower (3D)</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+<p>KSI Airlines and Meridian Hospitality Group are fictional brands created for a business school competition. The W223 simulator is a personal project with no affiliation with Mercedes-Benz or Brabus. The FC Barcelona crest in ORION visuals belongs to a personal concept, with no affiliation with the club.</p>
+<p>© 2026 Alexandre Graas · ICN Business School, Berlin</p>
+</div></footer>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 </script>
 </body>
 </html>
