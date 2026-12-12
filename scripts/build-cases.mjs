@@ -474,34 +474,35 @@ ${x.css}
 
 <section class="hero" id="top">
 <h2 class="word" style="font-size:clamp(3rem,${Math.min(16, 150 / e.word.length).toFixed(1)}vw,13rem)">${esc(e.word)}</h2>
-<div class="stage" id="stage">${heroVis}</div>
+<div class="stage" id="stage"><div data-tilt>${heroVis}</div></div>
 <div class="wrap herofoot rv"><div><div class="k">${esc(c.eyebrow)}</div><h1>${esc(c.tagline)}</h1></div>
 <div class="price"><span>${esc(c.status)}</span><span class="badge">${BADGE[e.hero[1]]}</span></div></div>
 </section>
 
 <section id="overview"><div class="wrap center">
 <p class="eyebrow rv">Context</p><h2 class="headline rv">${esc(e.head)}</h2>
-<p class="body rv">${md(c.context)}</p>
-<div class="stats rv">${e.stats.map(([n, l, s]) => `<div><div class="n" data-n="${esc(n)}">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>
+<p class="body" data-words>${md(c.context)}</p>
+<div class="stats" data-stagger>${e.stats.map(([n, l, s]) => `<div><div class="n" data-n="${esc(n)}">${esc(n)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>
 </div></section>
 
+<div class="xp"><div class="pin"><div class="card"><img src="${img(c.hero[0])}" alt="3D render of the ${esc(c.title)} room in Alex's Tower"><div class="cap"><span class="badge">${BADGE[c.hero[1]]}</span><h3>Floor ${esc(c.floor)} of Alex's Tower.</h3><p>The project's room in the interactive 3D portfolio. <a href="../tower/index.html" style="color:#fff;text-decoration:underline">Enter the tower ↗</a></p></div></div></div></div>
 <section class="alt" id="highlights" style="padding-bottom:70px"><div class="wrap"><p class="eyebrow rv">Highlights</p><h2 class="headline rv">What we built.</h2></div>
-<div class="rail" id="r1">${c.highlights.map(([h, p], i) => `<article class="hcard"><i>0${i + 1}</i><h3>${esc(h)}</h3><p>${md(p)}</p></article>`).join('')}</div>
+<div class="rail" id="r1" data-stagger>${c.highlights.map(([h, p], i) => `<article class="hcard"><i>0${i + 1}</i><h3>${esc(h)}</h3><p>${md(p)}</p></article>`).join('')}</div>
 <div class="arrows"><button data-r="r1" data-d="-1" aria-label="Previous">‹</button><button data-r="r1" data-d="1" aria-label="Next">›</button></div></section>
 
-<section><div class="wrap"><div class="big-card rv"><div><p class="eyebrow">My role</p><h3>${esc(c.title)}, from brief to build.</h3><p>${md(c.role)}</p>${c.team ? `<p class="team"><b>Team:</b> ${c.team.map(esc).join(', ')}</p>` : ''}</div>
+<section><div class="wrap"><div class="big-card" data-zoom><div><p class="eyebrow">My role</p><h3>${esc(c.title)}, from brief to build.</h3><p>${md(c.role)}</p>${c.team ? `<p class="team"><b>Team:</b> ${c.team.map(esc).join(', ')}</p>` : ''}</div>
 <div class="center"><span class="headline grad" style="font-size:clamp(3rem,8vw,6rem)">${esc(c.floor)}</span><p style="margin-top:6px">Floor ${esc(c.floor)} of <a href="../tower/index.html">Alex's Tower</a></p></div></div></div></section>
 ${x.html}
 <section id="gallery" style="padding-bottom:70px"><div class="wrap"><p class="eyebrow rv">Gallery</p><h2 class="headline rv">Seen up close.</h2>
 <p class="body rv" style="margin-left:0">Every visual is labelled: real screenshots and photos, AI-generated visuals, in-engine captures and portfolio animations are kept apart.</p></div>
-<div class="rail" id="r2">${c.gallery.map(([n, b, cap]) => `<figure class="shot"><div class="ph"><img loading="lazy" src="${img(n)}" alt="${esc(cap)}"><span class="badge">${BADGE[b]}</span></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+<div class="rail" id="r2" data-stagger>${c.gallery.map(([n, b, cap]) => `<figure class="shot"><div class="ph"><img loading="lazy" src="${img(n)}" alt="${esc(cap)}"><span class="badge">${BADGE[b]}</span></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
 <div class="arrows"><button data-r="r2" data-d="-1" aria-label="Previous">‹</button><button data-r="r2" data-d="1" aria-label="Next">›</button></div>
 ${c.links ? `<div class="links">${c.links.map(([l, u]) => `<a class="pill big" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : ''}
 </section>
 
 <section class="alt"><div class="wrap center"><p class="eyebrow rv">What I learned</p>
-<h2 class="headline rv"><span class="grad">${esc(e.learnHead)}</span></h2><p class="body rv">${md(c.learned)}</p>
-<div class="cols rv">${c.tools.map((s, i) => `<div><span>${['✦', '◎', '⌘', '◇', '▲'][i % 5]}</span><b>${esc(s)}</b><small>Tool</small></div>`).join('')}</div>
+<h2 class="headline rv"><span class="grad">${esc(e.learnHead)}</span></h2><p class="body" data-words>${md(c.learned)}</p>
+<div class="cols" data-stagger>${c.tools.map((s, i) => `<div><span>${['✦', '◎', '⌘', '◇', '▲'][i % 5]}</span><b>${esc(s)}</b><small>Tool</small></div>`).join('')}</div>
 <ul class="chips rv">${c.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
 <p class="note rv">${md(c.note)}</p></div></section>
 
@@ -526,6 +527,7 @@ const lb=document.getElementById('lb');document.querySelectorAll('.shot .ph').fo
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
 ${x.js}
 </script>
+<script src="../anim.js"></script>
 </body>
 </html>
 `;
