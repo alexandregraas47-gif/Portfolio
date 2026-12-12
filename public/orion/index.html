@@ -7,6 +7,7 @@
 <meta name="description" content="ORION — prototype d'assistant personnel Windows : IA locale, voix et automatisation. Étude de cas du portfolio d'Alexandre Graas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
 <style>
 :root{
   --bg:#05060a;--bg2:#0a0c14;--panel:#10131d;--line:#ffffff1a;--text:#eef0f6;--muted:#9aa1b3;
@@ -135,9 +136,15 @@ footer{padding:50px 0 70px;color:var(--muted);font-size:14px;text-align:center}
   .reveal{opacity:1;transform:none}
 }
 @media(max-width:860px){.top{padding:10px 12px;background:#070b13f2}.top nav{gap:6px}.top .btn{padding:7px 11px;font-size:12px}#motion{display:none}}
+/* harmonisation avec l'identité du portfolio */
+body{font-family:var(--sans)}
+h1,h2,h3{font-family:var(--disp)!important;letter-spacing:-.045em!important}
+.top .brand,.top .btn{display:none!important}
+.top{inset:auto 16px 16px auto!important;padding:0!important;background:none!important;z-index:85}
+.top .lang{background:rgba(9,9,11,.7);backdrop-filter:blur(10px)}
 </style>
 </head>
-<body>
+<body data-root="../">
 <header class="top">
   <span class="brand">ORION</span>
   <nav>
@@ -471,5 +478,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 applyLang();applyMotion();
 </script>
+<a class="ag-next" href="../child-n-fun/index.html" data-cur="Next"><div class="ag-wrap"><span class="ag-label">Next project</span><h2>Child'N'Fun →</h2></div><div class="pv"><img src="../child-n-fun/img/childnfun-salle.webp" alt=""></div></a>
+<script src="../site.js"></script>
 </body>
 </html>

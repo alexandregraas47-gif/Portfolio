@@ -7,6 +7,7 @@
 <meta name="description" content="GlobalCareer — une plateforme de recherche professionnelle assistée par IA qui transforme la mobilité internationale en voyage. Étude de cas du portfolio d'Alexandre Graas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../site.css">
 <style>
 :root{--bg:#070b13;--bg2:#0b111d;--panel:#121a28;--line:#ffffff1c;--text:#f7f7fa;--muted:#a8b2c3;--gold:#f0d4af;--gold2:#d9b07a;--blue:#5d8bff;--ok:#5fd4a0;--demo:#7aa3ff;--exp:#ffb35c;--r:24px;--max:1120px}
 *{box-sizing:border-box}
@@ -146,9 +147,15 @@ footer{padding:40px 0 70px;text-align:center;color:var(--muted);font-size:14px}
   .reveal{opacity:1;transform:none}
 }
 @media(max-width:860px){.top{padding:10px 12px;background:#070b13f2}.top nav{gap:6px}.top .btn{padding:7px 11px;font-size:12px}#motion{display:none}}
+/* harmonisation avec l'identité du portfolio */
+body{font-family:var(--sans)}
+h1,h2,h3{font-family:var(--disp)!important;letter-spacing:-.045em!important}
+.top .brand,.top .btn{display:none!important}
+.top{inset:auto 16px 16px auto!important;padding:0!important;background:none!important;z-index:85}
+.top .lang{background:rgba(9,9,11,.7);backdrop-filter:blur(10px)}
 </style>
 </head>
-<body>
+<body data-root="../">
 <div class="progress" id="progress"></div>
 <header class="top">
   <span class="brand">GlobalCareer<b>.</b></span>
@@ -460,5 +467,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 applyLang();
 </script>
+<a class="ag-next" href="../orion/index.html" data-cur="Next"><div class="ag-wrap"><span class="ag-label">Next project</span><h2>ORION →</h2></div><div class="pv"><img src="../orion/img/04_concept_direction_artistique.webp" alt=""></div></a>
+<script src="../site.js"></script>
 </body>
 </html>
