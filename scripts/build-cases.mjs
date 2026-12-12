@@ -14,7 +14,7 @@ const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 /* Types de visuels (badges) */
 const BADGE = {
-  render: '3D render · portfolio room',
+  render: '3D render',
   real: 'Real screenshot',
   ai: 'AI-generated visual',
   photo: 'Real photo',
@@ -438,7 +438,7 @@ ${x.css}
     <p class="eyebrow ag-up">Case study · ${esc(c.eyebrow)}</p>
     <h1 data-split style="font-size:clamp(3rem,${Math.min(12, 105 / Math.max(...c.title.split(' ').map((w) => w.length))).toFixed(1)}vw,11.5rem)">${esc(c.title)}</h1>
     <p class="tag ag-gold ag-up">${esc(c.tagline)}</p>
-    <div class="meta ag-up"><div><b>Role</b><span>${esc(e.role)}</span></div><div><b>Year</b><span>${esc(e.year)}</span></div><div><b>Status</b><span>${esc(c.status)}</span></div><div><b>Tower</b><span>Floor ${esc(c.floor)}</span></div></div>
+    <div class="meta ag-up"><div><b>Role</b><span>${esc(e.role)}</span></div><div><b>Year</b><span>${esc(e.year)}</span></div><div><b>Status</b><span>${esc(c.status)}</span></div><div><b>Flight</b><span>${{'ksi-saturn':'AG 001 · Gate A1','fashion-lab':'AG 002 · Gate A4','child-n-fun':'AG 005 · Gate C3','w223':'AG 006 · Gate C9'}[c.slug]}</span></div></div>
   </div>
 </section>
 

@@ -11,7 +11,7 @@
   // barre + progression + grain + curseur + rideau
   const bar = document.createElement('header'); bar.className = 'ag-bar';
   bar.innerHTML = `<a class="ag-mono" href="${root}index.html" data-cur="Home">AG<i>Alexandre Graas</i></a>
-  <nav class="ag-nav"><a href="${root}index.html#work">Work</a><a class="opt" href="${root}index.html#about">About</a><a class="opt" href="${root}tower/index.html">3D Tower</a><a href="${root}index.html#contact">Contact</a><button class="ag-still opt" type="button">${still ? 'Motion on' : 'Less motion'}</button></nav>`;
+  <nav class="ag-nav"><a href="${root}index.html#work">Work</a><a class="opt" href="${root}index.html#about">About</a><a href="${root}index.html#contact">Contact</a><button class="ag-still opt" type="button">${still ? 'Motion on' : 'Less motion'}</button></nav>`;
   const prog = document.createElement('div'); prog.className = 'ag-prog';
   const grain = document.createElement('div'); grain.className = 'ag-grain';
   const cur = document.createElement('div'); cur.className = 'ag-cur'; cur.innerHTML = '<span></span>';

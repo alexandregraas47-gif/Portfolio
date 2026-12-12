@@ -195,7 +195,7 @@ def sequence(a, start=None, start_target=None):
         print('IMAGE', i, '/', n, flush=True)
 
 
-def render(a, look='AgX - Medium High Contrast', exposure=0.0):
+def render(a, look='AgX - Medium High Contrast', exposure=0.0, start=None, start_target=None):
     sc = bpy.context.scene
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.h; r.resolution_percentage = 100
     r.image_settings.file_format = 'PNG'; r.filepath = a.out
@@ -213,7 +213,7 @@ def render(a, look='AgX - Medium High Contrast', exposure=0.0):
     sc.view_settings.exposure = exposure
     if getattr(a, 'seq', 0):
         sc.render.use_persistent_data = True   # la scène reste chargée d'une image à l'autre
-        sequence(a)
+        sequence(a, start, start_target)
     else:
         bpy.ops.render.render(write_still=True)
     print('RENDU OK ->', a.out)

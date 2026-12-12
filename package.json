@@ -8,8 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/prepare-images.mjs",
-    "textures": "node scripts/make-textures.mjs",
-    "frames": "node scripts/build-frames.mjs"
+    "textures": "node scripts/make-textures.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

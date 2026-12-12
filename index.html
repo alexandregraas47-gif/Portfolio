@@ -24,16 +24,28 @@
 .cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);display:block;animation:cue 2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* terminal : écran digital des départs, c'est la page d'accueil */
-.work{position:relative;min-height:100svh;padding:clamp(86px,12vh,120px) 0 clamp(40px,6vh,70px);overflow:hidden}
-.term{position:relative}
-.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,4vh,40px)}
-.sign h1{font:800 clamp(2rem,4.2vw,4.2rem)/.95 var(--disp);letter-spacing:-.05em;margin:12px 0 0}
-.sign p{color:var(--pearl2);margin:16px 0 0;max-width:52ch}
-.clk{display:flex;align-items:center;gap:10px;color:var(--pearl2);font-size:14px}
-.clk b{font:600 clamp(1.6rem,3vw,2.4rem)/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--pearl);letter-spacing:-.02em}
+/* hall 3D épinglé : on avance jusqu'à l'écran, qui devient l'écran cliquable */
+.hall{position:relative;height:420vh}
+.hall .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#hallc{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;will-change:transform,filter}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(9,9,11,.15),rgba(9,9,11,.85));opacity:0;pointer-events:none}
+.intro{position:absolute;left:0;right:0;bottom:clamp(30px,8vh,80px);z-index:3;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.intro h1{font:800 clamp(2.4rem,6.4vw,6.2rem)/.92 var(--disp);letter-spacing:-.05em;margin:12px 0 0;color:#fff}
+.intro p{color:#f3efe7;margin:14px 0 0;max-width:46ch;font-size:clamp(1rem,1.4vw,1.2rem)}
+.intro:before{content:"";position:absolute;inset:-40vh -10vw -10vh;background:linear-gradient(0deg,rgba(9,9,11,.85),transparent 70%);z-index:-1}
+.hint{display:flex;align-items:center;gap:12px;margin-top:22px;color:#e8cf96;font-size:13px;letter-spacing:.04em}
+.hint i{width:1px;height:36px;background:linear-gradient(var(--gold),transparent);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.clk{display:flex;align-items:center;gap:10px;color:#f3efe7;font-size:14px;margin-top:18px}
+.clk b{font:600 1.5rem/1 var(--sans);font-variant-numeric:tabular-nums;color:#fff}
 .clk i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
+.boardwrap{position:absolute;left:50%;top:50%;width:min(1100px,94vw);z-index:4;transform-origin:50% 50%;opacity:0;pointer-events:none}
+.boardwrap.on{pointer-events:auto}
+.boardwrap .bnote{text-align:center}
+.boardwrap .fl{clip-path:inset(0 100% 0 0);animation:none}
+.boardwrap.on .fl{animation:wipe .5s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .08s)}
+body.still .boardwrap .fl{clip-path:none}
 /* l'écran : fond bleu nuit, lignes alternées, texte blanc et jaune, comme les écrans des aéroports */
 .screen{position:relative;background:#06102a;border-radius:14px;overflow:hidden;box-shadow:0 0 0 10px #111216,0 0 0 11px #2a2b31,0 50px 120px rgba(0,0,0,.7),0 0 120px rgba(39,71,179,.25)}
 .screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(120deg,rgba(255,255,255,.06),transparent 30%)}
@@ -129,18 +141,24 @@ body.still .fl{clip-path:none;animation:none}
 </head>
 <body data-root="./">
 
-<section class="work" id="work">
-  <div class="ag-aura"><b></b><b></b><b></b></div>
-  <div class="ag-wrap term">
-    <div class="sign"><div><span class="ag-label">Terminal 1 · Berlin</span><h1 data-split>Alexandre Graas <span class="ag-gold">International</span></h1><p class="ag-up">Brand &amp; Marketing · ICN Business School. Every project is a destination — pick one and board.</p></div>
-      <div class="clk ag-up"><i></i><span>Berlin</span><b id="clock">--:--</b></div></div>
-    <div class="screen" id="board">
+<section class="hall" id="work">
+  <div class="pin">
+    <canvas id="hallc" aria-label="3D render: the hall of Alexandre Graas International airport"></canvas>
+    <div class="veil" id="veil"></div>
+    <div class="intro ag-wrap" id="intro">
+      <span class="ag-label">Terminal 1 · Berlin</span>
+      <h1 data-split>Alexandre Graas <span class="ag-gold">International</span></h1>
+      <p class="ag-up">Brand &amp; Marketing · ICN Business School. Every project is a destination.</p>
+      <div class="clk ag-up"><i></i><span>Berlin</span><b id="clock">--:--</b></div>
+      <div class="hint ag-up"><i></i>Scroll to walk to the departures board</div>
+    </div>
+    <div class="boardwrap" id="boardwrap"><div class="screen" id="board">
       <div class="scr-top"><span class="dep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20v2H2zM3.5 13.4l1.4-1.4 3.6 1.2 4.3-4.3L5.3 5.8l1.4-1.4 9.4 2.4 3.3-3.3c.8-.8 2-.8 2.8 0s.8 2 0 2.8l-3.3 3.3 2.4 9.4-1.4 1.4-3.1-7.5-4.3 4.3 1.2 3.6-1.4 1.4-2.3-3.5z" fill="currentColor"/></svg><span id="depw">Departures</span></span><span class="tz">Local time <b id="clock2">--:--</b></span></div>
       <div class="bh"><span>Time</span><span>Destination</span><span>Flight</span><span>Gate</span><span>Remarks</span></div>
       <div class="fl" role="link" tabindex="0" style="--i:0" data-href="ksi-saturn/index.html" data-img="ksi-saturn/img/ksi-visuel-avion.webp" data-dest="KSI × SATURN" data-flight="AG 001" data-gate="A1" data-time="09:05" data-cur="Board"><div class="tm">09:05</div><div class="ds"><b>KSI × SATURN</b><small>Brand creation · Fictional brands</small></div><div class="fn">AG 001</div><div class="gt">A1</div><div class="rem bd" data-base="BOARDING">BOARDING</div></div><div class="fl" role="link" tabindex="0" style="--i:1" data-href="fashion-lab/index.html" data-img="fashion-lab/img/fashion-lab-site.webp" data-dest="FASHION LAB" data-flight="AG 002" data-gate="A4" data-time="09:40" data-cur="Board"><div class="tm">09:40</div><div class="ds"><b>FASHION LAB</b><small>Product & business model</small></div><div class="fn">AG 002</div><div class="gt">A4</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:2" data-href="globalcareer/index.html" data-img="globalcareer/img/ui_home.webp" data-dest="GLOBALCAREER" data-flight="AG 003" data-gate="B2" data-time="10:15" data-cur="Board"><div class="tm">10:15</div><div class="ds"><b>GLOBALCAREER</b><small>Digital innovation & AI</small></div><div class="fn">AG 003</div><div class="gt">B2</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:3" data-href="orion/index.html" data-img="orion/img/04_concept_direction_artistique.webp" data-dest="ORION" data-flight="AG 004" data-gate="B7" data-time="10:50" data-cur="Board"><div class="tm">10:50</div><div class="ds"><b>ORION</b><small>Local AI & product design</small></div><div class="fn">AG 004</div><div class="gt">B7</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:4" data-href="child-n-fun/index.html" data-img="child-n-fun/img/childnfun-salle.webp" data-dest="CHILD'N'FUN" data-flight="AG 005" data-gate="C3" data-time="11:25" data-cur="Board"><div class="tm">11:25</div><div class="ds"><b>CHILD'N'FUN</b><small>Student association · Inclusion</small></div><div class="fn">AG 005</div><div class="gt">C3</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:5" data-href="w223/index.html" data-img="w223/img/w223-ambiance.webp" data-dest="S-CLASS W223" data-flight="AG 006" data-gate="C9" data-time="12:00" data-cur="Board"><div class="tm">12:00</div><div class="ds"><b>S-CLASS W223</b><small>Automotive experience · UE5</small></div><div class="fn">AG 006</div><div class="gt">C9</div><div class="rem" data-base="ON TIME">ON TIME</div></div>
-      <div class="tick"><div class="tk">Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Please have your curiosity ready for boarding ✦ Prefer the scenic route? Take the 3D tower ✦ Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Please have your curiosity ready for boarding ✦ Prefer the scenic route? Take the 3D tower ✦</div></div>
+      <div class="tick"><div class="tk">Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Please have your curiosity ready for boarding ✦ Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Please have your curiosity ready for boarding ✦</div></div>
     </div>
-    <p class="bnote ag-up">Click a flight to board · <a href="#about">About me</a> · <a href="tower/index.html">Take the 3D tower ↗</a> · <a href="#contact">Contact</a></p>
+    <p class="bnote">Click a flight to board · <a href="#about">About me</a> · <a href="#contact">Contact</a></p></div>
   </div>
 </section>
 <div class="pv" id="pv" aria-hidden="true"><img alt=""></div>
@@ -161,7 +179,7 @@ body.still .fl{clip-path:none;animation:none}
   </div>
 </div></section>
 
-<div class="xp"><div class="pin"><div class="card card2"><img src="frames/lobby/036.webp" alt="3D render of the lobby of Alex's Tower"><div class="cap"><div><span class="ag-label">Bonus · Interactive</span><h3>Alex's Tower</h3><p>The same work as a building you ride down — one floor per project. Best on desktop.</p></div><a class="ag-btn solid" href="tower/index.html">Enter the tower <span class="ar">→</span></a></div></div></div></div>
+
 
 <section class="contact" id="contact">
   <div class="ag-aura"><b></b><b></b><b></b></div>
@@ -177,6 +195,7 @@ body.still .fl{clip-path:none;animation:none}
 
 <script src="./site.js"></script>
 <script src="./anim.js"></script>
+<script src="./hall.js"></script>
 <script src="./terminal.js"></script>
 <script>
 (() => {
