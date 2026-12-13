@@ -17,7 +17,7 @@
   const pv = document.getElementById('pv'), pvi = pv?.querySelector('img');
   rows.forEach((r) => {
     const rem = r.querySelector('.rem');
-    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE ' + r.dataset.gate; rem.classList.add('go'); if (pv) { pvi.src = r.dataset.img; pv.classList.add('on'); } });
+    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); if (pv) { pvi.src = r.dataset.img; pv.classList.add('on'); } });
     r.addEventListener('mouseleave', () => { rem.textContent = rem.dataset.base; rem.classList.remove('go'); pv?.classList.remove('on'); });
     r.addEventListener('mousemove', (e) => { if (pv) pv.style.transform = `translate(${e.clientX + 24}px,${e.clientY - 90}px) rotate(-2deg)`; });
     r.addEventListener('click', (e) => { e.preventDefault(); board_(r); });
