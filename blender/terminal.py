@@ -180,7 +180,7 @@ for cx in (11, 14.2, 25, 28.2):
 PSIGN = os.path.join(ASSETS, 'signage.obj')
 if os.path.exists(PSIGN):
     SIGN = asset('panneaux', PSIGN, scale=0.01)
-    place(SIGN, (16.5, -3.6, 0), 200); place(SIGN, (29.5, 3.8, 0), 20)
+    place(SIGN, (12.5, -5.6, 0), 180); place(SIGN, (22.5, 5.6, 0), 0)
 
 def olive(px, py):
     box('bac', (1.2, 1.2, 0.8), (px, py, 0.4), pot, bevel=0.03)
