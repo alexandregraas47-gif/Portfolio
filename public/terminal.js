@@ -17,7 +17,7 @@
 
   // séquences : préchargement discret après le hall
   const cache = {};
-  const seq = (name, n) => cache[name] || (cache[name] = { n, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
+  const seq = (name, n) => cache[name] || (cache[name] = { n, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
   idle(() => { seq('bridge', NB); rows.forEach((r) => seq('gate' + r.dataset.k, NG)); });
 
