@@ -181,6 +181,7 @@ def run(p0, t0, p1, t1, n, out, quads):
     lo, hi = (int(v) for v in a.frames.split('-')) if a.frames else (1, n)
     for i, loc, tgt in path(p0, t0, p1, t1, n):
         if i < lo or i > hi: continue
+        if os.environ.get('AG_SKIP') and (i - 1) % int(os.environ['AG_SKIP']) == 0: continue   # déjà rendue (séquence densifiée)
         cam.location = loc; cam.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
         cam.data.dof.focus_distance = max(1.0, (tgt - loc).length)
         r.filepath = os.path.join(out, '%03d.jpg' % i); bpy.ops.render.render(write_still=True); print('IMAGE', i, '/', n, flush=True)

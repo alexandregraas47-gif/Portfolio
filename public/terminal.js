@@ -42,7 +42,7 @@
     return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`;
   }
   // cadrage : plein cadre ; sur écran étroit on recule peu à peu (k = avancée de la marche) pour garder l'écran de porte entier
-  function draw(im, quad, k = 0, last = null, fi = 99) {
+  function draw(im, quad, k = 0, last = null, fi = 99, im2 = null, a = 0) {
     const dpr = Math.min(2, devicePixelRatio || 1), Wd = innerWidth, Hd = innerHeight;
     if (cv.width !== Wd * dpr) { cv.width = Wd * dpr; cv.height = Hd * dpr; }
     if (!im || !im.naturalWidth) return;
@@ -56,14 +56,17 @@
     const ox = dw > Wd ? Math.min(0, Math.max(Wd - dw, Wd / 2 - cx * dw)) : (Wd - dw) / 2;
     const oy = dh > Hd ? Math.min(0, Math.max(Hd - dh, Hd / 2 - cy * dh)) : (Hd - dh) / 2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, Wd, Hd); if (dw < Wd - 1 || dh < Hd - 1) { const c = Math.max(Wd / im.naturalWidth, Hd / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (Wd - cw) / 2, (Hd - ch) / 2, cw, ch); ctx.globalAlpha = 1; } ctx.drawImage(im, ox, oy, dw, dh);
+    if (im2 && a > 0.01 && im2.naturalWidth) { ctx.globalAlpha = a; ctx.drawImage(im2, ox, oy, dw, dh); ctx.globalAlpha = 1; }   // fondu entre deux images voisines
     if (lb) { if (endQuad && fi < 3) { lb.style.transform = homography(1800, 900, endQuad.map(([x, y]) => [ox + x * dw, oy + y * dh])); lb.style.opacity = Math.max(0, 1 - fi / 2.5); } else lb.style.opacity = 0; }
     if (quad) { gs.style.transform = homography(1600, 900, quad.map(([x, y]) => [ox + x * dw, oy + y * dh])); gs.style.opacity = 1; } else gs.style.opacity = 0;
   }
-  // lecture d'une séquence : marche accélérée (ease-in au début, ralentit à l'arrivée)
-  const play = (sq, quads, ms, ease) => new Promise((res) => {
+  // lecture d'une séquence à vitesse régulière (le ralenti de départ et d'arrivée est déjà dans le rendu),
+  // avec fondu entre deux images voisines pour un mouvement continu
+  const lerpQ = (q1, q2, a) => q1 && q2 ? q1.map((p, j) => [p[0] + (q2[j][0] - p[0]) * a, p[1] + (q2[j][1] - p[1]) * a]) : q1;
+  const play = (sq, quads, ms) => new Promise((res) => {
     const t0 = performance.now();
-    const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), i = Math.min(sq.n - 1, Math.round(ease(k) * (sq.n - 1)));
-      draw(sq.imgs[i], quads && quads[i], i / (sq.n - 1), quads && quads[sq.n - 1], sq.name === 'bridge' ? 99 : i); if (k < 1) requestAnimationFrame(f); else res(); };
+    const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), x = k * (sq.n - 1), i = Math.min(sq.n - 1, Math.floor(x)), j = Math.min(sq.n - 1, i + 1), a = x - i;
+      draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], sq.name === 'bridge' ? 99 : x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -83,10 +86,10 @@
     const g = seq('gate' + r.dataset.k, NG), br = seq('bridge', NB);
     await ready(g); const meta = await g.meta;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove('fresh')));
-    await play(g, meta && meta.gate, 2300, (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);   // on presse le pas puis on s'arrête à la porte
+    await play(g, meta && meta.gate, 2600);   // on presse le pas puis on s'arrête à la porte
     ov.className = 'boarding on s2'; await wait(1700);                                                     // carte scannée
     ov.className = 'boarding on s3'; await ready(br); gs.style.opacity = 0; if (lb) lb.style.opacity = 0;
-    await play(br, null, 2600, (k) => k * k * (3 - 2 * k));                                                // la passerelle
+    await play(br, null, 2800);                                                // la passerelle
     ov.className = 'boarding on s3 s5'; await wait(550);
     location.href = href;
   }

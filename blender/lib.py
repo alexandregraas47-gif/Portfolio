@@ -185,6 +185,7 @@ def sequence(a, start=None, start_target=None):
         lo, hi = (int(v) for v in a.frames.split('-'))
     os.makedirs(a.out, exist_ok=True)
     for i in range(lo, hi + 1):
+        if os.environ.get('AG_SKIP') and (i - 1) % int(os.environ['AG_SKIP']) == 0: continue   # déjà rendue (séquence densifiée)
         t = _ease((i - 1) / max(1, n - 1))
         loc = p0.lerp(p1, t); tgt = t0.lerp(t1, t)
         co.location = loc

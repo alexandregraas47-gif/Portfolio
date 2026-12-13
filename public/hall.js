@@ -14,7 +14,7 @@
 
   const still = () => document.body.classList.contains('still');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  let W = 0, H = 0, dpr = 1, last = -1, lastP = -1;
+  let W = 0, H = 0, dpr = 1, last = -1, lastP = -1, ps = -1;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; last = -1; lastP = -1; };
   addEventListener('resize', size); size();
   const near = (i) => { for (let d = 0; d < N; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (j >= 1 && j <= N && im && im.complete && im.naturalWidth) return j; } return 0; };
@@ -53,15 +53,26 @@
 
   function frame() {
     const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-    const p = still() ? 1 : clamp(-r.top / span);
-    const walk = clamp(p / 0.85), want = Math.round(1 + walk * (N - 1)), i = near(want);
-    if (p !== lastP || last < 0 || i !== last) {   // on redessine aussi quand la bonne image finit de charger
+    const target = still() ? 1 : clamp(-r.top / span);
+    ps = Math.abs(target - ps) < 0.0004 || ps < 0 ? target : ps + (target - ps) * 0.14;   // caméra lissée : elle suit la molette sans à-coups
+    const p = ps;
+    const walk = clamp(p / 0.85), x = 1 + walk * (N - 1), i0 = Math.floor(x), ok = (j) => { const im = imgs[j]; return im && im.complete && im.naturalWidth; };
+    const i = ok(i0) ? i0 : near(i0), j = Math.min(N, i0 + 1), b = i === i0 && ok(j) ? x - i0 : 0;   // fondu entre deux images voisines
+    const key = i + ':' + b.toFixed(3);
+    if (p !== lastP || last < 0 || key !== last) {
       lastP = p;
       const im = imgs[i];
       if (im) {
-        const nq = data && data.frames && data.frames[i - 1];
+        const F0 = data && data.frames && data.frames[i - 1], F1 = data && data.frames && data.frames[j - 1];
+        const nq = F0 && F1 && b ? F0.map((q, n) => [q[0] + (F1[n][0] - q[0]) * b, q[1] + (F1[n][1] - q[1]) * b]) : F0;
         const { ox, oy, dw, dh } = fit(im, nq);
-        if (i !== last) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); if (dw < W - 1 || dh < H - 1) { const c = Math.max(W / im.naturalWidth, H / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (W - cw) / 2, (H - ch) / 2, cw, ch); ctx.globalAlpha = 1; } ctx.drawImage(im, ox, oy, dw, dh); last = i; }
+        if (key !== last) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+          if (dw < W - 1 || dh < H - 1) { const c = Math.max(W / im.naturalWidth, H / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (W - cw) / 2, (H - ch) / 2, cw, ch); ctx.globalAlpha = 1; }
+          ctx.drawImage(im, ox, oy, dw, dh);
+          if (b > 0.01) { ctx.globalAlpha = b; ctx.drawImage(imgs[j], ox, oy, dw, dh); ctx.globalAlpha = 1; }
+          last = key;
+        }
         if (nq) {
           const q = nq.map(([x, y]) => [ox + x * dw, oy + y * dh]);
           live.style.transform = homography(LW, LH, q);
