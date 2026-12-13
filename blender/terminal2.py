@@ -160,9 +160,13 @@ def corners(cam, quad):
         v = world_to_camera_view(sc, cam, V(q)); out.append([round(v.x, 5), round(1 - v.y, 5)])
     return out
 BOARD_Q = [(BXc - BW / 2, BY - 0.035, BZ + BH / 2), (BXc + BW / 2, BY - 0.035, BZ + BH / 2), (BXc + BW / 2, BY - 0.035, BZ - BH / 2), (BXc - BW / 2, BY - 0.035, BZ - BH / 2)]
+VIA = tuple(float(u) for u in os.environ['AG_VIA'].split(',')) if os.environ.get('AG_VIA') else None
 def path(p0, t0, p1, t1, n, ease=lambda t: t * t * (3 - 2 * t)):
     for i in range(1, n + 1):
-        t = ease((i - 1) / max(1, n - 1)); yield i, V(p0).lerp(V(p1), t), V(t0).lerp(V(t1), t)
+        t = ease((i - 1) / max(1, n - 1))
+        if VIA:   # trajet courbe (contourne un pilier) : courbe de Bézier passant près de VIA
+            c = V(VIA); yield i, V(p0) * (1 - t) ** 2 + c * (2 * t * (1 - t)) + V(p1) * t * t, V(t0).lerp(V(t1), t)
+        else: yield i, V(p0).lerp(V(p1), t), V(t0).lerp(V(t1), t)
 def run(p0, t0, p1, t1, n, out, quads):
     cam = sc.camera; os.makedirs(out, exist_ok=True)
     data = {k: [] for k in quads}
@@ -201,6 +205,11 @@ if VIEWS:
         r.filepath = f'{a.out}_v{k}.jpg'; r.image_settings.file_format = 'JPEG'; bpy.ops.render.render(write_still=True)
 elif a.seq and MODE == 'gate':
     k = int(os.environ.get('AG_GATE', 0)); ge, gt = gate_view(k)
+    if os.environ.get('AG_PROBE'):   # quels objets la caméra traverse-t-elle ?
+        for i, loc, tgt in path(END, (BXc, BY, BZ - 0.1), ge, gt, a.seq):
+            hit = [o.name for o in sc.objects if o.type == 'MESH' and all(min(v[j] for v in [o.matrix_world @ V(c) for c in o.bound_box]) - 0.2 <= loc[j] <= max(v[j] for v in [o.matrix_world @ V(c) for c in o.bound_box]) + 0.2 for j in range(3)) and max(o.dimensions) < 8]
+            print('PROBE', i, [round(x, 2) for x in loc], hit[:6], flush=True)
+        raise SystemExit
     run(END, (BXc, BY, BZ - 0.1), ge, gt, a.seq, a.out, {'gate': GQ[k]})
 elif a.seq:
     run(START, START_T, END, (BXc, BY, BZ - 0.1), a.seq, a.out, {'board': BOARD_Q})
