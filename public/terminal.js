@@ -5,7 +5,7 @@
   const board = document.getElementById('board'); if (!board) return;
   const still = () => document.body.classList.contains('still');
   const rows = [...board.querySelectorAll('.fl')];
-  const F = './frames/', NG = 18, NB = 24;
+  const F = './frames/', NG = 52, NB = 70;
 
   // horloge de Berlin + titre trilingue
   const fmt = (o) => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', ...o }).format(new Date()); } catch (e) { return ''; } };
@@ -17,7 +17,10 @@
 
   // séquences : préchargement discret après le hall
   const cache = {};
-  const seq = (name, n) => cache[name] || (cache[name] = { n, name, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
+  // les images sont regroupées par 4 (planche 2×2) : une image = { im: planche, c: case 0..3 }
+  const seq = (name, n) => { if (cache[name]) return cache[name];
+    const at = Array.from({ length: Math.ceil(n / 4) }, (_, a) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/a${String(a + 1).padStart(2, '0')}.webp`; return im; });
+    return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
   idle(() => { seq('bridge', NB); rows.forEach((r) => seq('gate' + r.dataset.k, NG)); });
 
@@ -45,8 +48,8 @@
   function draw(im, quad, k = 0, last = null, fi = 99, im2 = null, a = 0) {
     const dpr = Math.min(2, devicePixelRatio || 1), Wd = innerWidth, Hd = innerHeight;
     if (cv.width !== Wd * dpr) { cv.width = Wd * dpr; cv.height = Hd * dpr; }
-    if (!im || !im.naturalWidth) return;
-    const iw = im.naturalWidth, ih = im.naturalHeight, s0 = Math.max(Wd / iw, Hd / ih);
+    if (!im || !im.im.naturalWidth) return;
+    const iw = im.im.naturalWidth / 2, ih = im.im.naturalHeight / 2, blit = (f, x, y, w, h) => ctx.drawImage(f.im, (f.c & 1) * iw, (f.c >> 1) * ih, iw, ih, x, y, w, h), s0 = Math.max(Wd / iw, Hd / ih);
     // cadre « qui garde ce quad en entier » ; départ = cadrage de fin du hall (écran des départs), arrivée = écran de la porte
     const aim = (q, m) => { if (!q) return [s0, 0.5, 0.5]; const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), qw = Math.max(...xs) - Math.min(...xs);
       return [Math.max(Math.min(Wd / iw, Hd / ih), Math.min(s0, (m * Wd) / (qw * iw))), xs.reduce((a, b) => a + b) / 4, ys.reduce((a, b) => a + b) / 4]; };
@@ -55,8 +58,8 @@
     const dw = iw * s, dh = ih * s;
     const ox = dw > Wd ? Math.min(0, Math.max(Wd - dw, Wd / 2 - cx * dw)) : (Wd - dw) / 2;
     const oy = dh > Hd ? Math.min(0, Math.max(Hd - dh, Hd / 2 - cy * dh)) : (Hd - dh) / 2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, Wd, Hd); if (dw < Wd - 1 || dh < Hd - 1) { const c = Math.max(Wd / im.naturalWidth, Hd / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (Wd - cw) / 2, (Hd - ch) / 2, cw, ch); ctx.globalAlpha = 1; } ctx.drawImage(im, ox, oy, dw, dh);
-    if (im2 && a > 0.01 && im2.naturalWidth) { ctx.globalAlpha = a; ctx.drawImage(im2, ox, oy, dw, dh); ctx.globalAlpha = 1; }   // fondu entre deux images voisines
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, Wd, Hd); if (dw < Wd - 1 || dh < Hd - 1) { const c = Math.max(Wd / iw, Hd / ih), cw = iw * c, ch = ih * c; ctx.globalAlpha = 0.28; blit(im, (Wd - cw) / 2, (Hd - ch) / 2, cw, ch); ctx.globalAlpha = 1; } blit(im, ox, oy, dw, dh);
+    if (im2 && a > 0.01 && im2.im.naturalWidth) { ctx.globalAlpha = a; blit(im2, ox, oy, dw, dh); ctx.globalAlpha = 1; }   // fondu entre deux images voisines
     if (lb) { if (endQuad && fi < 3) { lb.style.transform = homography(1800, 900, endQuad.map(([x, y]) => [ox + x * dw, oy + y * dh])); lb.style.opacity = Math.max(0, 1 - fi / 2.5); } else lb.style.opacity = 0; }
     if (quad) { gs.style.transform = homography(1600, 900, quad.map(([x, y]) => [ox + x * dw, oy + y * dh])); gs.style.opacity = 1; } else gs.style.opacity = 0;
   }
@@ -70,7 +73,7 @@
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const ready = (sq) => Promise.all(sq.imgs.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+  const ready = (sq) => Promise.all(sq.at.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
 
   async function go(r) {
     const href = r.dataset.href;

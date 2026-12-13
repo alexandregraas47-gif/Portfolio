@@ -3,14 +3,17 @@
    (homographie à partir des 4 coins exportés par Blender pour chaque image), cliquable et animé. */
 (async () => {
   const sec = document.querySelector('.hall'), cv = document.getElementById('hallc'); if (!sec || !cv) return;
-  const ctx = cv.getContext('2d'), N = 36, B = './frames/terminal/';
+  const ctx = cv.getContext('2d'), N = 106, B = './frames/terminal/';
   const intro = document.getElementById('intro'), live = document.getElementById('board'), hint = document.getElementById('endhint');
   let data = null; try { data = await (await fetch(B + 'board.json')).json(); } catch (e) {}
   const LW = 1800, LH = 900;
 
-  const imgs = [];
-  const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = res; im.onerror = res; im.src = `${B}${String(i).padStart(3, '0')}.webp`; imgs[i] = im; });
-  await load(N); load(1); for (let i = 2; i < N; i++) load(i);
+  // images regroupées par 4 (planche 2×2) : l'image i est la case (i-1)%4 de la planche ceil(i/4)
+  const at = [], A = Math.ceil(N / 4);
+  const load = (a) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = res; im.onerror = res; im.src = `${B}a${String(a).padStart(2, '0')}.webp`; at[a] = im; });
+  const imgs = new Proxy([], { get: (_, k) => { const i = +k; return i >= 1 && i <= N ? { im: at[Math.ceil(i / 4)], c: (i - 1) & 3, get complete() { return this.im && this.im.complete; }, get naturalWidth() { return this.im ? this.im.naturalWidth / 2 : 0; }, get naturalHeight() { return this.im ? this.im.naturalHeight / 2 : 0; } } : undefined; } });
+  await load(A); load(1); for (let a = 2; a < A; a++) load(a);
+  const blit = (f, x, y, w, h) => { const iw = f.naturalWidth, ih = f.naturalHeight; ctx.drawImage(f.im, (f.c & 1) * iw, (f.c >> 1) * ih, iw, ih, x, y, w, h); };
 
   const still = () => document.body.classList.contains('still');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -68,9 +71,9 @@
         const { ox, oy, dw, dh } = fit(im, nq);
         if (key !== last) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-          if (dw < W - 1 || dh < H - 1) { const c = Math.max(W / im.naturalWidth, H / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (W - cw) / 2, (H - ch) / 2, cw, ch); ctx.globalAlpha = 1; }
-          ctx.drawImage(im, ox, oy, dw, dh);
-          if (b > 0.01) { ctx.globalAlpha = b; ctx.drawImage(imgs[j], ox, oy, dw, dh); ctx.globalAlpha = 1; }
+          if (dw < W - 1 || dh < H - 1) { const c = Math.max(W / im.naturalWidth, H / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; blit(im, (W - cw) / 2, (H - ch) / 2, cw, ch); ctx.globalAlpha = 1; }
+          blit(im, ox, oy, dw, dh);
+          if (b > 0.01) { ctx.globalAlpha = b; blit(imgs[j], ox, oy, dw, dh); ctx.globalAlpha = 1; }
           last = key;
         }
         if (nq) {
