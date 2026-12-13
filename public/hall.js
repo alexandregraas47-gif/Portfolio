@@ -17,7 +17,21 @@
   let W = 0, H = 0, dpr = 1, last = -1, lastP = -1;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; last = -1; lastP = -1; };
   addEventListener('resize', size); size();
-  const near = (i) => { for (let d = 0; d < N; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (j >= 1 && j <= N && im && im.complete && im.naturalWidth) return im; } return null; };
+  const near = (i) => { for (let d = 0; d < N; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (j >= 1 && j <= N && im && im.complete && im.naturalWidth) return j; } return 0; };
+
+  // cadrage : plein cadre, mais sur écran étroit (téléphone) on recule et on centre l'écran des départs pour qu'il tienne en entier
+  function fit(im, nq) {
+    const iw = im.naturalWidth, ih = im.naturalHeight; let s = Math.max(W / iw, H / ih), cx = 0.5, cy = 0.5;
+    if (nq) {
+      const xs = nq.map((p) => p[0]), ys = nq.map((p) => p[1]), qw = Math.max(...xs) - Math.min(...xs);
+      cx = xs.reduce((a, b) => a + b) / 4; cy = ys.reduce((a, b) => a + b) / 4;
+      s = Math.max(Math.min(W / iw, H / ih), Math.min(s, (0.96 * W) / (qw * iw)));
+    }
+    const dw = iw * s, dh = ih * s;
+    const ox = dw > W ? Math.min(0, Math.max(W - dw, W / 2 - cx * dw)) : (W - dw) / 2;
+    const oy = dh > H ? Math.min(0, Math.max(H - dh, H / 2 - cy * dh)) : (H - dh) / 2;
+    return { ox, oy, dw, dh };
+  }
 
   // homographie : rectangle (0,0)-(w,h) → quadrilatère (TL, TR, BR, BL)
   function homography(w, h, q) {
@@ -40,14 +54,16 @@
   function frame() {
     const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
     const p = still() ? 1 : clamp(-r.top / span);
-    if (p !== lastP || last < 0) {
+    const walk = clamp(p / 0.85), want = Math.round(1 + walk * (N - 1)), i = near(want);
+    if (p !== lastP || last < 0 || i !== last) {   // on redessine aussi quand la bonne image finit de charger
       lastP = p;
-      const walk = clamp(p / 0.85), f = 1 + walk * (N - 1), i = Math.round(f), im = near(i);
+      const im = imgs[i];
       if (im) {
-        const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
-        if (i !== last) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(im, ox, oy, dw, dh); last = i; }
-        if (data && data.frames && data.frames[i - 1]) {
-          const q = data.frames[i - 1].map(([x, y]) => [ox + x * dw, oy + y * dh]);
+        const nq = data && data.frames && data.frames[i - 1];
+        const { ox, oy, dw, dh } = fit(im, nq);
+        if (i !== last) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); if (dw < W - 1 || dh < H - 1) { const c = Math.max(W / im.naturalWidth, H / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (W - cw) / 2, (H - ch) / 2, cw, ch); ctx.globalAlpha = 1; } ctx.drawImage(im, ox, oy, dw, dh); last = i; }
+        if (nq) {
+          const q = nq.map(([x, y]) => [ox + x * dw, oy + y * dh]);
           live.style.transform = homography(LW, LH, q);
           live.style.opacity = 1;
         }

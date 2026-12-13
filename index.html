@@ -43,7 +43,8 @@
 /* écran vivant posé en perspective sur l'écran 3D : il doit avoir l'air ÉMIS par la dalle du rendu
    (fond transparent sur la texture bleue du rendu, fusion « screen », lueur, léger flou optique) */
 .live{position:absolute;left:0;top:0;width:1800px;height:900px;transform-origin:0 0;z-index:3;color:#fff;font-family:var(--sans);font-variant-numeric:tabular-nums;pointer-events:none;
-  mix-blend-mode:screen;filter:blur(.6px) saturate(1.05);will-change:transform;backface-visibility:hidden}
+  will-change:transform;backface-visibility:hidden}
+.live .fl .fn,.live .fl .gt{display:block}
 .live.on{pointer-events:auto}
 .live:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(80,120,255,.10),transparent 70%)}
 .live>*{text-shadow:0 0 18px currentColor,0 0 4px currentColor}
@@ -108,9 +109,11 @@ body.still .fl{clip-path:none;animation:none}
 /* embarquement : marche vers la porte (rendu 3D) → carte scannée → passerelle (rendu 3D) → page du projet */
 .boarding{position:fixed;inset:0;z-index:120;display:none;background:#000;overflow:hidden}
 .boarding.on{display:block}
-#tripc{position:absolute;inset:0;width:100%;height:100%}
+#tripc{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s}
+.boarding.s1{background:transparent}.boarding .live .fl,.boarding .live>*{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important}
+.boarding.fresh #tripc,.boarding.fresh .gatescr,.boarding.fresh .live{opacity:0!important}
 .gatescr{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;display:flex;flex-direction:column;justify-content:space-between;background:#06102a;color:#fff;font-family:var(--sans);
-  mix-blend-mode:screen;filter:blur(.5px);text-shadow:0 0 18px currentColor;opacity:0}
+  text-shadow:0 0 18px currentColor;opacity:0;will-change:transform}
 .gs-top{display:flex;align-items:baseline;gap:40px;padding:60px 80px 0;font:700 90px var(--sans);color:#9fb0d8}.gs-top b{font-size:260px;line-height:1;color:#ffcf3a}
 .gs-mid{padding:0 80px}.gs-mid small{display:block;font:600 64px var(--sans);color:#dfe6f7}.gs-mid b{display:block;font:800 120px var(--sans);color:#ffcf3a;letter-spacing:.01em}
 .gs-bot{display:flex;justify-content:space-between;padding:40px 80px;background:rgba(255,207,58,.85);color:#06102a;font:700 54px var(--sans);text-shadow:none}
@@ -120,7 +123,8 @@ body.still .fl{clip-path:none;animation:none}
 .s3 .bp{transform:translate(-50%,-240%) rotate(6deg);opacity:0;transition-duration:.7s}
 .bp-l{padding:26px 28px;border-right:2px dashed rgba(9,9,11,.25)}
 .bp .ag-label{color:#8a6a2a}
-.bp b{display:block;font:800 clamp(1.4rem,3.6vw,2.4rem)/1.05 var(--disp);letter-spacing:-.04em;margin:12px 0 18px;overflow-wrap:anywhere}
+.bp b{display:block;font:800 clamp(1.4rem,3.6vw,2.4rem)/1.05 var(--disp);letter-spacing:-.04em;margin:12px 0 18px}
+@media(max-width:600px){.bp{grid-template-columns:1fr 84px}.bp-l{padding:20px 18px}.bp b{font-size:5.4vw}.bp-g{grid-template-columns:repeat(3,auto);font-size:12px}.bp-r{padding:12px}}
 .bp-g{display:grid;grid-template-columns:repeat(5,auto);gap:12px 18px;font:700 14px ui-monospace,Menlo,monospace}
 .bp-g small{display:block;font:600 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7d776d;margin-bottom:4px}
 .bp-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:#ebe5d8}

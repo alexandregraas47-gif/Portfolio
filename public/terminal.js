@@ -17,7 +17,7 @@
 
   // séquences : préchargement discret après le hall
   const cache = {};
-  const seq = (name, n) => cache[name] || (cache[name] = { n, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
+  const seq = (name, n) => cache[name] || (cache[name] = { n, name, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
   idle(() => { seq('bridge', NB); rows.forEach((r) => seq('gate' + r.dataset.k, NG)); });
 
@@ -31,6 +31,9 @@
 
   // rendu plein écran (cover) + homographie pour l'écran de porte
   const ov = document.getElementById('boarding'), cv = document.getElementById('tripc'), ctx = cv.getContext('2d'), gs = document.getElementById('gatescr');
+  // au départ de la marche, l'écran des départs reste allumé (copie posée sur la première image), puis s'efface
+  let lb = null, endQuad = null;
+  fetch(F + 'terminal/board.json').then((r) => r.json()).then((d) => { endQuad = d.frames[d.frames.length - 1]; }).catch(() => {});
   function homography(w, h, q) {
     const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
     for (let k = 0; k < 4; k++) { const [x, y] = src[k], [u, v] = q[k]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
@@ -38,19 +41,29 @@
     const m = b.map((v, i) => v / A[i][i]);
     return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`;
   }
-  function draw(im, quad) {
+  // cadrage : plein cadre ; sur écran étroit on recule peu à peu (k = avancée de la marche) pour garder l'écran de porte entier
+  function draw(im, quad, k = 0, last = null, fi = 99) {
     const dpr = Math.min(2, devicePixelRatio || 1), Wd = innerWidth, Hd = innerHeight;
     if (cv.width !== Wd * dpr) { cv.width = Wd * dpr; cv.height = Hd * dpr; }
     if (!im || !im.naturalWidth) return;
-    const s = Math.max(Wd / im.naturalWidth, Hd / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s, ox = (Wd - dw) / 2, oy = (Hd - dh) / 2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(im, ox, oy, dw, dh);
+    const iw = im.naturalWidth, ih = im.naturalHeight, s0 = Math.max(Wd / iw, Hd / ih);
+    // cadre « qui garde ce quad en entier » ; départ = cadrage de fin du hall (écran des départs), arrivée = écran de la porte
+    const aim = (q, m) => { if (!q) return [s0, 0.5, 0.5]; const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), qw = Math.max(...xs) - Math.min(...xs);
+      return [Math.max(Math.min(Wd / iw, Hd / ih), Math.min(s0, (m * Wd) / (qw * iw))), xs.reduce((a, b) => a + b) / 4, ys.reduce((a, b) => a + b) / 4]; };
+    const A = last ? aim(endQuad, 0.96) : [s0, 0.5, 0.5], Z = last ? aim(last, 0.9) : A;
+    const s = A[0] + (Z[0] - A[0]) * k, cx = A[1] + (Z[1] - A[1]) * k, cy = A[2] + (Z[2] - A[2]) * k;
+    const dw = iw * s, dh = ih * s;
+    const ox = dw > Wd ? Math.min(0, Math.max(Wd - dw, Wd / 2 - cx * dw)) : (Wd - dw) / 2;
+    const oy = dh > Hd ? Math.min(0, Math.max(Hd - dh, Hd / 2 - cy * dh)) : (Hd - dh) / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, Wd, Hd); if (dw < Wd - 1 || dh < Hd - 1) { const c = Math.max(Wd / im.naturalWidth, Hd / im.naturalHeight), cw = im.naturalWidth * c, ch = im.naturalHeight * c; ctx.globalAlpha = 0.28; ctx.drawImage(im, (Wd - cw) / 2, (Hd - ch) / 2, cw, ch); ctx.globalAlpha = 1; } ctx.drawImage(im, ox, oy, dw, dh);
+    if (lb) { if (endQuad && fi < 3) { lb.style.transform = homography(1800, 900, endQuad.map(([x, y]) => [ox + x * dw, oy + y * dh])); lb.style.opacity = Math.max(0, 1 - fi / 2.5); } else lb.style.opacity = 0; }
     if (quad) { gs.style.transform = homography(1600, 900, quad.map(([x, y]) => [ox + x * dw, oy + y * dh])); gs.style.opacity = 1; } else gs.style.opacity = 0;
   }
   // lecture d'une séquence : marche accélérée (ease-in au début, ralentit à l'arrivée)
   const play = (sq, quads, ms, ease) => new Promise((res) => {
     const t0 = performance.now();
     const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), i = Math.min(sq.n - 1, Math.round(ease(k) * (sq.n - 1)));
-      draw(sq.imgs[i], quads && quads[i]); if (k < 1) requestAnimationFrame(f); else res(); };
+      draw(sq.imgs[i], quads && quads[i], i / (sq.n - 1), quads && quads[sq.n - 1], sq.name === 'bridge' ? 99 : i); if (k < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -63,14 +76,16 @@
     ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
     ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
     ov.querySelectorAll('[data-k=time]').forEach((e) => (e.textContent = r.dataset.time));
-    delete ov.dataset.skip; ov.className = 'boarding on s1';
+    if (!lb) { lb = board.cloneNode(true); lb.removeAttribute('id'); lb.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); lb.classList.remove('on'); lb.style.opacity = 0; ov.insertBefore(lb, gs); }
+    delete ov.dataset.skip; ov.className = 'boarding on s1 fresh'; void ov.offsetWidth;   // fondu enchaîné depuis le hall
     ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
     document.documentElement.style.overflow = 'hidden';
     const g = seq('gate' + r.dataset.k, NG), br = seq('bridge', NB);
     await ready(g); const meta = await g.meta;
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove('fresh')));
     await play(g, meta && meta.gate, 2300, (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);   // on presse le pas puis on s'arrête à la porte
     ov.className = 'boarding on s2'; await wait(1700);                                                     // carte scannée
-    ov.className = 'boarding on s3'; await ready(br); gs.style.opacity = 0;
+    ov.className = 'boarding on s3'; await ready(br); gs.style.opacity = 0; if (lb) lb.style.opacity = 0;
     await play(br, null, 2600, (k) => k * k * (3 - 2 * k));                                                // la passerelle
     ov.className = 'boarding on s3 s5'; await wait(550);
     location.href = href;
