@@ -438,7 +438,7 @@ ${x.css}
     <p class="eyebrow ag-up">Case study · ${esc(c.eyebrow)}</p>
     <h1 data-split style="font-size:clamp(3rem,${Math.min(12, 105 / Math.max(...c.title.split(' ').map((w) => w.length))).toFixed(1)}vw,11.5rem)">${esc(c.title)}</h1>
     <p class="tag ag-gold ag-up">${esc(c.tagline)}</p>
-    <div class="meta ag-up"><div><b>Role</b><span>${esc(e.role)}</span></div><div><b>Year</b><span>${esc(e.year)}</span></div><div><b>Status</b><span>${esc(c.status)}</span></div><div><b>Flight</b><span>${{'ksi-saturn':'AG 001 · Gate A1','fashion-lab':'AG 002 · Gate A4','child-n-fun':'AG 005 · Gate C3','w223':'AG 006 · Gate C9'}[c.slug]}</span></div></div>
+    <div class="meta ag-up"><div><b>Role</b><span>${esc(e.role)}</span></div><div><b>Year</b><span>${esc(e.year)}</span></div><div><b>Status</b><span>${esc(c.status)}</span></div><div><b>Flight</b><span>${{'ksi-saturn':'AG 001 · Gate A10','fashion-lab':'AG 002 · Gate A09','child-n-fun':'AG 005 · Gate A11','w223':'AG 006 · Gate A06'}[c.slug]}</span></div></div>
   </div>
 </section>
 

@@ -105,39 +105,37 @@
 @media(hover:none){.pv{display:none}}
 body.still .fl{clip-path:none;animation:none}
 
-/* embarquement */
-.boarding{position:fixed;inset:0;z-index:120;display:none;background:var(--jet);overflow:hidden}
+/* embarquement : marche vers la porte (rendu 3D) → carte scannée → passerelle (rendu 3D) → page du projet */
+.boarding{position:fixed;inset:0;z-index:120;display:none;background:#000;overflow:hidden}
 .boarding.on{display:block}
-.bp{position:absolute;left:50%;top:50%;width:min(640px,90vw);display:grid;grid-template-columns:1fr 150px;background:var(--pearl);color:var(--jet);border-radius:20px;overflow:hidden;transform:translate(-50%,40%) rotate(-4deg);opacity:0;transition:transform 1s var(--ease),opacity .6s}
-.s1 .bp{transform:translate(-50%,-50%) rotate(-2deg);opacity:1}
-.s2 .bp,.s3 .bp{transform:translate(-50%,-260%) rotate(8deg);opacity:0;transition-duration:.8s}
+#tripc{position:absolute;inset:0;width:100%;height:100%}
+.gatescr{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;display:flex;flex-direction:column;justify-content:space-between;background:#06102a;color:#fff;font-family:var(--sans);
+  mix-blend-mode:screen;filter:blur(.5px);text-shadow:0 0 18px currentColor;opacity:0}
+.gs-top{display:flex;align-items:baseline;gap:40px;padding:60px 80px 0;font:700 90px var(--sans);color:#9fb0d8}.gs-top b{font-size:260px;line-height:1;color:#ffcf3a}
+.gs-mid{padding:0 80px}.gs-mid small{display:block;font:600 64px var(--sans);color:#dfe6f7}.gs-mid b{display:block;font:800 120px var(--sans);color:#ffcf3a;letter-spacing:.01em}
+.gs-bot{display:flex;justify-content:space-between;padding:40px 80px;background:rgba(255,207,58,.85);color:#06102a;font:700 54px var(--sans);text-shadow:none}
+.gs-board{animation:bd 1.1s steps(1) infinite}
+.bp{position:absolute;left:50%;top:50%;width:min(640px,90vw);display:grid;grid-template-columns:1fr 150px;background:var(--pearl);color:var(--jet);border-radius:20px;overflow:hidden;transform:translate(-50%,60%) rotate(-4deg);opacity:0;transition:transform .9s var(--ease),opacity .5s;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.s2 .bp{transform:translate(-50%,-50%) rotate(-2deg);opacity:1}
+.s3 .bp{transform:translate(-50%,-240%) rotate(6deg);opacity:0;transition-duration:.7s}
 .bp-l{padding:26px 28px;border-right:2px dashed rgba(9,9,11,.25)}
 .bp .ag-label{color:#8a6a2a}
-.bp b{display:block;font:800 clamp(1.4rem,3.6vw,2.4rem)/1.05 var(--disp);overflow-wrap:anywhere;letter-spacing:-.04em;margin:12px 0 18px}
+.bp b{display:block;font:800 clamp(1.4rem,3.6vw,2.4rem)/1.05 var(--disp);letter-spacing:-.04em;margin:12px 0 18px;overflow-wrap:anywhere}
 .bp-g{display:grid;grid-template-columns:repeat(5,auto);gap:12px 18px;font:700 14px ui-monospace,Menlo,monospace}
 .bp-g small{display:block;font:600 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7d776d;margin-bottom:4px}
 .bp-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:#ebe5d8}
 .code{width:100%;height:90px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
 .ok{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#1f8a4c;opacity:0;transform:scale(1.6);transition:all .4s var(--ease) .9s}
-.s1 .ok{opacity:1;transform:none}
+.s2 .ok{opacity:1;transform:none}
 .scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--red);box-shadow:0 0 18px var(--red);opacity:0}
-.s1 .scan{animation:scan 1s .2s ease-in-out}
+.s2 .scan{animation:scan 1s .2s ease-in-out}
 @keyframes scan{0%{top:0;opacity:1}100%{top:100%;opacity:.8}}
-.bridge{position:absolute;inset:0;perspective:520px;opacity:0;transition:opacity .5s}
-.s2 .bridge,.s3 .bridge{opacity:1}
-.tun{position:absolute;inset:0;transform-style:preserve-3d}
-.tun i{position:absolute;left:50%;top:52%;width:150vmin;height:110vmin;margin:-55vmin 0 0 -75vmin;border:2px solid rgba(201,164,92,.5);border-radius:14vmin 14vmin 4vmin 4vmin;box-shadow:inset 0 -12vmin 0 rgba(255,255,255,.025),0 0 30px rgba(39,71,179,.25);transform:translateZ(calc(var(--z) * -340px));animation:walk 1.6s linear infinite}
-.tun i:after{content:"";position:absolute;left:10%;right:10%;bottom:6%;height:2px;background:var(--gold2);box-shadow:0 0 14px var(--gold)}
-@keyframes walk{to{transform:translateZ(calc(var(--z) * -340px + 340px))}}
-.door{position:absolute;left:50%;top:52%;width:16vmin;height:26vmin;margin:-13vmin 0 0 -8vmin;border-radius:5vmin;background:radial-gradient(circle at 50% 40%,#d9d6cf,#9d9a93);box-shadow:0 0 0 2vmin #c8c4bb,0 0 80px rgba(201,164,92,.35);transform:scale(.4);transition:transform 1.6s cubic-bezier(.6,0,.3,1);overflow:hidden}
-.s2 .door{transform:scale(1.6)}
-.s3 .door{transform:scale(6);transition-duration:.9s}
-.door span{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#bdb9b1,#e6e3dc);transition:transform .7s var(--ease)}
-.door .l{left:0;border-right:1px solid #8d897f}.door .r{right:0;background:linear-gradient(-90deg,#bdb9b1,#e6e3dc)}
-.door em{position:absolute;inset:0;background:radial-gradient(circle,#fff,var(--gold2));z-index:-1}
-.s3 .door .l{transform:translateX(-100%)}.s3 .door .r{transform:translateX(100%)}
-.skip{position:absolute;right:24px;bottom:24px;z-index:3;background:none;border:1px solid var(--line);color:var(--pearl2);border-radius:99px;padding:10px 18px;font:500 13px var(--sans);cursor:pointer}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,#f6e7bf 40%,rgba(246,231,191,0) 75%);opacity:0;transition:opacity .6s}
+.s5 .flash{opacity:1}
+.skip{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--pearl2);border-radius:99px;padding:10px 18px;font:500 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
 .skip:hover{border-color:var(--gold);color:var(--gold2)}
+
+
 
 /* déclaration */
 .say{padding:clamp(120px,22vh,240px) 0}
@@ -179,7 +177,7 @@ body.still .fl{clip-path:none;animation:none}
     <div class="live" id="board" aria-label="Departures board">
       <div class="lv-top"><span class="dep">✈&nbsp; <span id="depw">Departures</span></span><span class="tz">Local time <b id="clock2">--:--</b></span></div>
       <div class="lv-h"><span>Time</span><span>Destination</span><span>Flight</span><span>Gate</span><span>Remarks</span></div>
-      <div class="fl" role="link" tabindex="0" style="--i:0" data-href="ksi-saturn/index.html" data-img="ksi-saturn/img/ksi-visuel-avion.webp" data-dest="KSI × SATURN" data-flight="AG 001" data-gate="A1" data-time="09:05" aria-label="Flight AG 001 to KSI × SATURN, gate A1: open the case study"><div class="tm">09:05</div><div class="ds"><b>KSI × SATURN</b><small>Brand creation · Fictional brands</small></div><div class="fn">AG 001</div><div class="gt">A1</div><div class="rem bd" data-base="BOARDING">BOARDING</div></div><div class="fl" role="link" tabindex="0" style="--i:1" data-href="fashion-lab/index.html" data-img="fashion-lab/img/fashion-lab-site.webp" data-dest="FASHION LAB" data-flight="AG 002" data-gate="A4" data-time="09:40" aria-label="Flight AG 002 to FASHION LAB, gate A4: open the case study"><div class="tm">09:40</div><div class="ds"><b>FASHION LAB</b><small>Product & business model</small></div><div class="fn">AG 002</div><div class="gt">A4</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:2" data-href="globalcareer/index.html" data-img="globalcareer/img/ui_home.webp" data-dest="GLOBALCAREER" data-flight="AG 003" data-gate="B2" data-time="10:15" aria-label="Flight AG 003 to GLOBALCAREER, gate B2: open the case study"><div class="tm">10:15</div><div class="ds"><b>GLOBALCAREER</b><small>Digital innovation & AI</small></div><div class="fn">AG 003</div><div class="gt">B2</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:3" data-href="orion/index.html" data-img="orion/img/04_concept_direction_artistique.webp" data-dest="ORION" data-flight="AG 004" data-gate="B7" data-time="10:50" aria-label="Flight AG 004 to ORION, gate B7: open the case study"><div class="tm">10:50</div><div class="ds"><b>ORION</b><small>Local AI & product design</small></div><div class="fn">AG 004</div><div class="gt">B7</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:4" data-href="child-n-fun/index.html" data-img="child-n-fun/img/childnfun-salle.webp" data-dest="CHILD'N'FUN" data-flight="AG 005" data-gate="C3" data-time="11:25" aria-label="Flight AG 005 to CHILD'N'FUN, gate C3: open the case study"><div class="tm">11:25</div><div class="ds"><b>CHILD'N'FUN</b><small>Student association · Inclusion</small></div><div class="fn">AG 005</div><div class="gt">C3</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:5" data-href="w223/index.html" data-img="w223/img/w223-ambiance.webp" data-dest="S-CLASS W223" data-flight="AG 006" data-gate="C9" data-time="12:00" aria-label="Flight AG 006 to S-CLASS W223, gate C9: open the case study"><div class="tm">12:00</div><div class="ds"><b>S-CLASS W223</b><small>Automotive experience · UE5</small></div><div class="fn">AG 006</div><div class="gt">C9</div><div class="rem" data-base="ON TIME">ON TIME</div></div>
+      <div class="fl" role="link" tabindex="0" style="--i:0" data-href="ksi-saturn/index.html" data-img="ksi-saturn/img/ksi-visuel-avion.webp" data-dest="KSI × SATURN" data-flight="AG 001" data-gate="A10" data-k="0" data-time="09:05" aria-label="Flight AG 001 to KSI × SATURN, gate A10: open the case study"><div class="tm">09:05</div><div class="ds"><b>KSI × SATURN</b><small>Brand creation · Fictional brands</small></div><div class="fn">AG 001</div><div class="gt">A10</div><div class="rem bd" data-base="BOARDING">BOARDING</div></div><div class="fl" role="link" tabindex="0" style="--i:1" data-href="fashion-lab/index.html" data-img="fashion-lab/img/fashion-lab-site.webp" data-dest="FASHION LAB" data-flight="AG 002" data-gate="A09" data-k="1" data-time="09:40" aria-label="Flight AG 002 to FASHION LAB, gate A09: open the case study"><div class="tm">09:40</div><div class="ds"><b>FASHION LAB</b><small>Product & business model</small></div><div class="fn">AG 002</div><div class="gt">A09</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:2" data-href="globalcareer/index.html" data-img="globalcareer/img/ui_home.webp" data-dest="GLOBALCAREER" data-flight="AG 003" data-gate="A08" data-k="2" data-time="10:15" aria-label="Flight AG 003 to GLOBALCAREER, gate A08: open the case study"><div class="tm">10:15</div><div class="ds"><b>GLOBALCAREER</b><small>Digital innovation & AI</small></div><div class="fn">AG 003</div><div class="gt">A08</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:3" data-href="orion/index.html" data-img="orion/img/04_concept_direction_artistique.webp" data-dest="ORION" data-flight="AG 004" data-gate="A07" data-k="3" data-time="10:50" aria-label="Flight AG 004 to ORION, gate A07: open the case study"><div class="tm">10:50</div><div class="ds"><b>ORION</b><small>Local AI & product design</small></div><div class="fn">AG 004</div><div class="gt">A07</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:4" data-href="child-n-fun/index.html" data-img="child-n-fun/img/childnfun-salle.webp" data-dest="CHILD'N'FUN" data-flight="AG 005" data-gate="A11" data-k="4" data-time="11:25" aria-label="Flight AG 005 to CHILD'N'FUN, gate A11: open the case study"><div class="tm">11:25</div><div class="ds"><b>CHILD'N'FUN</b><small>Student association · Inclusion</small></div><div class="fn">AG 005</div><div class="gt">A11</div><div class="rem" data-base="ON TIME">ON TIME</div></div><div class="fl" role="link" tabindex="0" style="--i:5" data-href="w223/index.html" data-img="w223/img/w223-ambiance.webp" data-dest="S-CLASS W223" data-flight="AG 006" data-gate="A06" data-k="5" data-time="12:00" aria-label="Flight AG 006 to S-CLASS W223, gate A06: open the case study"><div class="tm">12:00</div><div class="ds"><b>S-CLASS W223</b><small>Automotive experience · UE5</small></div><div class="fn">AG 006</div><div class="gt">A06</div><div class="rem" data-base="ON TIME">ON TIME</div></div>
       <div class="lv-tick"><div class="tk">Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Click a flight on the board to board ✦ Welcome to Alexandre Graas International ✦ Six destinations today: brand creation, product, AI and inclusion ✦ Click a flight on the board to board ✦</div></div>
     </div>
     <div class="endhint" id="endhint"><span>Click a flight on the board</span> · <a href="#about">About me</a> · <a href="#contact">Contact</a></div>
@@ -187,8 +185,10 @@ body.still .fl{clip-path:none;animation:none}
 </section>
 <div class="pv" id="pv" aria-hidden="true"><img alt=""></div>
 <div class="boarding" id="boarding" aria-live="polite">
-  <div class="bridge" aria-hidden="true"><div class="tun"><i style="--z:0"></i><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i></div><div class="door"><span class="l"></span><span class="r"></span><em></em></div></div>
+  <canvas id="tripc"></canvas>
+  <div class="gatescr" id="gatescr"><div class="gs-top"><span>Gate</span><b data-k="gate">A10</b></div><div class="gs-mid"><small>Flight <span data-k="flight">AG 001</span> · <span data-k="time">09:05</span></small><b data-k="dest">KSI × SATURN</b></div><div class="gs-bot"><span class="gs-board">BOARDING</span><span>Alexandre Graas International</span></div></div>
   <div class="bp"><div class="bp-l"><span class="ag-label">Boarding pass · AG Airways</span><b data-k="dest">—</b><div class="bp-g"><div><small>Passenger</small>VISITOR</div><div><small>Flight</small><span data-k="flight">—</span></div><div><small>Gate</small><span data-k="gate">—</span></div><div><small>Time</small><span data-k="time">—</span></div><div><small>Seat</small>1A</div></div></div><div class="bp-r"><div class="code"></div><span class="ok">Boarding ✓</span></div><i class="scan"></i></div>
+  <div class="flash"></div>
   <button class="skip" type="button">Skip ›</button>
 </div>
 

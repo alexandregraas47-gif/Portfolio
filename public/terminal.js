@@ -1,11 +1,13 @@
-/* Terminal (page d'accueil) : écran digital des départs + embarquement animé
-   (carte d'embarquement scannée → passerelle → porte de l'avion) avant d'ouvrir la page du projet. */
+/* Terminal (page d'accueil) : écran des départs vivant + embarquement dans la 3D.
+   Clic sur un vol → marche accélérée jusqu'à SA porte (séquence rendue, l'écran de porte affiche le vol)
+   → carte d'embarquement scannée → on avance dans la passerelle jusqu'à la porte de l'avion → page du projet. */
 (() => {
   const board = document.getElementById('board'); if (!board) return;
   const still = () => document.body.classList.contains('still');
   const rows = [...board.querySelectorAll('.fl')];
+  const F = './frames/', NG = 18, NB = 24;
 
-  // horloge de Berlin + titre trilingue, comme sur les écrans d'aéroport
+  // horloge de Berlin + titre trilingue
   const fmt = (o) => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', ...o }).format(new Date()); } catch (e) { return ''; } };
   const c1 = document.getElementById('clock'), c2 = document.getElementById('clock2');
   const tick = () => { if (c1) c1.textContent = fmt(); if (c2) c2.textContent = fmt({ second: '2-digit' }); };
@@ -13,29 +15,65 @@
   const dw = document.getElementById('depw'), W = ['Departures', 'Départs', 'Abflug']; let wi = 0;
   setInterval(() => { if (!dw || still()) return; dw.style.opacity = 0; setTimeout(() => { wi = (wi + 1) % W.length; dw.textContent = W[wi]; dw.style.opacity = 1; }, 350); }, 3200);
 
-  // survol : « GO TO GATE » + aperçu de la destination
-  const pv = document.getElementById('pv'), pvi = pv?.querySelector('img');
+  // séquences : préchargement discret après le hall
+  const cache = {};
+  const seq = (name, n) => cache[name] || (cache[name] = { n, imgs: Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/${String(i + 1).padStart(3, '0')}.webp`; return im; }), meta: fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) });
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+  idle(() => { seq('bridge', NB); rows.forEach((r) => seq('gate' + r.dataset.k, NG)); });
+
   rows.forEach((r) => {
     const rem = r.querySelector('.rem');
-    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); if (pv) { pvi.src = r.dataset.img; pv.classList.add('on'); } });
-    r.addEventListener('mouseleave', () => { rem.textContent = rem.dataset.base; rem.classList.remove('go'); pv?.classList.remove('on'); });
-    r.addEventListener('mousemove', (e) => { if (pv) pv.style.transform = `translate(${e.clientX + 24}px,${e.clientY - 90}px) rotate(-2deg)`; });
-    r.addEventListener('click', (e) => { e.preventDefault(); board_(r); });
-    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); board_(r); } });
+    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); seq('gate' + r.dataset.k, NG); });
+    r.addEventListener('mouseleave', () => { rem.textContent = rem.dataset.base; rem.classList.remove('go'); });
+    r.addEventListener('click', (e) => { e.preventDefault(); go(r); });
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(r); } });
   });
 
-  // embarquement
-  const ov = document.getElementById('boarding');
-  function board_(r) {
+  // rendu plein écran (cover) + homographie pour l'écran de porte
+  const ov = document.getElementById('boarding'), cv = document.getElementById('tripc'), ctx = cv.getContext('2d'), gs = document.getElementById('gatescr');
+  function homography(w, h, q) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+    for (let k = 0; k < 4; k++) { const [x, y] = src[k], [u, v] = q[k]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]]; for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } }
+    const m = b.map((v, i) => v / A[i][i]);
+    return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`;
+  }
+  function draw(im, quad) {
+    const dpr = Math.min(2, devicePixelRatio || 1), Wd = innerWidth, Hd = innerHeight;
+    if (cv.width !== Wd * dpr) { cv.width = Wd * dpr; cv.height = Hd * dpr; }
+    if (!im || !im.naturalWidth) return;
+    const s = Math.max(Wd / im.naturalWidth, Hd / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s, ox = (Wd - dw) / 2, oy = (Hd - dh) / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(im, ox, oy, dw, dh);
+    if (quad) { gs.style.transform = homography(1600, 900, quad.map(([x, y]) => [ox + x * dw, oy + y * dh])); gs.style.opacity = 1; } else gs.style.opacity = 0;
+  }
+  // lecture d'une séquence : marche accélérée (ease-in au début, ralentit à l'arrivée)
+  const play = (sq, quads, ms, ease) => new Promise((res) => {
+    const t0 = performance.now();
+    const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), i = Math.min(sq.n - 1, Math.round(ease(k) * (sq.n - 1)));
+      draw(sq.imgs[i], quads && quads[i]); if (k < 1) requestAnimationFrame(f); else res(); };
+    requestAnimationFrame(f);
+  });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ready = (sq) => Promise.all(sq.imgs.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+
+  async function go(r) {
     const href = r.dataset.href;
     if (still()) { location.href = href; return; }
-    pv?.classList.remove('on');
-    const set = (k, v) => (ov.querySelector(`[data-k=${k}]`).textContent = v);
-    set('dest', r.dataset.dest); set('flight', r.dataset.flight); set('gate', r.dataset.gate); set('time', r.dataset.time);
-    ov.className = 'boarding on s1';
-    const go = () => { location.href = href; };
-    const T = [setTimeout(() => (ov.className = 'boarding on s2'), 1500), setTimeout(() => (ov.className = 'boarding on s3'), 3100), setTimeout(go, 3900)];
-    ov.querySelector('.skip').onclick = () => { T.forEach(clearTimeout); go(); };
+    ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
+    ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
+    ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
+    ov.querySelectorAll('[data-k=time]').forEach((e) => (e.textContent = r.dataset.time));
+    delete ov.dataset.skip; ov.className = 'boarding on s1';
+    ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
+    document.documentElement.style.overflow = 'hidden';
+    const g = seq('gate' + r.dataset.k, NG), br = seq('bridge', NB);
+    await ready(g); const meta = await g.meta;
+    await play(g, meta && meta.gate, 2300, (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);   // on presse le pas puis on s'arrête à la porte
+    ov.className = 'boarding on s2'; await wait(1700);                                                     // carte scannée
+    ov.className = 'boarding on s3'; await ready(br); gs.style.opacity = 0;
+    await play(br, null, 2600, (k) => k * k * (3 - 2 * k));                                                // la passerelle
+    ov.className = 'boarding on s3 s5'; await wait(550);
+    location.href = href;
   }
-  addEventListener('pageshow', (e) => { if (e.persisted) ov.className = 'boarding'; });
+  addEventListener('pageshow', (e) => { if (e.persisted) { ov.className = 'boarding'; document.documentElement.style.overflow = ''; } });
 })();
