@@ -148,15 +148,15 @@ for x, txt in ((14, 'GATES  A1 – A4   →'), (28, 'GATES  B2 – C9   →')):
     for y in (-2.8, 2.8): cylinder('tige', 0.02, 4.8, (x, y, 9.0), alu)
 
 # ---------------------------------------------------------------- l'écran des départs (les projets)
-BX, BZ, BW = X1 - 3.2, 4.2, 7.2
+BX, BZ, BW = X1 - 3.2, 5.0, 10.8
 BH = BW / 2
 box('pylône', (0.6, BW + 0.8, BZ + BH / 2 + 0.6), (BX + 0.35, 0, (BZ + BH / 2 + 0.6) / 2), dark, bevel=0.04)
 box('cadre écran', (0.12, BW + 0.24, BH + 0.24), (BX, 0, BZ), dark, bevel=0.02)
-scr = plane('écran', BW, BH, (BX - 0.07, 0, BZ), (math.radians(90), 0, math.radians(-90)), image_mat('board', J('board.png'), emissive=2.2, rough=0.15))
+scr = plane('écran', BW, BH, (BX - 0.07, 0, BZ), (math.radians(90), 0, math.radians(-90)), image_mat('board', J('board_blank.png'), emissive=2.2, rough=0.6))
 # enseigne dorée au-dessus
-t = text('ALEXANDRE GRAAS INTERNATIONAL', J('archivo-black.ttf'), 0.62, (X1 - 0.05, 0, 9.0), gold, extrude=0.04, align='CENTER'); t.rotation_euler = (math.radians(90), 0, math.radians(-90))
-t = text('TERMINAL 1  ·  BERLIN', J('Inter-Medium.otf'), 0.3, (X1 - 0.05, 0, 8.3), gold, extrude=0.01, align='CENTER'); t.rotation_euler = (math.radians(90), 0, math.radians(-90))
-area('lavage enseigne', (X1 - 4, 0, 11.5), (X1, 0, 8.6), 6, 900, (1.0, 0.92, 0.8), size_y=2)
+t = text('ALEXANDRE GRAAS INTERNATIONAL', J('archivo-black.ttf'), 0.5, (X1 - 0.05, 0, 8.55), gold, extrude=0.04, align='CENTER'); t.rotation_euler = (math.radians(90), 0, math.radians(-90))
+t = text('TERMINAL 1  ·  BERLIN', J('Inter-Medium.otf'), 0.3, (X1 - 0.05, 0, 8.12), gold, extrude=0.01, align='CENTER'); t.rotation_euler = (math.radians(90), 0, math.radians(-90))
+area('lavage enseigne', (X1 - 4, 0, 12.4), (X1, 0, 8.4), 6, 900, (1.0, 0.92, 0.8), size_y=2)
 
 # ---------------------------------------------------------------- lumière
 world_hdri(J('sky.exr'), 1.1)
@@ -166,22 +166,32 @@ area('ciel façade', (20, Y1 - 1, 9), (20, 0, 0), 30, 2500, (0.85, 0.9, 1.0), si
 area('remplissage', (4, -6, 9), (20, 0, 1), 20, 1200, (1.0, 0.96, 0.9), size_y=10)
 
 # ---------------------------------------------------------------- caméra : de l'entrée jusqu'à l'écran
-END = (X1 - 23.0, -1.2, 2.6)
-camera(END, (BX, -1.2, BZ - 0.6), lens=26, fstop=5.6, focus=(BX, 0, BZ))
+END = (X1 - 21.0, 0.0, 3.4)
+camera(END, (BX, 0.0, BZ - 0.4), lens=26, fstop=8, focus=(BX, 0, BZ))
+START, START_T = (X0 + 1.2, -1.5, 1.7), (X0 + 12, 0.5, 2.6)
 
-def export_board(path):
-    """Coins de l'écran dans l'image finale (0..1, origine en haut à gauche) pour y poser l'écran HTML."""
-    sc.frame_set(1); bpy.context.view_layer.update()
-    cam = sc.camera; pts = []
-    for dy, dz in ((-BW / 2, BH / 2), (BW / 2, BH / 2), (BW / 2, -BH / 2), (-BW / 2, -BH / 2)):
-        v = world_to_camera_view(sc, cam, Vector((BX - 0.07, dy, BZ + dz)))
-        pts.append([round(v.x, 4), round(1 - v.y, 4)])
-    with open(path, 'w') as f: json.dump({'corners': pts, 'aspect': a.w / a.h}, f)
-    print('BOARD', pts)
+def export_board(path, n):
+    """Coins de l'écran (0..1, origine en haut à gauche) pour chaque image du parcours :
+    le site pose l'écran HTML vivant exactement dessus, en perspective."""
+    from mathutils import Vector as V
+    cam = sc.camera; p1, t1 = CAM['loc'], CAM['target']; p0, t0 = V(START), V(START_T)
+    frames = []
+    for i in range(1, n + 1):
+        t = (i - 1) / max(1, n - 1); t = t * t * (3 - 2 * t)
+        loc = p0.lerp(p1, t); tgt = t0.lerp(t1, t)
+        cam.location = loc; cam.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); bpy.context.view_layer.update()
+        pts = []
+        for dy, dz in ((BW / 2, BH / 2), (-BW / 2, BH / 2), (-BW / 2, -BH / 2), (BW / 2, -BH / 2)):   # haut-gauche, haut-droit, bas-droit, bas-gauche (vu de face)
+            v = world_to_camera_view(sc, cam, V((BX - 0.075, dy, BZ + dz)))
+            pts.append([round(v.x, 5), round(1 - v.y, 5)])
+        frames.append(pts)
+    cam.location = p1; cam.rotation_euler = (t1 - p1).to_track_quat('-Z', 'Y').to_euler()
+    with open(path, 'w') as f: json.dump({'frames': frames, 'aspect': a.w / a.h, 'screen': [BW, BH]}, f)
+    print('BOARD', frames[0], frames[-1])
 
 if a.seq:
-    os.makedirs(a.out, exist_ok=True); export_board(os.path.join(a.out, 'board.json'))
-    render(a, start=(X0 + 1.2, -1.5, 1.7), start_target=(X0 + 12, 0.5, 2.6))
+    os.makedirs(a.out, exist_ok=True); export_board(os.path.join(a.out, 'board.json'), a.seq)
+    render(a, start=START, start_target=START_T)
 else:
-    export_board(os.path.splitext(a.out)[0] + '.json')
+    export_board(os.path.splitext(a.out)[0] + '.json', 2)
     render(a)
