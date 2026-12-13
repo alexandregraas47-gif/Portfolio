@@ -67,9 +67,13 @@ if seat and seat.use_nodes:
 dark, _ = principled('cadre écran', (0.02, 0.02, 0.025), 0.3, 0.6)
 gold, _ = principled('or', (0.85, 0.62, 0.3), 0.22, 1.0)
 tarmac, _ = principled('tarmac', (0.16, 0.16, 0.17), 0.85)
-box('tarmac', (400, 400, 0.1), (0, 0, -0.08), tarmac)
+# la salle est à l'étage : le tarmac est 5 m plus bas, sous un rez-de-chaussée en béton
+LOW = -5.0
+box('tarmac', (400, 400, 0.1), (0, 0, LOW - 0.05), tarmac)
+concrete, _ = principled('béton', (0.55, 0.55, 0.54), 0.8)
+box('rez-de-chaussée', (30.8, 49.2, -LOW), (-2.95, -5.9, LOW / 2), concrete)
 for i in range(-100, 120, 8):
-    box('ligne axe', (4.0, 0.2, 0.01), (-60, i, -0.02), emission('marquage', (0.95, 0.8, 0.25), 0.3))
+    box('ligne axe', (4.0, 0.2, 0.01), (-60, i, LOW + 0.01), emission('marquage', (0.95, 0.8, 0.25), 0.3))
 
 # ---------------------------------------------------------------- l'écran des départs (cloison du fond, y ≈ 9)
 BXc, BY, BZ, BW = -3.0, 8.85, 2.85, 9.6
@@ -100,19 +104,11 @@ def place(col, loc, rot_z=0.0):
     e.location = loc; e.rotation_euler = (0, 0, math.radians(rot_z)); link(e); return e
 PLANES = os.environ.get('AG_PLANES', '')   # "x,y,rot;x,y,rot;x,y,rot" (réglage depuis la ligne de commande)
 if os.path.exists(os.path.join(ASSETS, '777.fbx')):
-    spots = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-61, -9.5, 90), (55, -9.5, -90), (58, -80, -90)]
+    spots = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-71, -10.7, 90), (77, -4.3, -90), (-66, -95, 90)]
     for name, (x, y, r) in zip(('777', 'a350', '787'), spots):
-        place(asset(name, os.path.join(ASSETS, name + '.fbx')), (x, y, -0.03), r)
+        place(asset(name, os.path.join(ASSETS, name + '.fbx')), (x, y, LOW - 0.03), r)
 
 # passerelle télescopique vers la porte avant du 777 (nez contre la baie, x ≈ -24)
-bridge, _ = principled('passerelle', (0.78, 0.78, 0.77), 0.4, 0.3)
-glassb, _ = principled('vitrage passerelle', (0.3, 0.35, 0.4), 0.05, 0.6)
-box('passerelle', (14.0, 2.8, 2.7), (-25.2, -7.5, 1.45), bridge, bevel=0.05)
-box('bande vitrée', (14.0, 2.82, 0.55), (-25.2, -7.5, 1.75), glassb)
-box('cabine', (2.6, 3.6, 2.9), (-32.6, -7.5, 1.5), bridge, bevel=0.05)
-box('roues passerelle', (1.6, 2.2, 0.5), (-29.5, -7.5, 0.05), dark)
-# porte d'embarquement dans la baie + écran de porte (l'écran HTML de la porte s'y pose)
-box('seuil lumineux', (0.3, 2.6, 0.02), (-17.1, -7.5, 0.01), emission('seuil', (1.0, 0.85, 0.5), 3.0))
 # les 6 portes : 4 d'origine (panneaux bleus à y = -7.5 et -11 sur les deux baies) + 2 ajoutées (y = -19)
 signbg, _ = principled('panneau porte', (0.12, 0.42, 0.78), 0.4)
 GATES = [  # (côté x de la baie, y du panneau, numéro ajouté ou None)
@@ -137,6 +133,12 @@ for gx, gy, label in GATES:
     x = mx + side * 0.01
     q = [(x, my - side * GW / 2, GZ + GH / 2), (x, my + side * GW / 2, GZ + GH / 2), (x, my + side * GW / 2, GZ - GH / 2), (x, my - side * GW / 2, GZ - GH / 2)]
     GQ.append(q)
+PJW = os.path.join(ASSETS, 'jetway.glb')
+if os.path.exists(PJW):
+    JW = asset('passerelle', PJW)
+    for gx, gy, _ in GATES:
+        side = 1 if gx < 0 else -1
+        place(JW, (gx - side * 2.7, gy, LOW), -90 if side > 0 else 90)
 
 # ---------------------------------------------------------------- lumière
 world_hdri(J('sky.exr'), 1.2)
