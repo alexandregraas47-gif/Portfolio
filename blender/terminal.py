@@ -85,6 +85,43 @@ for cx in (8, 22, 36):
     for cy in (-7, 7):
         column(cx, cy)
 
+
+# ---------------------------------------------------------------- modèles fournis par Alex (crédits sur le site)
+# sièges : XterioDream · panneaux : designconnected (Burri Signage Tree) · avions : kaichinshih et al.
+ASSETS = os.environ.get('AG_ASSETS', os.path.join(a.inp, 'models'))
+def _fix_missing(objs):
+    """Retire les textures introuvables (sinon rose dans Cycles) ; la couleur de base reste."""
+    for o in objs:
+        for m in (o.data.materials if o.type == 'MESH' else []):
+            if not m or not m.use_nodes: continue
+            for n in list(m.node_tree.nodes):
+                if n.type == 'TEX_IMAGE':
+                    im = n.image
+                    ok = im and (im.packed_file or (im.filepath and os.path.exists(bpy.path.abspath(im.filepath))))
+                    if not ok: m.node_tree.nodes.remove(n)
+def asset(name, path, fix_axes=None, scale=1.0):
+    """Importe un modèle une fois dans une collection cachée, pour l'instancier ensuite."""
+    before = set(bpy.data.objects)
+    ext = os.path.splitext(path)[1].lower()
+    if ext == '.glb': bpy.ops.import_scene.gltf(filepath=path)
+    elif ext == '.fbx': bpy.ops.import_scene.fbx(filepath=path)
+    elif ext == '.obj': bpy.ops.wm.obj_import(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    _fix_missing(new)
+    col = bpy.data.collections.new(name)
+    for o in new:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    root = [o for o in new if o.parent is None]
+    for o in root:
+        if fix_axes: o.rotation_euler = fix_axes
+        o.scale = [v * scale for v in o.scale]
+    col.hide_render = False
+    return col
+def place(col, loc, rot_z=0.0, s=1.0):
+    e = bpy.data.objects.new(col.name + ' inst', None); e.instance_type = 'COLLECTION'; e.instance_collection = col
+    e.location = loc; e.rotation_euler = (0, 0, math.radians(rot_z)); e.scale = (s, s, s); link(e); return e
+
 # ---------------------------------------------------------------- avion au contact de la porte (dehors)
 def aircraft(cx, cy, cz, s=1.0, yaw=0):
     parts = []
@@ -113,10 +150,16 @@ def aircraft(cx, cy, cz, s=1.0, yaw=0):
     for o in parts: o.parent = root
     root.scale = (s, s, s); root.location = (cx, cy, cz); root.rotation_euler = (0, 0, math.radians(yaw))
     return root
-aircraft(18, 34, 3.6, s=30, yaw=180)
+P777 = os.path.join(ASSETS, '777.fbx')
+if os.path.exists(P777):
+    place(asset('777', P777), (18, 50, -0.55), 90)
+    place(asset('a350', os.path.join(ASSETS, 'a350.fbx')), (-22, 78, -0.55), 90)
+    place(asset('787', os.path.join(ASSETS, '787.fbx')), (62, 82, -0.55), -60)
+else:
+    aircraft(18, 34, 3.6, s=30, yaw=180)
 # passerelle télescopique vers l'avion
-box('passerelle', (2.6, 16, 2.8), (16, 22, 4.6), principled('passerelle', (0.75, 0.75, 0.74), 0.4, 0.3)[0], bevel=0.05)
-for y in (16.5, 27.5): cylinder('pied passerelle', 0.25, 3.4, (16, y, 1.1), alu)
+box('passerelle', (2.6, 31, 2.8), (16, 29.5, 4.6), principled('passerelle', (0.75, 0.75, 0.74), 0.4, 0.3)[0], bevel=0.05)
+for y in (20, 32, 42): cylinder('pied passerelle', 0.25, 3.4, (16, y, 1.1), alu)
 
 # ---------------------------------------------------------------- sièges, oliviers, comptoir
 def bench(cx, cy, n=5, yaw=0):
@@ -127,9 +170,17 @@ def bench(cx, cy, n=5, yaw=0):
         o += [box('assise', (0.55, 0.5, 0.08), (x, 0, 0.45), leather, bevel=0.03), box('dossier', (0.55, 0.08, 0.5), (x, 0.26, 0.75), leather, bevel=0.03)]
     for x in (-(n * 0.62) / 2 + 0.2, (n * 0.62) / 2 - 0.2): o.append(box('pied', (0.06, 0.4, 0.36), (x, 0, 0.18), alu))
     for p in o: p.parent = root
-for cx in (12, 16, 26, 30):
-    for cy, yaw in ((9.5, 0), (8.0, 180), (-9.5, 180), (-8.0, 0)):
-        bench(cx, cy, 5, yaw)
+PSEAT = os.path.join(ASSETS, 'seats.glb')
+SEAT = asset('sièges', PSEAT) if os.path.exists(PSEAT) else None
+for cx in (11, 14.2, 25, 28.2):
+    for cy, yaw in ((9.6, 0), (8.0, 180), (-9.6, 180), (-8.0, 0)):
+        if SEAT: place(SEAT, (cx, cy, 0), yaw)
+        else: bench(cx, cy, 5, yaw)
+# arbres de signalisation dans l'allée
+PSIGN = os.path.join(ASSETS, 'signage.obj')
+if os.path.exists(PSIGN):
+    SIGN = asset('panneaux', PSIGN, scale=0.01)
+    place(SIGN, (16.5, -3.6, 0), 200); place(SIGN, (29.5, 3.8, 0), 20)
 
 def olive(px, py):
     box('bac', (1.2, 1.2, 0.8), (px, py, 0.4), pot, bevel=0.03)
