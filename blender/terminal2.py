@@ -72,7 +72,7 @@ LOW = -5.0
 box('tarmac', (400, 400, 0.1), (0, 0, LOW - 0.05), tarmac)
 concrete, _ = principled('béton', (0.55, 0.55, 0.54), 0.8)
 box('rez-de-chaussée', (30.8, 49.2, -LOW), (-2.95, -5.9, LOW / 2), concrete)
-for i in range(-100, 120, 8):
+for i in (range(-100, 120, 8) if os.environ.get('AG_NOTEX') else ()):
     box('ligne axe', (4.0, 0.2, 0.01), (-60, i, LOW + 0.01), emission('marquage', (0.95, 0.8, 0.25), 0.3))
 
 # ---------------------------------------------------------------- l'écran des départs (cloison du fond, y ≈ 9)
@@ -141,12 +141,21 @@ if os.path.exists(PJW):
         place(JW, (gx - side * 2.7, gy, LOW), -90 if side > 0 else 90)
 
 # ---------------------------------------------------------------- lumière
-world_hdri(J('sky.exr'), 1.2)
-sun = C.lights.new('soleil', 'SUN'); sun.energy = 3.0; sun.color = (1.0, 0.94, 0.84); sun.angle = math.radians(1.5)
-so = link(C.objects.new('soleil', sun)); so.rotation_euler = (math.radians(55), 0, math.radians(-70))
+CEIL_W = float(os.environ.get('AG_CEILW', 180))
+if os.environ.get('AG_NOTEX'):
+    world_hdri(J('sky.exr'), 1.2)
+    sun = C.lights.new('soleil', 'SUN'); sun.energy = 3.0; sun.color = (1.0, 0.94, 0.84); sun.angle = math.radians(1.5)
+    so = link(C.objects.new('soleil', sun)); so.rotation_euler = (math.radians(55), 0, math.radians(-70))
+else:   # rendu réaliste : vrai ciel + soleil, matières PBR, tarmac marqué (voir hall_look.py)
+    import hall_look as HL
+    HL.interior(J('tex'))
+    HL.sky(J('tex'), rot_deg=float(os.environ.get('AG_SKYROT', 24)), strength=float(os.environ.get('AG_SKYS', 1.0)), sun_w=float(os.environ.get('AG_SUNW', 5.5)))
+    sp = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-71, -10.7, 90), (77, -4.3, -90), (-66, -95, 90)]
+    HL.tarmac(tarmac, concrete, [(-17.2 if x < 0 else 11.6, y) for x, y, _ in sp])
+    CEIL_W *= 0.75
 for x in (-12, -3, 6):
     for y in (-20, -11, -2, 6):
-        area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, 180, (1.0, 0.96, 0.9), size_y=3.0)
+        area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, CEIL_W, (1.0, 0.96, 0.9), size_y=3.0)
 
 # ---------------------------------------------------------------- caméra : allée de gauche → face à l'écran
 START, START_T = (-8.5, -24.0, 1.7), (-6.0, 0.0, 2.2)
@@ -195,6 +204,23 @@ def gate_view(k):
     return (gx + side * 6.6, gy + 1.1, 1.7), (gx, gy + 1.0, 1.55)
 MODE = os.environ.get('AG_MODE', 'hall')
 
+PICK = os.environ.get('AG_PICK')   # "x,y,z,tx,ty,tz|u,v u,v ..." : matériau touché par le rayon de chaque point de vue
+if PICK:
+    from mathutils import Vector as V3
+    sc.render.resolution_x, sc.render.resolution_y = a.w, a.h
+    for vi, vw in enumerate(PICK.split(';')):
+        cv, uvs = vw.split('|'); x, y, z, tx, ty, tz = (float(u) for u in cv.split(','))
+        cam = camera((x, y, z), (tx, ty, tz), lens=float(os.environ.get('AG_LENS', 28)), fstop=None); bpy.context.view_layer.update()
+        fr = [cam.matrix_world @ v for v in cam.data.view_frame(scene=sc)]   # tr, br, bl, tl
+        dg = bpy.context.evaluated_depsgraph_get()
+        for uv in uvs.split():
+            u, v = (float(q) for q in uv.split(','))
+            top = fr[3].lerp(fr[0], u); bot = fr[2].lerp(fr[1], u); p3 = top.lerp(bot, v)
+            o = cam.matrix_world.translation; d = (p3 - o).normalized()
+            hit, loc, nor, fi, ob, _ = sc.ray_cast(dg, o, d)
+            mn = ob.material_slots[ob.data.polygons[fi].material_index].material.name if hit and ob.material_slots and ob.type == 'MESH' and fi < len(ob.data.polygons) else '-'
+            print('PICK', vi, uv, ob.name if hit else None, mn, [round(c, 2) for c in loc] if hit else None, [round(c, 2) for c in nor] if hit else None, flush=True)
+    raise SystemExit
 VIEWS = os.environ.get('AG_VIEWS')   # vues de contrôle : "x,y,z,tx,ty,tz;..."
 if VIEWS:
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.h
