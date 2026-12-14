@@ -22,7 +22,8 @@ def glass_lets_sun_through():
     for m in bpy.data.materials:
         if not m.use_nodes: continue
         p = m.node_tree.nodes.get('Principled BSDF')
-        if not p or p.inputs['Transmission Weight'].default_value < 0.5: continue
+        if not p or p.inputs['Transmission Weight'].default_value < 0.5 or m.get('sunlit'): continue
+        m['sunlit'] = True
         nt = m.node_tree; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
         if not out or not out.inputs['Surface'].is_linked: continue
         src = out.inputs['Surface'].links[0].from_socket
@@ -31,7 +32,8 @@ def glass_lets_sun_through():
         mx = nt.nodes.new('ShaderNodeMixShader')
         nt.links.new(lp.outputs['Is Shadow Ray'], mx.inputs['Fac'])
         nt.links.new(src, mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
-        p.inputs['Roughness'].default_value = 0.0; p.inputs['IOR'].default_value = 1.5
+        if not m.get('frosted'): p.inputs['Roughness'].default_value = 0.0
+        p.inputs['IOR'].default_value = 1.5
 
 
 def sky(tex, rot_deg=24.0, strength=1.0, sun_w=5.5):
@@ -97,6 +99,19 @@ def interior(tex):
             p = N(m).p
             if p and n in ('Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026'):
                 p.inputs['Metallic'].default_value = 0.6     # montants de baie : alu laqué
+    # portes d'embarquement : verre dépoli (on ne voit pas à travers, comme les vraies portes de passerelle)
+    dm = M('Airport building02-0025')
+    if dm and N(dm).p:
+        p = N(dm).p; p.inputs['Roughness'].default_value = 0.45; p.inputs['Base Color'].default_value = (0.86, 0.9, 0.92, 1)
+        p.inputs['Transmission Weight'].default_value = 0.85
+        dm['frosted'] = True
+    # la baie du modèle n'a pas de vitres : on pose de vrais vitrages (reflets du hall, soleil qui passe)
+    gl = bpy.data.materials.new('vitrage baie'); gl.use_nodes = True
+    p = gl.node_tree.nodes['Principled BSDF']; p.inputs['Transmission Weight'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.0
+    p.inputs['Base Color'].default_value = (0.9, 0.95, 0.96, 1); p.inputs['IOR'].default_value = 1.5
+    for x in (-17.32, 11.72):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x, -5.9, 3.25), rotation=(0, math.radians(90), 0))
+        o = bpy.context.active_object; o.name = 'vitrage baie'; o.scale = (6.5, 49.2, 1); o.data.materials.append(gl)
     glass_lets_sun_through()
 
 
