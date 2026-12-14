@@ -80,7 +80,13 @@ for o in jw:
 m = bpy.data.materials.get('M_Jetway')
 if m and m.use_nodes:
     p = m.node_tree.nodes.get('Principled BSDF')
-    if p and not p.inputs['Base Color'].is_linked: p.inputs['Base Color'].default_value = (0.62, 0.62, 0.6, 1)
+    if p and not p.inputs['Base Color'].is_linked: p.inputs['Base Color'].default_value = (0.74, 0.74, 0.72, 1)
+    if p: p.inputs['Metallic'].default_value = 0.0; p.inputs['Roughness'].default_value = 0.6   # panneaux laqués mats, pas de taches miroir
+# vitrage de la cabine : verre clair légèrement teinté, qui laisse voir le tarmac et le ciel (et ne fait pas d'ombre)
+gl = C.materials.new('vitre'); gl.use_nodes = True; gp = gl.node_tree.nodes['Principled BSDF']
+gp.inputs['Base Color'].default_value = (0.86, 0.93, 0.95, 1); gp.inputs['Transmission Weight'].default_value = 1.0
+gp.inputs['Roughness'].default_value = 0.0; gp.inputs['IOR'].default_value = 1.45
+go = bpy.data.objects['SM_JetwayGlass']; go.data.materials.clear(); go.data.materials.append(gl); go.visible_shadow = False
 
 # ---------------------------------------------------------------- l'avion : le 777 « universel » d'Alex, cabine comprise
 # (boeing 777 FREE INTERIOR, Henry Chi, CC-BY-4.0) ; modèle en pouces, nez vers -y, flanc gauche vers +x
@@ -194,7 +200,12 @@ box('ligne stop', (0.2, 8, 0.012), (DX + 12, FC, LIFT + 0.002), yel)
 def lamp(loc, w):
     l = C.lights.new('plafonnier', 'POINT'); l.energy = w; l.color = (1.0, 0.94, 0.86); l.shadow_soft_size = 0.4
     link(C.objects.new('plafonnier', l)).location = loc
-for y in range(-17, 0, 3): lamp((-0.28, y + 0.5, 7.55), 110)
+# tunnel : une rampe LED continue au plafond (bandeau lumineux + lumière surfacique), comme les passerelles récentes
+TOP = E('AG_TOP', 7.62)
+box('rampe LED', (0.12, 17.5, 0.02), (-0.28, -9.6, TOP), emission('rampe LED', (1.0, 0.95, 0.88), 6))
+l = C.lights.new('rampe', 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.5; l.size_y = 17.5; l.energy = E('AG_RAMP', 900); l.color = (1.0, 0.94, 0.86)
+link(C.objects.new('rampe', l)).location = (-0.28, -9.6, TOP - 0.04)
+for y in range(-17, 0, 6): lamp((-0.28, y + 0.5, 7.3), 25)
 lamp((0.2, -21.0, 7.8), 160)
 
 # ---------------------------------------------------------------- caméra : du tunnel jusqu'au seuil de l'avion
