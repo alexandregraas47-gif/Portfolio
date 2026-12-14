@@ -102,9 +102,14 @@ def asset(name, path, scale=1.0):
 def place(col, loc, rot_z=0.0):
     e = bpy.data.objects.new(col.name + ' inst', None); e.instance_type = 'COLLECTION'; e.instance_collection = col
     e.location = loc; e.rotation_euler = (0, 0, math.radians(rot_z)); link(e); return e
+# postes : un gros-porteur raccordé de chaque côté (passerelle inclinée de 25° jusqu'à la porte avant gauche),
+# les autres passerelles rangées droit contre la façade ; le 787 attend plus loin sans passerelle
+SPOTS = [(-69.2, -32.8, 90), (60.45, 6.56, -90), (-66, -110, 90)]
+HALF = {'777': 36.95, 'a350': 33.3, '787': 30.24}
+DOCK = {4: 25.0, 2: 25.0}   # n° de porte → inclinaison de la passerelle (degrés)
 PLANES = os.environ.get('AG_PLANES', '')   # "x,y,rot;x,y,rot;x,y,rot" (réglage depuis la ligne de commande)
 if os.path.exists(os.path.join(ASSETS, '777.fbx')):
-    spots = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-71, -10.7, 90), (77, -4.3, -90), (-66, -95, 90)]
+    spots = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else SPOTS
     for name, (x, y, r) in zip(('777', 'a350', '787'), spots):
         place(asset(name, os.path.join(ASSETS, name + '.fbx')), (x, y, LOW - 0.03), r)
 
@@ -136,9 +141,15 @@ for gx, gy, label in GATES:
 PJW = os.path.join(ASSETS, 'jetway.glb')
 if os.path.exists(PJW):
     JW = asset('passerelle', PJW)
-    for gx, gy, _ in GATES:
+    for gi, (gx, gy, _) in enumerate(GATES):
         side = 1 if gx < 0 else -1
-        place(JW, (gx - side * 2.7, gy, LOW), -90 if side > 0 else 90)
+        rz = (-90 if side > 0 else 90) + DOCK.get(gi, 0.0)
+        place(JW, (gx - side * 2.7, gy, LOW), rz)
+        # éclairage intérieur de la passerelle (rotonde + tunnel) : on voit le couloir allumé derrière la porte
+        d = (math.cos(math.radians(rz - 90)), math.sin(math.radians(rz - 90)))
+        for k, w in ((1.0, 90), (9.0, 70), (17.0, 70)):
+            L = C.lights.new('passerelle', 'POINT'); L.energy = w; L.color = (1.0, 0.92, 0.8); L.shadow_soft_size = 0.3
+            o = link(C.objects.new('passerelle', L)); o.location = (gx - side * 2.7 + d[0] * k, gy + d[1] * k, LOW + 7.6)
 
 # ---------------------------------------------------------------- lumière
 CEIL_W = float(os.environ.get('AG_CEILW', 180))
@@ -151,7 +162,7 @@ else:   # rendu réaliste : vrai ciel + soleil, matières PBR, tarmac marqué (v
     HL.interior(J('tex'))
     HL.sky(J('tex'), rot_deg=float(os.environ.get('AG_SKYROT', 24)), strength=float(os.environ.get('AG_SKYS', 1.0)), sun_w=float(os.environ.get('AG_SUNW', 5.5)))
     sp = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-71, -10.7, 90), (77, -4.3, -90), (-66, -95, 90)]
-    HL.tarmac(tarmac, concrete, [(-17.2 if x < 0 else 11.6, y) for x, y, _ in sp])
+    HL.tarmac(tarmac, concrete, [(-17.2 if x < 0 else 11.6, y, x + (HALF[n] if x < 0 else -HALF[n])) for n, (x, y, _) in zip(('777', 'a350', '787'), sp)])
 for x in (-12, -3, 6):
     for y in (-20, -11, -2, 6):
         area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, CEIL_W, (1.0, 0.96, 0.9), size_y=3.0)

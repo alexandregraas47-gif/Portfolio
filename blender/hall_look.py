@@ -140,12 +140,12 @@ def tarmac(mat, conc, stands, west=-17.2, east=11.6):
         # voie de service : deux lignes blanches, l'extérieure en tirets
         wl = add(band(X, bx + side * 36, 0.15), g.math('MULTIPLY', band(X, bx + side * 43, 0.15), dash(Y, 6, 3)))
         wht = wl if wht is None else add(wht, wl)
-    for sx, sy in stands:
+    for sx, sy, nose in stands:
         side = -1 if sx < 0 else 1
         lo, hi = sorted((sx, sx + side * 108))
         s = g.math('MULTIPLY', band(Y, sy, 0.15), between(X, lo, hi))
-        # barre d'arrêt du nez (perpendiculaire) à 8 m de la baie
-        s = add(s, g.math('MULTIPLY', band(X, sx + side * 8, 0.3), band(Y, sy, 4.0)))
+        # barre d'arrêt sous la roue avant (≈ 3 m derrière le nez), perpendiculaire à la ligne
+        s = add(s, g.math('MULTIPLY', band(X, nose + side * 3.0, 0.3), band(Y, sy, 4.0)))
         yel = add(yel, s)
     # usure de la peinture
     nz = g.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = 10
@@ -161,7 +161,7 @@ def tarmac(mat, conc, stands, west=-17.2, east=11.6):
     oil = g.new('ShaderNodeTexNoise'); oil.inputs['Scale'].default_value = 1.0; oil.inputs['Detail'].default_value = 4
     g.k(g.pos(3.0), oil.inputs['Vector'])
     st = None
-    for sx, sy in stands:
+    for sx, sy, _ in stands:
         b = band(Y, sy, 9.0); st = b if st is None else add(st, b)
     stain = g.math('MULTIPLY', g.math('MULTIPLY', g.math('GREATER_THAN', oil.outputs['Fac'], 0.55), 0.45), st if st is not None else 0.0)
     c = g.mix(stain, c, (0.04, 0.04, 0.04), 'MULTIPLY')
