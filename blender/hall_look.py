@@ -56,6 +56,7 @@ def sky(tex, rot_deg=24.0, strength=1.0, sun_w=5.5):
     L = bpy.data.lights.new('soleil', 'SUN'); L.energy = sun_w; L.angle = math.radians(0.6); L.color = (1.0, 0.93, 0.82)
     o = bpy.data.objects.new('soleil', L); bpy.context.scene.collection.objects.link(o)
     o.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    bpy.context.scene.view_settings.exposure = float(os.environ.get('AG_EXPO', 0.45))
     return d
 
 
@@ -64,11 +65,11 @@ def interior(tex):
     # sol : grandes dalles de granit poli, vernis brillant → reflets
     fl = M('Airport building02-0039')
     if fl:
-        TX.pbr(fl, 'granite_tile', 1.6, tint=(0.95, 0.93, 0.9), rough_mul=0.35, normal=0.4, coat=0.7)
+        TX.pbr(fl, 'marble_01', 4.0, tint=(0.95, 0.94, 0.92), rough_mul=0.3, normal=0.35, coat=0.6, gray=True)
         fl.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.04
     # sièges : cuir bleu nuit
     st = M('Airport building02-0031')
-    if st: TX.pbr(st, 'brown_leather', 0.35, tint=(0.11, 0.17, 0.4), rough_mul=0.8, gray=True, coat=0.15)
+    if st: TX.pbr(st, 'brown_leather', 0.35, tint=(0.2, 0.3, 0.75), rough_mul=0.8, gray=True, coat=0.15)
     # piètements, accoudoirs : aluminium brossé
     for n in ('Airport building02-0024', 'Airport building02-0044', 'Airport building02-0014'):
         m = M(n)
@@ -86,10 +87,10 @@ def interior(tex):
             for l in list(p.inputs['Base Color'].links): m.node_tree.links.remove(l)
             p.inputs['Base Color'].default_value = (0.8, 0.8, 0.8, 1); p.inputs['Metallic'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.16
     # murs et cloisons : enduit fin, plafond : grain
-    for n in ('Airport building02-0021', 'Airport building02-0023', 'Airport building02-0019', 'Airport building02-0018'):
+    for n in ('Airport building02-0023', 'Airport building02-0019', 'Airport building02-0018'):
         m = M(n)
         if m: TX.pbr(m, 'grey_plaster_02', 2.0, tint=(1.55, 1.55, 1.52), rough_mul=1.0, normal=0.5, gray=True)
-    for n in ('Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026', 'Airport building02-0008', 'Airport building02-0027', 'Airport building02-0003'):
+    for n in ('Airport building02-0021', 'Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026', 'Airport building02-0008', 'Airport building02-0027', 'Airport building02-0003'):
         m = M(n)
         if m:
             TX.grain(m, scale=0.003, strength=0.05, rough=(0.3, 0.45))

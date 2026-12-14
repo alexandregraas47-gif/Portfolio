@@ -152,7 +152,6 @@ else:   # rendu réaliste : vrai ciel + soleil, matières PBR, tarmac marqué (v
     HL.sky(J('tex'), rot_deg=float(os.environ.get('AG_SKYROT', 24)), strength=float(os.environ.get('AG_SKYS', 1.0)), sun_w=float(os.environ.get('AG_SUNW', 5.5)))
     sp = [tuple(float(v) for v in p.split(',')) for p in PLANES.split(';')] if PLANES else [(-71, -10.7, 90), (77, -4.3, -90), (-66, -95, 90)]
     HL.tarmac(tarmac, concrete, [(-17.2 if x < 0 else 11.6, y) for x, y, _ in sp])
-    CEIL_W *= 0.75
 for x in (-12, -3, 6):
     for y in (-20, -11, -2, 6):
         area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, CEIL_W, (1.0, 0.96, 0.9), size_y=3.0)
