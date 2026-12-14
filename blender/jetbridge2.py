@@ -208,6 +208,30 @@ link(C.objects.new('rampe', l)).location = (-0.28, -9.6, TOP - 0.04)
 for y in range(-17, 0, 6): lamp((-0.28, y + 0.5, 7.3), 25)
 lamp((0.2, -21.0, 7.8), 160)
 
+# ---------------------------------------------------------------- matières : textures PBR (Poly Haven, CC0) et reliefs
+if not os.environ.get('AG_NOTEX'):
+    import textures as TX
+    TX.setup(J('tex'))
+    M = bpy.data.materials.get
+    TX.panels(M('Ivory'), piv); TX.panels(M('Color_001_1'), piv)                    # carlingue : tôles, rivets, vernis
+    TX.pbr(M('Wood_OSB'), 'american_walnut_veneer', 1.2, rough_mul=0.6, coat=0.4)      # cloisons des suites : placage noyer verni
+    for n in ('Carpet_Aqua', 'Carpet_Ltblue2', 'Carpet_Aqua5', 'Carpet_Low_Gray'):      # assises : laine bouclée bleu nuit
+        TX.pbr(M(n), 'wool_boucle', 0.25, tint=(0.1, 0.12, 0.2), gray=True)
+    fc = M('FrontColor')
+    if fc: TX.pbr(fc, 'poly_wool_herringbone', 0.6, tint=(0.2, 0.22, 0.3), mask=TX.floor_mask(fc, FLOOR + 0.08)); TX.grain(fc)   # moquette à chevrons au sol, plafond grainé
+    for n in ('CoolGray4', 'Gainsboro_1', 'Silver', 'Charcoal', 'Color_005', 'Gray3', 'CoolGray8_58', 'Black', 'White'):
+        TX.grain(M(n))
+    for n in ('Gray_Glass', 'Gray_Glass_1'):                                             # hublots : verre sombre brillant
+        gm = M(n)
+        if gm and gm.node_tree.nodes.get('Principled BSDF'):
+            b_ = gm.node_tree.nodes['Principled BSDF']; b_.inputs['Base Color'].default_value = (0.02, 0.025, 0.03, 1); b_.inputs['Roughness'].default_value = 0.04
+            b_.inputs['Coat Weight'].default_value = 1.0
+    jw = M('M_Jetway')
+    if jw: TX.pbr(jw, 'box_profile_metal_sheet', 2.0, tint=(1.6, 1.62, 1.66), rough_mul=0.8, mask=TX.outward_mask(jw, -0.28, 6.9), gray=True); TX.grain(jw)
+    TX.slabs(tm)
+    TX.pbr(carpet, 'poly_wool_herringbone', 0.5, tint=(0.05, 0.07, 0.15), gray=True)   # passerelle : moquette à chevrons
+    if jw: TX.joints(jw, 1.22, mask=TX.N(jw).math('SUBTRACT', 1.0, TX.outward_mask(jw, -0.28, 6.9)))   # panneaux intérieurs
+
 # ---------------------------------------------------------------- caméra : du tunnel jusqu'au seuil de l'avion
 EYE = 1.62
 AISLE = FC + E('AG_AISLE', 1.55)
@@ -267,6 +291,7 @@ if os.environ.get('AG_RAY'):
     raise SystemExit
 if os.environ.get('AG_PICK'):   # quels objets sont sous les pixels « u,v;u,v » de la vue _fin ?
     dg = bpy.context.evaluated_depsgraph_get(); loc = Vector((DX - 48, YC + 22, 12)); tgt = Vector((DX - 55, FC, 11))
+    if os.environ.get('AG_PICKT'): tt = float(os.environ['AG_PICKT']); loc = along(P, tt); tgt = along(T, tt)
     co.location = loc; co.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); bpy.context.view_layer.update()
     fr = co.data.view_frame(scene=sc)   # 0 haut-droite, 1 bas-droite, 2 bas-gauche, 3 haut-gauche
     for uv in os.environ['AG_PICK'].split(';'):
