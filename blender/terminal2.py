@@ -138,6 +138,18 @@ for gx, gy, label in GATES:
     x = mx + side * 0.01
     q = [(x, my - side * GW / 2, GZ + GH / 2), (x, my + side * GW / 2, GZ + GH / 2), (x, my + side * GW / 2, GZ - GH / 2), (x, my - side * GW / 2, GZ - GH / 2)]
     GQ.append(q)
+# façade pleine autour de chaque porte (comme un vrai module de porte) : la rotonde de la passerelle se raccorde
+# derrière un mur, on ne la voit plus à travers la baie au-dessus/à côté de la porte
+if not os.environ.get('AG_NOTEX'):
+    panel_m, panel_p = principled('façade porte', (0.72, 0.73, 0.75), 0.35, 0.5)
+    for side_x, sx in ((-17.2, -17.38), (11.6, 11.78)):
+        ys = sorted(gy for gx, gy, _ in GATES if gx == side_x)
+        runs = []
+        for gy in ys:
+            if runs and gy - 2.1 <= runs[-1][1]: runs[-1][1] = gy + 2.1
+            else: runs.append([gy - 2.1, gy + 2.1])
+        for y0, y1 in runs:
+            box('façade porte', (0.06, y1 - y0, 6.4), (sx, (y0 + y1) / 2, 3.2), panel_m)
 PJW = os.path.join(ASSETS, 'jetway.glb')
 if os.path.exists(PJW):
     JW = asset('passerelle', PJW)
