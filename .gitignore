@@ -4,3 +4,4 @@ raw/**/*
 !raw/README.md
 __pycache__/
 *.pyc
+__pycache__/

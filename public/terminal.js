@@ -20,9 +20,9 @@
   // les images sont regroupées par 4 (planche 2×2) : une image = { im: planche, c: case 0..3 }
   const seq = (name, n) => { if (cache[name]) return cache[name];
     const at = Array.from({ length: Math.ceil(n / 4) }, (_, a) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/a${String(a + 1).padStart(2, '0')}.webp`; return im; });
-    return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: name === 'bridge' ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
+    return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: name.startsWith('bridge') ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-  idle(() => { seq('bridge', NB); rows.forEach((r) => seq('gate' + r.dataset.k, NG)); });
+  idle(() => rows.forEach((r) => seq('gate' + r.dataset.k, NG)));   // la passerelle de chaque vol se charge pendant la marche vers sa porte
 
   rows.forEach((r) => {
     const rem = r.querySelector('.rem');
@@ -69,7 +69,7 @@
   const play = (sq, quads, ms) => new Promise((res) => {
     const t0 = performance.now();
     const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), x = k * (sq.n - 1), i = Math.min(sq.n - 1, Math.floor(x)), j = Math.min(sq.n - 1, i + 1), a = x - i;
-      draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], sq.name === 'bridge' ? 99 : x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
+      draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], sq.name.startsWith('bridge') ? 99 : x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -86,7 +86,7 @@
     delete ov.dataset.skip; ov.className = 'boarding on s1 fresh'; void ov.offsetWidth;   // fondu enchaîné depuis le hall
     ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
     document.documentElement.style.overflow = 'hidden';
-    const g = seq('gate' + r.dataset.k, NG), br = seq('bridge', NB);
+    const g = seq('gate' + r.dataset.k, NG), br = seq('bridge' + r.dataset.k, NB);
     await ready(g); const meta = await g.meta;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove('fresh')));
     await play(g, meta && meta.gate, 2600);   // on presse le pas puis on s'arrête à la porte
