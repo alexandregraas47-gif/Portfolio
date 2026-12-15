@@ -22,11 +22,11 @@
     const at = Array.from({ length: Math.ceil(n / 4) }, (_, a) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/a${String(a + 1).padStart(2, '0')}.webp`; return im; });
     return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: name.startsWith('bridge') ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-  idle(() => rows.forEach((r) => seq('gate' + r.dataset.k, NG)));   // la passerelle de chaque vol se charge pendant la marche vers sa porte
+  idle(() => rows.forEach((r) => { if (!r.dataset.mode) seq('gate' + r.dataset.k, NG); }));   // la passerelle de chaque vol se charge pendant la marche vers sa porte
 
   rows.forEach((r) => {
     const rem = r.querySelector('.rem');
-    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); seq('gate' + r.dataset.k, NG); });
+    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); if (r.dataset.mode) auLoad(); else seq('gate' + r.dataset.k, NG); });
     r.addEventListener('mouseleave', () => { rem.textContent = rem.dataset.base; rem.classList.remove('go'); });
     r.addEventListener('click', (e) => { e.preventDefault(); go(r); });
     r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(r); } });
@@ -78,6 +78,7 @@
   async function go(r) {
     const href = r.dataset.href;
     if (still()) { location.href = href; return; }
+    if (r.dataset.mode === 'photo') return goPhoto(r, href);
     ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
     ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
     ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
@@ -96,5 +97,41 @@
     ov.className = 'boarding on s3 s5'; await wait(550);
     location.href = href;
   }
-  addEventListener('pageshow', (e) => { if (e.persisted) { ov.className = 'boarding'; document.documentElement.style.overflow = ''; } });
+
+  // vol AG 007 : pas de porte 3D. Carte scannée → séquence 1 « Australia » (décollage filmé, Four Mile Beach en couches, koala)
+  // → séquence 2 « Wildlife Habitat » (photos de terrain) → page. Uniquement des photos et vidéos réelles.
+  const au = document.getElementById('autr');
+  let auDone = null;
+  function auLoad() {
+    if (auDone || !au) return auDone;
+    const port = innerHeight > innerWidth;
+    const ims = [];
+    au.querySelectorAll('[data-bg]').forEach((e) => { const u = port && e.dataset.bgv ? e.dataset.bgv : e.dataset.bg; const im = new Image(); im.src = u; ims.push(im); e.style.backgroundImage = `url("${u}")`; });
+    au.querySelectorAll('img[data-src]').forEach((e) => { e.src = e.dataset.src; ims.push(e); });
+    const v = au.querySelector('video'); v.src = v.dataset.src; v.preload = 'auto';
+    return (auDone = Promise.all(ims.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+  }
+  async function goPhoto(r, href) {
+    ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
+    ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
+    ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
+    ov.querySelectorAll('[data-k=time]').forEach((e) => (e.textContent = r.dataset.time));
+    delete ov.dataset.skip; ov.className = 'boarding on s1 fresh'; void ov.offsetWidth;
+    ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
+    document.documentElement.style.overflow = 'hidden'; gs.style.opacity = 0;
+    const ld = auLoad();
+    ov.className = 'boarding on s2'; await Promise.all([wait(1700), Promise.race([ld, wait(2500)])]);   // carte scannée
+    if (ov.dataset.skip) return;
+    const v = au.querySelector('video'), phs = [...au.querySelectorAll('.ph')];
+    try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {});
+    au.className = 'au-tr on'; void au.offsetWidth; au.classList.add('v1'); ov.className = 'boarding on s3';
+    await wait(2700); if (ov.dataset.skip) return;                                  // séquence 1 : le décollage
+    au.className = 'au-tr on v2'; await wait(1900); v.pause(); if (ov.dataset.skip) return;   // Four Mile Beach, en couches
+    au.className = 'au-tr on v3'; await wait(1700); if (ov.dataset.skip) return;   // le koala se dévoile
+    au.className = 'au-tr on v4'; phs.forEach((p, i) => setTimeout(() => p.classList.add('on'), 150 + i * 170));   // séquence 2 : Wildlife Habitat
+    await wait(2500); if (ov.dataset.skip) return;
+    au.className = 'au-tr on v4 v5'; ov.className = 'boarding on s3 s5'; await wait(550);
+    location.href = href;
+  }
+  addEventListener('pageshow', (e) => { if (e.persisted) { ov.className = 'boarding'; if (au) { au.className = 'au-tr'; au.querySelectorAll('.ph').forEach((p) => p.classList.remove('on')); } document.documentElement.style.overflow = ''; } });
 })();
