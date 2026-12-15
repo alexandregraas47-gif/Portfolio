@@ -64,16 +64,16 @@ def sky(tex, rot_deg=24.0, strength=1.0, sun_w=5.5):
 
 def interior(tex):
     TX.setup(tex)
-    # sol : grandes dalles de granit poli, vernis brillant → reflets
+    # sol : grandes dalles de calcaire beige adouci (esprit BER : pierre claire chaude, reflets doux)
     fl = M('Airport building02-0039')
     if fl:
-        TX.pbr(fl, 'marble_01', 4.0, tint=(0.95, 0.94, 0.92), rough_mul=0.3, normal=0.35, coat=0.6, gray=True)
-        fl.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.04
+        TX.pbr(fl, 'marble_01', 4.0, tint=(0.93, 0.84, 0.7), rough_mul=0.45, normal=0.3, coat=0.35, gray=True)
+        fl.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.1
     # sièges : cuir bleu nuit
     st = M('Airport building02-0031')
     if st: TX.pbr(st, 'brown_leather', 0.35, tint=(0.2, 0.3, 0.75), rough_mul=0.8, gray=True, coat=0.15)
     # piètements, accoudoirs : aluminium brossé
-    for n in ('Airport building02-0024', 'Airport building02-0044', 'Airport building02-0014'):
+    for n in ('Airport building02-0024', 'Airport building02-0014'):
         m = M(n)
         if not m: continue
         p = N(m).p
@@ -81,24 +81,38 @@ def interior(tex):
             p.inputs['Base Color'].default_value = (0.78, 0.79, 0.8, 1); p.inputs['Metallic'].default_value = 1.0
             p.inputs['Roughness'].default_value = 0.22
             p.inputs['Anisotropic'].default_value = 0.6
-    # piliers : inox satiné
-    for n in ('Airport building02-0009',):
+    # piliers : acier peint gris clair satiné (pas d'inox miroir)
+    for n in ('Airport building02-0009', 'Airport building02-0044'):   # 0044 = fûts des colonnes
         m = M(n)
         if m and N(m).p:
             p = N(m).p
             for l in list(p.inputs['Base Color'].links): m.node_tree.links.remove(l)
-            p.inputs['Base Color'].default_value = (0.8, 0.8, 0.8, 1); p.inputs['Metallic'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.16
+            for k in ('Metallic', 'Roughness', 'Specular IOR Level'):
+                for l in list(p.inputs[k].links): m.node_tree.links.remove(l)
+            p.inputs['Base Color'].default_value = (0.52, 0.53, 0.54, 1); p.inputs['Metallic'].default_value = 0.0; p.inputs['Roughness'].default_value = 0.35
+            TX.grain(m, scale=0.003, strength=0.04, rough=(0.3, 0.4))
     # murs et cloisons : enduit fin, plafond : grain
-    for n in ('Airport building02-0023', 'Airport building02-0019', 'Airport building02-0018'):
+    for n in ('Airport building02-0019', 'Airport building02-0018'):
         m = M(n)
-        if m: TX.pbr(m, 'grey_plaster_02', 2.0, tint=(1.55, 1.55, 1.52), rough_mul=1.0, normal=0.5, gray=True)
-    for n in ('Airport building02-0021', 'Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026', 'Airport building02-0008', 'Airport building02-0027', 'Airport building02-0003'):
+        if m: TX.pbr(m, 'grey_plaster_02', 2.0, tint=(1.55, 1.52, 1.45), rough_mul=1.0, normal=0.5, gray=True)
+    # noyer (placage vernis satiné) : mur du grand tableau et modules plein autour des portes d'embarquement
+    for n in ('Airport building02-0021', 'façade porte'):
+        m = M(n)
+        if m: TX.pbr(m, 'european_walnut_veneer_04', 1.2, tint=(0.5, 0.4, 0.33), rough_mul=0.8, normal=0.4, coat=0.25)
+    for n in ('Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026', 'Airport building02-0008', 'Airport building02-0027', 'Airport building02-0003'):
         m = M(n)
         if m:
             TX.grain(m, scale=0.003, strength=0.05, rough=(0.3, 0.45))
             p = N(m).p
             if p and n in ('Airport building02-0007', 'Airport building02-0001', 'Airport building02-0026'):
                 p.inputs['Metallic'].default_value = 0.6     # montants de baie : alu laqué
+    # plafond clair (blanc chaud), comme les grands halls BER
+    for c in (M('Airport building02-0023'), M('Airport building02-0027')):
+      if c and N(c).p:
+        p = N(c).p
+        for l in list(p.inputs['Base Color'].links): c.node_tree.links.remove(l)
+        p.inputs['Base Color'].default_value = (0.82, 0.8, 0.76, 1); p.inputs['Metallic'].default_value = 0.0
+        TX.grain(c, scale=0.003, strength=0.03, rough=(0.55, 0.7))
     # portes d'embarquement : verre dépoli (on ne voit pas à travers, comme les vraies portes de passerelle)
     dm = M('Airport building02-0025')
     if dm and N(dm).p:

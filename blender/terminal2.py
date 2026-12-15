@@ -127,7 +127,7 @@ for gx, gy, label in GATES:
     if label:                                  # panneau de porte ajouté, comme ceux d'origine
         frame_m, _ = principled('encadrement porte', (0.82, 0.83, 0.84), 0.4, 0.2)
         for dy in (-1.0, 1.0): box('montant porte', (0.3, 0.18, 2.6), (gx + side * 0.15, gy + dy, 1.3), frame_m)
-        box('linteau porte', (0.3, 2.2, 0.55), (gx + side * 0.15, gy, 2.6), frame_m)
+        box('linteau porte', (0.42, 2.6, 0.75), (gx + side * 0.15, gy, 2.65), frame_m)   # assez large pour masquer les supports du modèle
         box('porte vitrée', (0.04, 1.8, 2.3), (gx + side * 0.05, gy, 1.15), bpy.data.materials.get('Airport building02-0025') or frame_m)
         box('panneau ' + label, (0.36, 1.46, 0.3), (gx + side * 0.2, gy, 2.2), signbg)
         t = text(label, J('Inter-SemiBold.otf'), 0.2, (gx + side * 0.39, gy, 2.13), emission('n° porte', (1, 1, 1), 2.0), extrude=0.002, align='CENTER')
@@ -177,7 +177,7 @@ else:   # rendu réaliste : vrai ciel + soleil, matières PBR, tarmac marqué (v
     HL.tarmac(tarmac, concrete, [(-17.2 if x < 0 else 11.6, y, x + (HALF[n] if x < 0 else -HALF[n])) for n, (x, y, _) in zip(('777', 'a350', '787'), sp)])
 for x in (-12, -3, 6):
     for y in (-20, -11, -2, 6):
-        area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, CEIL_W, (1.0, 0.96, 0.9), size_y=3.0)
+        area('plafonnier', (x, y, 5.2), (x, y, 0), 3.0, CEIL_W, (1.0, 0.89, 0.76), size_y=3.0)
 
 # ---------------------------------------------------------------- caméra : allée de gauche → face à l'écran
 START, START_T = (-8.5, -24.0, 1.7), (-6.0, 0.0, 2.2)

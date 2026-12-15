@@ -5,7 +5,9 @@ IDS = ['american_walnut_veneer', 'wool_boucle', 'poly_wool_herringbone', 'leathe
        'box_profile_metal_sheet', 'brushed_concrete', 'fabric_pattern_07',
        # hall et tarmac
        'granite_tile', 'marble_01', 'large_grey_tiles', 'clean_asphalt', 'asphalt_floor', 'concrete_floor_02', 'concrete_tiles',
-       'grey_plaster_02', 'metal_plate', 'brown_leather']
+       'grey_plaster_02', 'metal_plate', 'brown_leather',
+       # style BER : noyer européen (murs, encadrements de portes)
+       'european_walnut_veneer_04']
 HDRI = ['kloofendal_48d_partly_cloudy_puresky']
 UA = {'User-Agent': 'Mozilla/5.0 (render-pipeline)'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA))
