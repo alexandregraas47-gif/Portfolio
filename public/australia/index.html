@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia · Alexandre Graas</title>
+<meta name="description" content="Australia, beyond the classroom: an international volunteering experience at Wildlife Habitat, Port Douglas (Queensland), April to June 2026. Portfolio of Alexandre Graas.">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root{--night:#03110c;--forest:#082219;--forest2:#0d3326;--emerald:#1d8c66;--em2:#46d39f;--ocean:#0d5b86;--ocean2:#57b8e6;--sand:#eadcc0;--white:#f7f4ec;--mutew:#b9c4bc;--sun:#e7b75c;--sun2:#f6d796;--r:22px;--max:1180px}
+html{background:var(--night)}
+body{background:var(--night);color:var(--white)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.kick{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sun)}
+.kick b{color:var(--em2);font-weight:600}
+h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.04em;line-height:.95;font-weight:800}
+h2{font-size:clamp(2.4rem,7vw,5.6rem);margin:18px 0 22px}
+h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h3{font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.02em;line-height:1.1}
+p{margin:0 0 14px;color:#d9e1dc}
+.lead{font-size:clamp(1.08rem,1.8vw,1.32rem);line-height:1.55;max-width:58ch}
+.muted{color:var(--mutew)}
+.note{font-size:13px;color:#93a79d;max-width:70ch}
+section{position:relative}
+.pad{padding:clamp(90px,14vh,170px) 0}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff2e;border-radius:999px;padding:7px 13px;font:500 13px var(--sans);color:#e8efe9;background:#ffffff0a;backdrop-filter:blur(8px)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--em2);display:inline-block}
+.chip.real i{background:var(--sun)}
+figure{margin:0}
+figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.04em;color:#a9b8b0;margin-top:10px}
+.zoomable{cursor:zoom-in}
+
+/* langue */
+.lang{position:fixed;right:clamp(20px,4vw,48px);top:62px;z-index:85;display:flex;border:1px solid #ffffff30;border-radius:999px;overflow:hidden;background:#03110cb3;backdrop-filter:blur(10px)}
+.lang button{border:0;background:none;color:#b9c4bc;padding:7px 12px;font:600 12px var(--sans);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--white);color:var(--night)}
+
+/* ---------- 1. hero ---------- */
+.hero{height:320vh}
+.hero .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.hero .lay{position:absolute;inset:0;will-change:transform}
+.hero .lay img,.hero .lay picture{width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#03110c99 0%,#03110c1a 35%,#03110c33 60%,#03110cf2 100%)}
+.hero .koala{position:absolute;inset:0;clip-path:circle(0% at 72% 52%);will-change:clip-path}
+.hero .koala img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .koala .kshade{position:absolute;inset:0;background:linear-gradient(90deg,#03110ce6 0%,#03110c55 45%,#03110c00 75%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:clamp(60px,12vh,120px);will-change:transform,opacity}
+.hero h1{font-size:clamp(2.4rem,12.4vw,10.5rem);line-height:.86}
+.hero h1 em{display:block;font-size:.5em;color:var(--sun2);margin-top:.18em}
+.hero .sub{max-width:52ch;margin:24px 0 22px;font-size:clamp(1rem,1.6vw,1.2rem);color:#e4ebe6}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero .t2{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;will-change:opacity,transform}
+.hero .t2 .big{font:800 clamp(2.2rem,6vw,5rem)/.95 var(--disp);letter-spacing:-.04em;max-width:11ch}
+.hero .t2 .big em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--em2)}
+.hero .loc{position:absolute;right:clamp(20px,4vw,48px);bottom:28px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d5e0d9;opacity:.85}
+.hero .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(#fff0,#fff);animation:hint 2.2s var(--ease) infinite}
+@keyframes hint{0%{transform:translate(-50%,-12px);opacity:0}40%{opacity:1}100%{transform:translate(-50%,12px);opacity:0}}
+
+/* ---------- 2. different ---------- */
+.diff{background:linear-gradient(180deg,var(--night),var(--forest) 60%,var(--night))}
+.diff .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
+.diff .photo{position:relative;border-radius:var(--r);overflow:hidden;clip-path:inset(18% 12% 18% 12% round 22px);will-change:clip-path}
+.diff .photo img{width:100%;aspect-ratio:3/4;object-fit:cover;transform:scale(1.15);will-change:transform}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:34px 0 26px;max-width:620px}
+.swap div{border:1px solid #ffffff22;border-radius:18px;padding:16px 18px;background:#ffffff08}
+.swap small{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sun);margin-bottom:6px}
+.swap b{font:700 1.05rem/1.25 var(--sans);color:var(--white)}
+.swap .arr{font:400 2rem var(--serif);color:var(--em2)}
+.words .w{opacity:.2;transition:opacity .3s linear}.words .w.on{opacity:1}
+@media(max-width:860px){.diff .grid{grid-template-columns:1fr}.swap{grid-template-columns:1fr;gap:8px}.swap .arr{transform:rotate(90deg);justify-self:center}}
+
+/* ---------- 3. habitats ---------- */
+.hab{background:var(--night)}
+.hab .head{padding:clamp(90px,14vh,150px) 0 40px}
+.track-wrap{position:relative}
+.track{display:flex;flex-direction:column}
+.hp{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(80px,12vh,120px) clamp(20px,5vw,80px);overflow:hidden;isolation:isolate}
+.hp .num{font:800 clamp(5rem,14vw,12rem)/.8 var(--disp);letter-spacing:-.06em;opacity:.14;position:absolute;right:4%;top:6%;z-index:-1}
+.hp h3{font-size:clamp(2.6rem,6vw,5rem);margin:12px 0 10px}
+.hp .tag{font:400 clamp(1.4rem,2.6vw,2.1rem)/1.15 var(--serif);font-style:italic;margin-bottom:18px}
+.hp .meet{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hp .meet span{border-radius:999px;padding:6px 12px;font:500 13px var(--sans);background:#ffffff14;border:1px solid #ffffff26}
+.hp figure{position:relative;justify-self:center;width:min(100%,460px)}
+.hp figure img{border-radius:20px;box-shadow:0 40px 90px -30px #000c;width:100%;object-fit:cover}
+.hp .motif{position:absolute;inset:0;z-index:-2;pointer-events:none}
+/* zones humides : ondes concentriques */
+.h-wet{background:radial-gradient(120% 90% at 80% 20%,#0f6d8f 0%,#0a3e56 45%,#04202d 100%)}
+.h-wet .tag{color:#9ee3ff}
+.h-wet .motif i{position:absolute;left:68%;top:58%;width:30vmin;height:30vmin;margin:-15vmin;border:1px solid #9ee3ff55;border-radius:50%;animation:ripple 6s linear infinite}
+.h-wet .motif i:nth-child(2){animation-delay:-2s}.h-wet .motif i:nth-child(3){animation-delay:-4s}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(3.4);opacity:0}}
+/* forêt tropicale : canopée en couches */
+.h-rain{background:linear-gradient(180deg,#0c3b22 0%,#062615 60%,#031a0e 100%)}
+.h-rain .tag{color:#8fe0a6}
+.h-rain .motif svg{position:absolute;width:120%;left:-10%;opacity:.55}
+.h-rain .motif svg:nth-child(1){top:-8%;animation:sway 9s ease-in-out infinite alternate}
+.h-rain .motif svg:nth-child(2){bottom:-14%;transform:scaleY(-1);opacity:.35;animation:sway 12s ease-in-out infinite alternate-reverse}
+@keyframes sway{to{translate:3% 1.5%}}
+/* savane : herbes dorées et soleil */
+.h-sav{background:linear-gradient(180deg,#3b2a0c 0%,#7a5418 55%,#b8862e 100%)}
+.h-sav .tag{color:#ffe3a3}
+.h-sav .motif .sun{position:absolute;left:12%;top:14%;width:26vmin;height:26vmin;border-radius:50%;background:radial-gradient(circle,#ffe7a8 0%,#f3b84d 45%,#f3b84d00 70%);filter:blur(2px)}
+.h-sav .motif svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%}
+/* nocturne : nuit étoilée */
+.h-noc{background:radial-gradient(90% 80% at 30% 30%,#1a1f5c 0%,#0a0c2c 55%,#04050f 100%)}
+.h-noc .tag{color:#b5b9ff}
+.h-noc .motif b{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.h-noc .motif .moon{position:absolute;right:10%;top:12%;width:14vmin;height:14vmin;border-radius:50%;box-shadow:-2.2vmin 1.2vmin 0 0 #e9e6ff;transform:rotate(-20deg)}
+/* forêt claire : eucalyptus et oiseaux */
+.h-wood{background:linear-gradient(160deg,#5d7564 0%,#3d5546 50%,#22352b 100%)}
+.h-wood .tag{color:#e3efd8}
+.h-wood .motif svg.leaf{position:absolute;opacity:.4}
+.h-wood .motif .birds{position:absolute;left:10%;top:16%;width:40%;animation:fly 14s linear infinite}
+@keyframes fly{from{transform:translate(-10%,0)}to{transform:translate(120%,-30%)}}
+.h-wood .wood-art{justify-self:center;width:min(100%,440px);aspect-ratio:4/5;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(180deg,#c9d8c0,#7d9a82);box-shadow:0 40px 90px -30px #000c}
+@media(min-width:980px){
+  .track-wrap{height:var(--th,500vh)}
+  .track-wrap .pinh{position:sticky;top:0;height:100vh;overflow:hidden}
+  .track{flex-direction:row;height:100vh;will-change:transform}
+  .hp{flex:0 0 100vw;height:100vh;min-height:0}
+}
+@media(max-width:979px){.hp{grid-template-columns:1fr}.hp figure,.h-wood .wood-art{width:min(100%,380px)}}
+.hab .src{padding:26px 0 0}
+
+/* ---------- 4. behind the scenes ---------- */
+.behind{background:linear-gradient(180deg,var(--night),#06180f)}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.badge-role{border:1px solid #46d39f55;background:linear-gradient(135deg,#46d39f14,#0d5b8614);border-radius:var(--r);padding:26px 28px;margin:10px 0 30px}
+.badge-role small{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--em2)}
+.badge-role b{display:block;font:800 clamp(1.4rem,2.6vw,2rem)/1.1 var(--disp);letter-spacing:-.03em;margin:8px 0 4px}
+.badge-role span{font:400 1.2rem var(--serif);font-style:italic;color:var(--sun2)}
+.missions{list-style:none;margin:0;padding:0;counter-reset:m}
+.missions li{counter-increment:m;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;padding:16px 0;border-top:1px solid #ffffff18;font:600 clamp(1.05rem,1.7vw,1.3rem)/1.3 var(--sans);opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.missions li:before{content:counter(m,decimal-leading-zero);font:500 13px var(--sans);color:var(--sun);letter-spacing:.1em}
+.missions li.on{opacity:1;transform:none}
+.missions li small{display:block;font:400 14px/1.5 var(--sans);color:#a9b8b0;margin-top:4px}
+.mosaic{columns:2;column-gap:12px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:16px;margin:0 0 12px;break-inside:avoid}
+.mosaic img{width:100%;height:auto;display:block;transition:transform 1.2s var(--ease)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:10px;bottom:8px;margin:0;color:#fff;text-shadow:0 1px 8px #000;font-size:11px}
+.prog-list{margin-top:46px;border:1px dashed #ffffff30;border-radius:var(--r);padding:24px 26px}
+.prog-list h3{font-size:1.15rem;font-family:var(--sans);letter-spacing:0;font-weight:700}
+.prog-list ul{columns:2;column-gap:30px;margin:14px 0 6px;padding-left:18px;color:#cdd8d1}
+.prog-list li{margin:0 0 8px;break-inside:avoid}
+@media(max-width:860px){.role{grid-template-columns:1fr}.prog-list ul{columns:1}}
+
+/* ---------- 5. a day ---------- */
+.day{height:560vh;background:#020c08}
+.day .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.day .pics{position:relative;overflow:hidden}
+.day .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s var(--ease),transform 6s linear}
+.day .pics img.on{opacity:1;transform:scale(1)}
+.day .pics:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020c0800 60%,#020c08 100%)}
+.day .side{display:flex;flex-direction:column;justify-content:center;padding:clamp(70px,10vh,100px) clamp(20px,4vw,60px)}
+.day .clock{font:800 clamp(3.6rem,9vw,7.5rem)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--sun2)}
+.day .steps{list-style:none;margin:26px 0 0;padding:0 0 0 22px;position:relative}
+.day .steps:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#ffffff1c}
+.day .steps .bar{position:absolute;left:5px;top:6px;width:2px;background:linear-gradient(var(--em2),var(--sun));height:0}
+.day .steps li{position:relative;padding:9px 0 9px 14px;cursor:pointer;opacity:.38;transition:opacity .4s}
+.day .steps li:before{content:"";position:absolute;left:-22px;top:16px;width:12px;height:12px;border-radius:50%;background:#03110c;border:2px solid #ffffff40;transition:.4s}
+.day .steps li.on{opacity:1}.day .steps li.on:before{background:var(--em2);border-color:var(--em2);box-shadow:0 0 0 6px #46d39f2a}
+.day .steps b{display:block;font:700 1.05rem var(--sans)}
+.day .steps span{display:block;font:400 14px/1.45 var(--sans);color:#b9c7bf;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.day .steps li.on span{max-height:120px}
+@media(max-width:860px){.day .pin{grid-template-columns:1fr;grid-template-rows:42vh 1fr}.day .pics:after{background:linear-gradient(180deg,#020c0800 60%,#020c08 100%)}.day .side{justify-content:flex-start;padding-top:18px}.day .clock{font-size:3rem}.day .steps{margin-top:10px}.day .steps li{padding:6px 0 6px 12px}}
+
+/* ---------- 6. wildlife ---------- */
+.wild{background:linear-gradient(180deg,#020c08,var(--forest2) 50%,#020c08)}
+.reel-wrap{position:relative}
+.reel{display:flex;gap:clamp(12px,1.6vw,22px);align-items:center;overflow-x:auto;padding:10px clamp(20px,5vw,80px) 30px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 auto;scroll-snap-align:center;position:relative}
+.reel img{height:min(62vh,560px);width:auto;border-radius:18px;object-fit:cover;box-shadow:0 30px 70px -30px #000}
+.reel figure.h img{height:min(44vh,400px)}
+.reel figcaption{display:flex;justify-content:space-between;gap:12px}
+.reel figcaption b{color:var(--white);font-weight:600}
+@media(min-width:980px){
+  .reel-wrap{height:var(--rh,400vh)}
+  .reel-wrap .pinh{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .reel{overflow:visible;will-change:transform;scroll-snap-type:none}
+}
+@media(max-width:600px){.reel img{height:56vh}.reel figure.h img{height:32vh}}
+
+/* ---------- 7. beyond ---------- */
+.beyond{background:var(--night)}
+.route{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(20px,4vw,60px);align-items:center}
+.mapbox{position:relative}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .land{fill:#123a2b;stroke:#2f6b52;stroke-width:.6}
+.mapbox .leg{fill:none;stroke:var(--sun2);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 6px #e7b75c88)}
+.mapbox .pt circle{fill:var(--white)}
+.mapbox .pt text{fill:#e8efe9;font:600 13px var(--sans);letter-spacing:.08em}
+.mapbox .pt .ring{fill:none;stroke:var(--em2);stroke-width:1.5;animation:ring 2.4s var(--ease) infinite}
+@keyframes ring{from{r:4;opacity:1}to{r:18;opacity:0}}
+.codes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.codes b{font:800 1.5rem var(--disp);letter-spacing:-.02em}
+.codes i{font-style:normal;color:var(--sun)}
+.takeoff{border-radius:20px;overflow:hidden;width:min(100%,300px);aspect-ratio:9/16;background:#000;box-shadow:0 30px 70px -30px #000}
+.takeoff video{width:100%;height:100%;object-fit:cover;display:block}
+.aus{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(60px,10vh,120px)}
+.aus .places{list-style:none;margin:0;padding:0}
+.aus .places li{border-top:1px solid #ffffff18}
+.aus .places button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:13px 0;font:600 1.05rem var(--sans);transition:color .3s,padding .4s var(--ease)}
+.aus .places button:hover,.aus .places button:focus-visible{color:var(--sun2);padding-left:8px}
+.aus .places small{font:500 12px var(--sans);color:#93a79d;letter-spacing:.1em;text-transform:uppercase}
+.mapbox .apt{cursor:pointer}
+.mapbox .apt circle{fill:var(--sun2);stroke:#03110c;stroke-width:2;transition:r .3s}
+.mapbox .apt:hover circle{r:9}
+.mapbox .apt text{fill:#e8efe9;font:600 15px var(--sans)}
+/* scènes plein cadre */
+.scene{position:relative;height:150vh}
+.scene .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.scene .pin img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.scene .cap{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(40px,9vh,90px);max-width:560px;text-shadow:0 2px 30px #0009}
+.scene .cap h3{font-size:clamp(2.6rem,7vw,6rem);margin:10px 0 12px}
+.scene .pin:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03110c00 50%,#03110cd9 100%);pointer-events:none}
+.scene .cap{z-index:2}
+.duo{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,18px);align-items:end}
+.duo figure img{border-radius:18px;width:100%;object-fit:cover}
+.reef{padding:clamp(80px,12vh,140px) 0}
+.reef .duo .a{grid-column:1/9}.reef .duo .b{grid-column:9/13}
+.falls{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(80px,12vh,140px) 0}
+.falls figure img{border-radius:22px;max-height:88vh;width:auto;margin:auto}
+.forest{padding:0 0 clamp(80px,12vh,140px)}
+.forest .duo .a{grid-column:1/8}.forest .duo .b{grid-column:8/13}.forest .duo .c{grid-column:1/6}.forest .duo .d{grid-column:6/13}
+.cities{padding:clamp(80px,12vh,140px) 0;background:linear-gradient(180deg,var(--night),#061a2a 50%,var(--night))}
+.city{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,18px);margin-top:clamp(50px,8vh,90px);align-items:center}
+.city .t{grid-column:1/5}.city .p1{grid-column:5/13}.city.r .t{grid-column:9/13;grid-row:1}.city.r .p1{grid-column:1/9;grid-row:1}
+.city img{border-radius:18px;width:100%;object-fit:cover}
+.city .t .n{font:800 clamp(2.4rem,5vw,4rem)/.9 var(--disp);letter-spacing:-.04em}
+.city .p2{grid-column:9/13;margin-top:-18%}
+@media(max-width:860px){.route,.aus,.falls{grid-template-columns:1fr}.takeoff{margin:auto}.reef .duo .a,.reef .duo .b,.forest .duo>*{grid-column:1/13}.city .t,.city .p1,.city.r .t,.city.r .p1,.city .p2{grid-column:1/13;grid-row:auto;margin:0}.falls figure img{max-height:70vh}}
+
+/* ---------- 8. brought back ---------- */
+.back{background:linear-gradient(180deg,var(--night),var(--forest) 50%,#020c08)}
+.skills{display:flex;flex-wrap:wrap;gap:6px 18px;margin:30px 0 40px}
+.skills span{font:800 clamp(1.6rem,4.4vw,3.6rem)/1.05 var(--disp);letter-spacing:-.04em;opacity:.16;transition:opacity .8s var(--ease),color .8s}
+.skills span.on{opacity:1}
+.skills span:nth-child(3n+2).on{color:var(--em2)}.skills span:nth-child(3n).on{color:var(--sun2)}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 50px}
+.mk div{border:1px solid #ffffff1e;border-radius:18px;padding:20px;background:#ffffff07}
+.mk b{display:block;font:700 1.05rem var(--sans);margin-bottom:6px;color:var(--white)}
+.mk p{font-size:15px;margin:0;color:#b9c7bf}
+.close{text-align:center;padding:clamp(70px,12vh,140px) 0}
+.close q{display:block;font:400 clamp(2rem,5.4vw,4.4rem)/1.08 var(--serif);font-style:italic;quotes:none;max-width:18ch;margin:0 auto}
+.close q b{font-weight:400;color:var(--sun2)}
+.foot{border-top:1px solid #ffffff18;padding:30px 0 60px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.foot a.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff33;border-radius:999px;padding:12px 18px;text-decoration:none;font:600 14px var(--sans)}
+.foot a.btn:hover{background:var(--white);color:var(--night)}
+@media(max-width:860px){.mk{grid-template-columns:1fr}}
+
+/* agrandissement */
+.lb{position:fixed;inset:0;z-index:120;background:#010805f2;display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 16px 24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;object-fit:contain}
+.lb p{margin:14px 0 0;font:500 14px var(--sans);color:#cfd8d2;text-align:center}
+.lb button{position:absolute;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:999px;width:46px;height:46px;font:400 22px var(--sans);cursor:pointer}
+.lb .x{top:14px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+
+/* apparitions génériques */
+.rise{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rise.on{opacity:1;transform:none}
+body.still .rise,body.still .missions li{opacity:1;transform:none;transition:none}
+body.still .words .w{opacity:1}
+body.still .skills span{opacity:1}
+</style>
+</head>
+<body data-root="../">
+<div class="lang" role="group" aria-label="Language / Langue"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>
+
+<main>
+<!-- 1. INTO THE WILD -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="pin">
+    <div class="lay" id="beach"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/four-mile-reflets-v.webp"><img src="img/four-mile-reflets.webp" alt="" data-i-alt="altBeach" fetchpriority="high"></picture></div>
+    <div class="shade"></div>
+    <div class="txt wrap" id="htxt">
+      <p class="kick"><b>01</b> · <span data-i="k1">Into the wild</span></p>
+      <h1 id="h1"><span data-i="h1a">Australia.</span><em data-i="h1b">Beyond the classroom.</em></h1>
+      <p class="sub" data-i="sub">An international volunteering experience at Wildlife Habitat, exploring conservation, animal care and visitor experience in Tropical North Queensland.</p>
+      <div class="chips"><span class="chip real"><i></i><span data-i="c1">Real experience</span></span><span class="chip"><i></i><span data-i="c2">April – June 2026</span></span><span class="chip"><i></i>Port Douglas · Queensland</span></div>
+    </div>
+    <div class="koala" id="koala"><img src="img/koala-branche.webp" alt="" data-i-alt="altKoala"><div class="kshade"></div></div>
+    <div class="t2 wrap" id="ht2"><p class="kick" data-i="k1b">Wildlife Habitat · Port Douglas</p><p class="big" data-i="t2">More than <em>100 Australian species.</em> One volunteer.</p></div>
+    <span class="loc" data-i="loc">Four Mile Beach, Port Douglas</span>
+    <span class="hint" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- 2. A DIFFERENT KIND OF EXPERIENCE -->
+<section class="diff pad" aria-labelledby="h2d">
+  <div class="wrap grid">
+    <div>
+      <p class="kick"><b>02</b> · <span data-i="k2">A different kind of experience</span></p>
+      <h2 id="h2d" data-i="h2">No brief. <em>No slides.</em> Real animals.</h2>
+      <p class="lead words" data-i="p2">Most of this portfolio is built on fictional brands. This chapter is not. From April to June 2026 I volunteered at Wildlife Habitat, a wildlife park in Port Douglas, through the organisation Plan My Gap Year — far from lecture halls, in a team working in English, where the day is set by the animals' needs rather than by a syllabus.</p>
+      <div class="swap" aria-hidden="false">
+        <div><small data-i="sw1k">Usually</small><b data-i="sw1">Business school in Berlin · brand strategy, case studies</b></div>
+        <span class="arr">→</span>
+        <div><small data-i="sw2k">For three months</small><b data-i="sw2">Wildlife park in Port Douglas · animal care, visitors</b></div>
+      </div>
+      <p class="note" data-i="sup">I was a volunteer working under the supervision of the park's staff — not a vet or a qualified keeper.</p>
+    </div>
+    <figure class="photo" id="diffph"><img class="zoomable" src="img/alex-biberon.webp" alt="" data-i-alt="altFeed" data-cap="capFeed" loading="lazy" width="1536" height="2048"></figure>
+  </div>
+</section>
+
+<!-- 3. EXPLORE WILDLIFE HABITAT -->
+<section class="hab" id="habitats" aria-labelledby="h3h">
+  <div class="wrap head">
+    <p class="kick"><b>03</b> · <span data-i="k3">Explore Wildlife Habitat</span></p>
+    <h2 id="h3h" data-i="h3">Five worlds <em>in one park.</em></h2>
+    <p class="lead" data-i="p3">Wildlife Habitat recreates the ecosystems of Tropical North Queensland, so visitors can see Australian species in settings close to their natural ones. The programme guide counts more than 100 species across five habitats.</p>
+  </div>
+  <div class="track-wrap" id="habw"><div class="pinh"><div class="track" id="habt">
+    <article class="hp h-wet">
+      <div class="motif" aria-hidden="true"><i></i><i></i><i></i></div><span class="num" aria-hidden="true">01</span>
+      <div><p class="kick" data-i="hk">Habitat</p><h3>Wetlands</h3><p class="tag" data-i="wetT">Where the water slows down.</p><p data-i="wetD">Billabongs, reeds and water birds. The Billabong habitat sits beneath the Stork Tower, which brings visitors eye to eye with the black-necked stork.</p><div class="meet"><span data-i="wetS1">Black-necked stork</span><span data-i="wetS2">Water birds</span></div></div>
+      <figure><img class="zoomable" src="img/habitat-eau.webp" alt="" data-i-alt="altWater" data-cap="capPark" loading="lazy" width="1500" height="844"><figcaption data-i="capPark">Inside the park · my photo</figcaption></figure>
+    </article>
+    <article class="hp h-rain">
+      <div class="motif" aria-hidden="true">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none"><path fill="#1f6b3a" d="M0 0h1200v90c-40 30-80 10-120 40s-70 60-130 30-60-70-120-40-80 80-150 50-60-60-120-50-70 70-140 60S330 90 260 120s-90 60-150 30S40 80 0 110z"/><path fill="#2c8a4b" d="M0 0h1200v40c-50 20-90 0-140 30s-60 40-120 20-70-50-130-20-90 40-150 20-70-40-130-20-80 50-150 30S240 40 170 70 60 70 0 50z"/></svg>
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none"><path fill="#1f6b3a" d="M0 0h1200v90c-40 30-80 10-120 40s-70 60-130 30-60-70-120-40-80 80-150 50-60-60-120-50-70 70-140 60S330 90 260 120s-90 60-150 30S40 80 0 110z"/></svg>
+      </div><span class="num" aria-hidden="true">02</span>
+      <div><p class="kick" data-i="hk">Habitat</p><h3>Rainforest</h3><p class="tag" data-i="rainT">From the forest floor to the canopy.</p><p data-i="rainD">A walk through the layers of a tropical forest, home to the park's southern cassowaries — the large flightless birds of Queensland's rainforests.</p><div class="meet"><span data-i="rainS1">Southern cassowary</span></div></div>
+      <figure><img class="zoomable" src="img/casoar.webp" alt="" data-i-alt="altCass" data-cap="capCass" loading="lazy" width="1238" height="2200" style="max-height:72vh"><figcaption data-i="capCass">Southern cassowary · my photo</figcaption></figure>
+    </article>
+    <article class="hp h-sav">
+      <div class="motif" aria-hidden="true"><span class="sun"></span>
+        <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#5a3c0e" d="M0 300V170q20-60 30 0 10-80 25 0 12-50 22 0 14-90 28 0 10-60 22 0 16-70 30 0 12-50 24 0 20-100 34 0 10-60 22 0 18-80 30 0 12-40 24 0 20-90 34 0 10-60 22 0 14-70 28 0 16-50 26 0 22-100 36 0 10-60 22 0 16-80 30 0 14-40 26 0 20-90 34 0 10-60 22 0 18-70 30 0 12-50 24 0 20-100 34 0 10-60 22 0 14-80 28 0 16-40 26 0 22-90 36 0 10-60 22 0 16-70 30 0 14-50 26 0 20-100 34 0 10-60 22 0 18-80 30 0 12-40 24 0 20-90 34 0 10-60 22 0 14-70 28 0 16-50 26 0 22-100 36 0 10-60 22 0 16-80 30 0V300z"/></svg></div><span class="num" aria-hidden="true">03</span>
+      <div><p class="kick" data-i="hk">Habitat</p><h3>Savannah</h3><p class="tag" data-i="savT">Open country, under the sun.</p><p data-i="savD">The open grassland of the park, where visitors can hand-feed kangaroos and wallabies, alongside emus and the Lumholtz's tree-kangaroo.</p><div class="meet"><span data-i="savS1">Kangaroos</span><span data-i="savS2">Wallabies</span><span data-i="savS3">Emus</span><span data-i="savS4">Lumholtz's tree-kangaroo</span></div></div>
+      <figure><img class="zoomable" src="img/wallaby-nourri.webp" alt="" data-i-alt="altWal" data-cap="capWal" loading="lazy" width="844" height="1500" style="max-height:72vh"><figcaption data-i="capWal">Wallaby at feeding time · my photo</figcaption></figure>
+    </article>
+    <article class="hp h-noc">
+      <div class="motif" aria-hidden="true" id="stars"><span class="moon"></span></div><span class="num" aria-hidden="true">04</span>
+      <div><p class="kick" data-i="hk">Habitat</p><h3>Nocturnal</h3><p class="tag" data-i="nocT">Night, in the middle of the day.</p><p data-i="nocD">Opened in 2019, the nocturnal habitat reverses day and night to show elusive animals that are rarely seen in the wild, such as striped possums, bettongs and mahogany gliders.</p><div class="meet"><span data-i="nocS1">Striped possum</span><span data-i="nocS2">Bettongs</span><span data-i="nocS3">Mahogany glider</span></div></div>
+      <figure><img class="zoomable" src="img/nocturne-habitat.webp" alt="" data-i-alt="altNoc" data-cap="capNoc" loading="lazy" width="844" height="1500" style="max-height:72vh"><figcaption data-i="capNoc">The low light of the nocturnal house · my photo</figcaption></figure>
+    </article>
+    <article class="hp h-wood">
+      <div class="motif" aria-hidden="true">
+        <svg class="birds" viewBox="0 0 300 80"><g fill="none" stroke="#e3efd8" stroke-width="2.4" stroke-linecap="round"><path d="M10 40q12-14 24 0q12-14 24 0"/><path d="M80 20q9-10 18 0q9-10 18 0"/><path d="M140 50q10-12 20 0q10-12 20 0"/><path d="M210 26q8-9 16 0q8-9 16 0"/></g></svg>
+        <svg class="leaf" style="right:6%;top:8%;width:24vmin" viewBox="0 0 100 220"><path fill="#a9c49a" d="M50 0C80 50 90 140 52 220 14 150 20 60 50 0z"/><path stroke="#5d7564" stroke-width="2" d="M50 10v200"/></svg>
+        <svg class="leaf" style="left:4%;bottom:6%;width:18vmin;transform:rotate(-30deg)" viewBox="0 0 100 220"><path fill="#c9dbbc" d="M50 0C80 50 90 140 52 220 14 150 20 60 50 0z"/></svg>
+      </div><span class="num" aria-hidden="true">05</span>
+      <div><p class="kick" data-i="hk">Habitat</p><h3>Woodlands</h3><p class="tag" data-i="woodT">Eucalyptus and birdsong.</p><p data-i="woodD">Dry open forest of gum trees, known for its many native birds — the most typically Australian landscape of the park.</p><div class="meet"><span data-i="woodS1">Native birds</span></div></div>
+      <div class="wood-art" aria-hidden="true">
+        <svg viewBox="0 0 400 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2df"/><stop offset="1" stop-color="#9db59f"/></linearGradient></defs><rect width="400" height="500" fill="url(#wsky)"/><g fill="#5d7564"><path d="M70 500c6-120-4-220 10-330 4 110 14 210 12 330z"/><path d="M250 500c4-140 14-250 6-380 16 120 12 250 16 380z"/><path d="M330 500c2-90 10-170 2-250 14 90 8 170 12 250z"/></g><g fill="#7f9a80" opacity=".85"><ellipse cx="86" cy="170" rx="70" ry="46"/><ellipse cx="256" cy="120" rx="90" ry="56"/><ellipse cx="336" cy="250" rx="60" ry="40"/><ellipse cx="160" cy="210" rx="50" ry="30"/></g><g fill="none" stroke="#3d5546" stroke-width="2.2" stroke-linecap="round"><path d="M120 80q8-8 16 0q8-8 16 0"/><path d="M190 60q6-6 12 0q6-6 12 0"/></g><rect y="440" width="400" height="60" fill="#c8b98e" opacity=".55"/></svg>
+      </div>
+    </article>
+  </div></div></div>
+  <div class="wrap src"><p class="note" data-i="src3">Habitat descriptions are summarised from Wildlife Habitat's public information and the PMGY programme guide. Photos are mine and show the park's atmosphere; they are not presented as a map of which animal lives where.</p></div>
+</section>
+
+<!-- 4. BEHIND THE SCENES -->
+<section class="behind pad" id="behind" aria-labelledby="h4b">
+  <div class="wrap">
+    <p class="kick"><b>04</b> · <span data-i="k4">Behind the scenes</span></p>
+    <h2 id="h4b" data-i="h4">The work <em>visitors don't see.</em></h2>
+    <div class="role">
+      <div>
+        <div class="badge-role"><small data-i="roleK">My role</small><b>Wildlife Conservation Volunteer</b><span>Animal Care &amp; Visitor Experience</span></div>
+        <ol class="missions" id="missions">
+          <li><span data-i="m1">Supporting animal care</span></li>
+          <li><span data-i="m2">Preparing food</span></li>
+          <li><span data-i="m3">Maintaining habitats</span></li>
+          <li><span data-i="m4">Welcoming visitors</span></li>
+          <li><span data-i="m5">Helping the park run day to day</span></li>
+          <li><span data-i="m6">Working alongside the local teams</span></li>
+          <li><span data-i="m7">Communicating in an English-speaking workplace</span></li>
+        </ol>
+      </div>
+      <div class="mosaic">
+        <figure class="m1"><img class="zoomable" src="img/alex-salle-soins.webp" alt="" data-i-alt="altCare" data-cap="capCare" loading="lazy"><figcaption data-i="capCareS">Care room</figcaption></figure>
+        <figure class="m2"><img class="zoomable" src="img/koala-pesee.webp" alt="" data-i-alt="altWeigh" data-cap="capWeigh" loading="lazy"><figcaption data-i="capWeighS">Weigh-in</figcaption></figure>
+        <figure class="m3"><img class="zoomable" src="img/wallaby-biberon.webp" alt="" data-i-alt="altBottle" data-cap="capBottle" loading="lazy"><figcaption data-i="capBottleS">Bottle feeding</figcaption></figure>
+        <figure class="m4"><img class="zoomable" src="img/koala-biberon.webp" alt="" data-i-alt="altKb" data-cap="capKb" loading="lazy"></figure>
+        <figure class="m5"><img class="zoomable" src="img/joey-sommeil.webp" alt="" data-i-alt="altJoey" data-cap="capJoey" loading="lazy"></figure>
+        <figure class="m6"><img class="zoomable" src="img/koala-soins.webp" alt="" data-i-alt="altKs" data-cap="capKs" loading="lazy" style="object-position:50% 25%"></figure>
+        <figure class="m7"><img class="zoomable" src="img/alex-nourrissage.webp" alt="" data-i-alt="altGl" data-cap="capGl" loading="lazy" style="object-position:50% 35%"></figure>
+        <figure class="m8"><img class="zoomable" src="img/alex-joey.webp" alt="" data-i-alt="altJ2" data-cap="capJ2" loading="lazy" style="object-position:50% 40%"></figure>
+      </div>
+    </div>
+    <div class="prog-list rise">
+      <h3 data-i="plH">Also part of the programme</h3>
+      <p class="note" data-i="plN">The PMGY programme guide lists these activities for wildlife volunteers. Tasks rotate with the park's needs: they are shown here as the scope of the programme, not as a record of my own days.</p>
+      <ul>
+        <li data-i="g1">Collecting and distributing eucalyptus leaves</li><li data-i="g2">Cleaning and maintaining enclosures</li><li data-i="g3">Observing animal behaviour</li><li data-i="g4">Habitat enrichment</li>
+        <li data-i="g5">Supervised handling of some animals</li><li data-i="g6">Educational activities</li><li data-i="g7">Supporting park events and presentations</li><li data-i="g8">Assisting professional keepers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. A DAY IN MY LIFE -->
+<section class="day" id="day" aria-labelledby="h5d">
+  <div class="pin">
+    <div class="pics" id="dpics">
+      <img src="img/plage-matin.webp" alt="" data-i-alt="altD0" class="on" loading="lazy">
+      <img src="img/alex-salle-soins.webp" alt="" data-i-alt="altD1" loading="lazy">
+      <img src="img/koala-pesee.webp" alt="" data-i-alt="altD2" loading="lazy" style="object-position:50% 35%">
+      <img src="img/habitat-mare.webp" alt="" data-i-alt="altD3" loading="lazy">
+      <img src="img/wallaby-nourri.webp" alt="" data-i-alt="altD4" loading="lazy" style="object-position:50% 40%">
+      <img src="img/four-mile-reflets-v.webp" alt="" data-i-alt="altD5" loading="lazy">
+    </div>
+    <div class="side">
+      <p class="kick"><b>05</b> · <span data-i="k5">A day in my life</span></p>
+      <h2 id="h5d" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i="k5">A day in my life</h2>
+      <div class="clock" id="dclock" aria-live="polite">07:00</div>
+      <ol class="steps" id="dsteps"><span class="bar" id="dbar"></span>
+        <li class="on" data-t="07:00"><b data-i="d0">Pick-up</b><span data-i="d0d">Transport from the volunteer house to the park, about a kilometre away.</span></li>
+        <li data-t="07:30"><b data-i="d1">Start of the day</b><span data-i="d1d">Briefing on the day's priorities and organisation of tasks with the team.</span></li>
+        <li data-t="08:00"><b data-i="d2">Morning · care and upkeep</b><span data-i="d2d">Food preparation, habitat maintenance and support for conservation activities.</span></li>
+        <li data-t="12:00"><b data-i="d3">Midday · break</b><span data-i="d3d">Time to rest and eat before the afternoon.</span></li>
+        <li data-t="13:00"><b data-i="d4">Afternoon · operations</b><span data-i="d4d">Depending on the park's needs: upkeep, observation, enrichment, visitors or supervised activities.</span></li>
+        <li data-t="15:00"><b data-i="d5">End of the day</b><span data-i="d5d">Back to Port Douglas, with the beach a short walk from the house.</span></li>
+      </ol>
+      <p class="note" style="margin-top:22px" data-i="dN">The typical day described in the programme guide (Monday to Friday), not an exact log of my own days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AUSTRALIA'S WILDLIFE -->
+<section class="wild" id="wildlife" aria-labelledby="h6w">
+  <div class="wrap pad" style="padding-bottom:30px">
+    <p class="kick"><b>06</b> · <span data-i="k6">Australia's wildlife</span></p>
+    <h2 id="h6w" data-i="h6">Face to face <em>with Australia.</em></h2>
+    <p class="lead" data-i="p6">Portraits taken during my weeks in Port Douglas, between shifts and on the job. Tap any photo to see it larger.</p>
+  </div>
+  <div class="reel-wrap" id="reelw"><div class="pinh"><div class="reel" id="reel">
+    <figure><img class="zoomable" src="img/koala-branche.webp" alt="" data-i-alt="sKoala" data-cap="sKoala" loading="lazy"><figcaption><b data-i="sKoala">Koala</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/frogmouth.webp" alt="" data-i-alt="sFrog" data-cap="sFrog" loading="lazy"><figcaption><b data-i="sFrog">Tawny frogmouth</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/alex-crocodile.webp" alt="" data-i-alt="sCrocA" data-cap="sCrocA" loading="lazy"><figcaption><b data-i="sCrocA">A young crocodile, under supervision</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/casoar.webp" alt="" data-i-alt="sCass" data-cap="sCass" loading="lazy"><figcaption><b data-i="sCass">Southern cassowary</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/kookaburra.webp" alt="" data-i-alt="sKook" data-cap="sKook" loading="lazy"><figcaption><b data-i="sKook">Kookaburra</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/koala-grimpe.webp" alt="" data-i-alt="sKoala2" data-cap="sKoala2" loading="lazy"><figcaption><b data-i="sKoala2">Koala on the move</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/nocturne-portrait.webp" alt="" data-i-alt="sNight" data-cap="sNight" loading="lazy"><figcaption><b data-i="sNight">A night-time resident</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/cacatoes-noir.webp" alt="" data-i-alt="sBlack" data-cap="sBlack" loading="lazy"><figcaption><b data-i="sBlack">Black cockatoo</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/crocodile.webp" alt="" data-i-alt="sCroc" data-cap="sCroc" loading="lazy"><figcaption><b data-i="sCroc">Crocodile</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/emeu.webp" alt="" data-i-alt="sEmu" data-cap="sEmu" loading="lazy"><figcaption><b data-i="sEmu">Emu</b></figcaption></figure>
+    <figure class="h"><img class="zoomable" src="img/pelicans.webp" alt="" data-i-alt="sPel" data-cap="sPel" loading="lazy"><figcaption><b data-i="sPel">Australian pelicans</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/wallaby.webp" alt="" data-i-alt="sWal" data-cap="sWal" loading="lazy"><figcaption><b data-i="sWal">Wallaby</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/frogmouth-2.webp" alt="" data-i-alt="sFrog2" data-cap="sFrog2" loading="lazy"><figcaption><b data-i="sFrog2">Tawny frogmouth, eyes open</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/python-vert.webp" alt="" data-i-alt="sPy" data-cap="sPy" loading="lazy"><figcaption><b data-i="sPy">Green tree python</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/oedicnemes.webp" alt="" data-i-alt="sCur" data-cap="sCur" loading="lazy"><figcaption><b data-i="sCur">Bush stone-curlews</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/alex-koala.webp" alt="" data-i-alt="sAK" data-cap="sAK" loading="lazy"><figcaption><b data-i="sAK">Me, with a koala, under supervision</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/cacatoes-rose.webp" alt="" data-i-alt="sCock" data-cap="sCock" loading="lazy"><figcaption><b data-i="sCock">Cockatoo</b></figcaption></figure>
+    <figure><img class="zoomable" src="img/koala-repos.webp" alt="" data-i-alt="sKoala3" data-cap="sKoala3" loading="lazy"><figcaption><b data-i="sKoala3">Koala at rest</b></figcaption></figure>
+  </div></div></div>
+</section>
+
+<!-- 7. BEYOND PORT DOUGLAS -->
+<section class="beyond" id="beyond" aria-labelledby="h7b">
+  <div class="wrap pad" style="padding-bottom:40px">
+    <p class="kick"><b>07</b> · <span data-i="k7">Beyond Port Douglas</span></p>
+    <h2 id="h7b" data-i="h7">16,000 km <em>from Berlin.</em></h2>
+    <div class="route">
+      <div class="mapbox" id="world" role="img" data-i-aria="worldAria" aria-label="Map of the route Luxembourg, Munich, Singapore, Cairns"></div>
+      <div>
+        <div class="codes" aria-label="LUX, MUC, SIN, CNS"><b>LUX</b><i>→</i><b>MUC</b><i>→</i><b>SIN</b><i>→</i><b>CNS</b></div>
+        <p data-i="p7">Luxembourg, Munich, Singapore, then Cairns, the gateway to Tropical North Queensland — and the same way back. Port Douglas is about an hour's drive north.</p>
+        <figure class="takeoff"><video id="takeoff" src="decollage.mp4" poster="img/decollage-poster.webp" muted playsinline loop preload="none" aria-label="Take-off from Singapore, filmed from the window"></video></figure>
+        <figcaption data-i="capTk">Leaving Singapore for Cairns · my video</figcaption>
+      </div>
+    </div>
+    <div class="aus">
+      <div>
+        <p class="kick" data-i="ausK">Where I went</p>
+        <h3 style="font-size:clamp(1.8rem,3.6vw,2.8rem);margin:12px 0 18px" data-i="ausH">From the reef to the cities.</h3>
+        <ul class="places" id="places">
+          <li><button data-go="s-fourmile">Four Mile Beach<small>Port Douglas</small></button></li>
+          <li><button data-go="s-reef"><span data-i="pReef">Great Barrier Reef</span><small>Coral Sea</small></button></li>
+          <li><button data-go="s-falls">Millaa Millaa Falls<small>Atherton Tablelands</small></button></li>
+          <li><button data-go="s-forest"><span data-i="pForest">Queensland's rainforest</span><small>Daintree · Mossman</small></button></li>
+          <li><button data-go="s-sydney">Sydney<small>NSW</small></button></li>
+          <li><button data-go="s-brisbane">Brisbane<small>QLD</small></button></li>
+          <li><button data-go="s-hamilton">Hamilton Island<small>Whitsundays</small></button></li>
+        </ul>
+      </div>
+      <div class="mapbox" id="ausmap" role="img" data-i-aria="ausAria" aria-label="Map of Australia with the places visited"></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s-fourmile"><div class="pin"><img class="zoomable" src="img/four-mile-reflets.webp" alt="" data-i-alt="altFM" data-cap="capFM" loading="lazy"><div class="cap wrap"><p class="kick">Port Douglas</p><h3>Four Mile Beach</h3><p data-i="fmD">At low tide the wet sand turns into a mirror for the clouds, with the mountains of the coast behind. A few minutes' walk from the volunteer house.</p></div></div></div>
+
+  <div class="wrap reef" id="s-reef">
+    <p class="kick" data-i="reefK">Coral Sea</p>
+    <h3 style="font-size:clamp(2.4rem,6vw,4.8rem);margin:10px 0 26px" data-i="pReef">Great Barrier Reef</h3>
+    <div class="duo">
+      <figure class="a rise"><img class="zoomable" src="img/recif.webp" alt="" data-i-alt="altReef" data-cap="capReef" loading="lazy"></figure>
+      <figure class="b rise"><img class="zoomable" src="img/recif-v.webp" alt="" data-i-alt="altReef2" data-cap="capReef" loading="lazy"></figure>
+    </div>
+    <p class="note" style="margin-top:14px" data-i="reefN">Turquoise water over the reef, seen from the boat.</p>
+  </div>
+
+  <div class="wrap falls" id="s-falls">
+    <figure class="rise"><img class="zoomable" src="img/millaa-millaa.webp" alt="" data-i-alt="altMM" data-cap="capMM" loading="lazy" width="1238" height="2200"></figure>
+    <div><p class="kick">Atherton Tablelands</p><h3 style="font-size:clamp(2.4rem,6vw,5rem);margin:10px 0 18px">Millaa Millaa Falls</h3><p class="lead" data-i="mmD">A single curtain of water dropping into a rainforest pool, in the uplands south-west of Cairns.</p></div>
+  </div>
+
+  <div class="wrap forest" id="s-forest">
+    <p class="kick" data-i="forK">Rainforest &amp; coast</p>
+    <h3 style="font-size:clamp(2.2rem,5vw,4rem);margin:10px 0 26px" data-i="forH">Where the rainforest meets the reef.</h3>
+    <div class="duo">
+      <figure class="a rise"><img class="zoomable" src="img/mossman.webp" alt="" data-i-alt="altMoss" data-cap="capMoss" loading="lazy"><figcaption>Mossman Gorge</figcaption></figure>
+      <figure class="b rise"><img class="zoomable" src="img/curtain-fig.webp" alt="" data-i-alt="altFig" data-cap="capFig" loading="lazy"><figcaption>Curtain Fig Tree</figcaption></figure>
+      <figure class="c rise"><img class="zoomable" src="img/cape-tribulation.webp" alt="" data-i-alt="altCT" data-cap="capCT" loading="lazy"><figcaption data-i="capCTs">Daintree coast</figcaption></figure>
+      <figure class="d rise"><img class="zoomable" src="img/barron-falls.webp" alt="" data-i-alt="altBF" data-cap="capBF" loading="lazy"><figcaption>Barron Falls</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="cities">
+    <div class="wrap">
+      <p class="kick" data-i="cK">One week, three destinations</p>
+      <h3 style="font-size:clamp(2.2rem,5vw,4rem);margin:10px 0 0" data-i="cH">Sydney, Brisbane, Hamilton Island.</h3>
+      <div class="city" id="s-sydney"><div class="t rise"><p class="n">Sydney</p><p class="muted" data-i="sydD">The harbour by day, and lit up at night.</p></div><figure class="p1 rise"><img class="zoomable" src="img/sydney-opera.webp" alt="" data-i-alt="altSyd" data-cap="capSyd" loading="lazy"></figure></div>
+      <div class="city r"><figure class="p1 rise"><img class="zoomable" src="img/sydney-vivid.webp" alt="" data-i-alt="altSyd2" data-cap="capSyd2" loading="lazy"></figure><div class="t rise"><p class="muted" data-i="sydD2">Harbour Bridge and city lights.</p></div></div>
+      <div class="city" id="s-brisbane"><div class="t rise"><p class="n">Brisbane</p><p class="muted" data-i="briD">A river city of bridges and towers.</p></div><figure class="p1 rise"><img class="zoomable" src="img/brisbane.webp" alt="" data-i-alt="altBri" data-cap="capBri" loading="lazy"></figure></div>
+      <div class="city r" id="s-hamilton"><figure class="p1 rise"><img class="zoomable" src="img/hamilton.webp" alt="" data-i-alt="altHam" data-cap="capHam" loading="lazy"></figure><div class="t rise"><p class="n">Hamilton Island</p><p class="muted" data-i="hamD">Islands and bays of the Whitsundays.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHAT I BROUGHT BACK -->
+<section class="back pad" id="back" aria-labelledby="h8b">
+  <div class="wrap">
+    <p class="kick"><b>08</b> · <span data-i="k8">What I brought back</span></p>
+    <h2 id="h8b" data-i="h8">Not a souvenir. <em>A way of working.</em></h2>
+    <div class="skills" id="skills">
+      <span data-i="sk1">Adaptability</span><span data-i="sk2">Intercultural communication</span><span data-i="sk3">English, for real</span><span data-i="sk4">Teamwork</span><span data-i="sk5">Operational rigour</span><span data-i="sk6">Responsibility</span><span data-i="sk7">Visitor experience</span><span data-i="sk8">Conservation &amp; animal welfare</span><span data-i="sk9">Leaving my comfort zone</span>
+    </div>
+    <p class="lead" data-i="mkL">What links it to brand and marketing: three months inside a tourism organisation, on the visitor side.</p>
+    <div class="mk">
+      <div class="rise"><b data-i="mk1">The visitor experience</b><p data-i="mk1d">Seeing first-hand how welcome, contact with animals and small details shape how a visit is remembered.</p></div>
+      <div class="rise"><b data-i="mk2">Quality of service</b><p data-i="mk2d">A park only works when the behind-the-scenes routine is reliable — feeding, cleaning, upkeep — every single day.</p></div>
+      <div class="rise"><b data-i="mk3">Raising awareness</b><p data-i="mk3d">How a wildlife park turns a visit into a message about Australian species and their protection.</p></div>
+    </div>
+    <p class="note" data-i="mkN">An observation from the field: I did not take part in the park's marketing strategy.</p>
+  </div>
+  <div class="close wrap"><q data-i="quote">Some experiences teach you business. <b>Others teach you the world.</b></q></div>
+  <div class="wrap foot">
+    <a class="btn" href="../index.html#work" data-i="backL">← Back to the departures board</a>
+    <p class="note" style="margin:0" data-i="disc">Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos and videos are my own.</p>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><p></p><button class="nx" aria-label="Next">›</button></div>
+
+<script>
+const T={en:{
+altBeach:"Four Mile Beach at low tide, clouds reflected on the wet sand, mountains behind",altKoala:"Koala on a branch at Wildlife Habitat",
+k1:"Into the wild",h1a:"Australia.",h1b:"Beyond the classroom.",sub:"An international volunteering experience at Wildlife Habitat, exploring conservation, animal care and visitor experience in Tropical North Queensland.",c1:"Real experience",c2:"April – June 2026",k1b:"Wildlife Habitat · Port Douglas",t2:"More than <em>100 Australian species.</em> One volunteer.",loc:"Four Mile Beach, Port Douglas",
+k2:"A different kind of experience",h2:"No brief. <em>No slides.</em> Real animals.",p2:"Most of this portfolio is built on fictional brands. This chapter is not. From April to June 2026 I volunteered at Wildlife Habitat, a wildlife park in Port Douglas, through the organisation Plan My Gap Year — far from lecture halls, in a team working in English, where the day is set by the animals' needs rather than by a syllabus.",sw1k:"Usually",sw1:"Business school in Berlin · brand strategy, case studies",sw2k:"April to June 2026",sw2:"Wildlife park in Port Douglas · animal care, visitors",sup:"I was a volunteer working under the supervision of the park's staff — not a vet or a qualified keeper.",altFeed:"Alexandre bottle-feeding a joey wrapped in a blanket, in the park's care room",capFeed:"Bottle-feeding a joey in the care room",
+k3:"Explore Wildlife Habitat",h3:"Five worlds <em>in one park.</em>",p3:"Wildlife Habitat recreates the ecosystems of Tropical North Queensland, so visitors can see Australian species in settings close to their natural ones. The programme guide counts more than 100 species across five habitats.",hk:"Habitat",
+wetT:"Where the water slows down.",wetD:"Billabongs, reeds and water birds. The Billabong habitat sits beneath the Stork Tower, which brings visitors eye to eye with the black-necked stork.",wetS1:"Black-necked stork",wetS2:"Water birds",altWater:"A pond surrounded by vegetation inside Wildlife Habitat",capPark:"Inside the park · my photo",
+rainT:"From the forest floor to the canopy.",rainD:"A walk through the layers of a tropical forest, home to the park's southern cassowaries — the large flightless birds of Queensland's rainforests.",rainS1:"Southern cassowary",altCass:"Southern cassowary walking through ferns",capCass:"Southern cassowary · my photo",
+savT:"Open country, under the sun.",savD:"The open grassland of the park, where visitors can hand-feed kangaroos and wallabies, alongside emus and the Lumholtz's tree-kangaroo.",savS1:"Kangaroos",savS2:"Wallabies",savS3:"Emus",savS4:"Lumholtz's tree-kangaroo",altWal:"A wallaby lying on the sand, eating from a hand",capWal:"Wallaby at feeding time · my photo",
+nocT:"Night, in the middle of the day.",nocD:"Opened in 2019, the nocturnal habitat reverses day and night to show elusive animals that are rarely seen in the wild, such as striped possums, bettongs and mahogany gliders.",nocS1:"Striped possum",nocS2:"Bettongs",nocS3:"Mahogany glider",altNoc:"Branches in the dim blue-green light of the nocturnal house",capNoc:"The low light of the nocturnal house · my photo",
+woodT:"Eucalyptus and birdsong.",woodD:"Dry open forest of gum trees, known for its many native birds — the most typically Australian landscape of the park.",woodS1:"Native birds",
+src3:"Habitat descriptions are summarised from Wildlife Habitat's public information and the PMGY programme guide. Photos are mine and show the park's atmosphere; they are not presented as a map of which animal lives where.",
+k4:"Behind the scenes",h4:"The work <em>visitors don't see.</em>",roleK:"My role",m1:"Supporting animal care",m2:"Preparing food",m3:"Maintaining habitats",m4:"Welcoming visitors",m5:"Helping the park run day to day",m6:"Working alongside the local teams",m7:"Communicating in an English-speaking workplace",
+altCare:"Alexandre in the care room, holding a joey wrapped in a blanket",capCare:"In the care room",capCareS:"Care room",altWeigh:"Two young koalas in a tub on a scale",capWeigh:"Young koalas at the weigh-in",capWeighS:"Weigh-in",altBottle:"A rock-wallaby joey drinking from a bottle",capBottle:"A joey's bottle feed",capBottleS:"Bottle feeding",altKb:"A young koala drinking milk from a small syringe",capKb:"A young koala's feed",altJoey:"A joey asleep in a soft basket",capJoey:"A joey asleep between feeds",altKs:"A young koala held in the care room",capKs:"A young koala in the care room",altGl:"Alexandre offering food to a glider on a wooden post",capGl:"Feeding time",altJ2:"Alexandre smiling with a joey wrapped in a blanket",capJ2:"With a joey in the care room",
+plH:"Also part of the programme",plN:"The PMGY programme guide lists these activities for wildlife volunteers. Tasks rotate with the park's needs: they are shown here as the scope of the programme, not as a record of my own days.",g1:"Collecting and distributing eucalyptus leaves",g2:"Cleaning and maintaining enclosures",g3:"Observing animal behaviour",g4:"Habitat enrichment",g5:"Supervised handling of some animals",g6:"Educational activities",g7:"Supporting park events and presentations",g8:"Assisting professional keepers",
+k5:"A day in my life",d0:"Pick-up",d0d:"Transport from the volunteer house to the park, about a kilometre away.",d1:"Start of the day",d1d:"Briefing on the day's priorities and organisation of tasks with the team.",d2:"Morning · care and upkeep",d2d:"Food preparation, habitat maintenance and support for conservation activities.",d3:"Midday · break",d3d:"Time to rest and eat before the afternoon.",d4:"Afternoon · operations",d4d:"Depending on the park's needs: upkeep, observation, enrichment, visitors or supervised activities.",d5:"End of the day",d5d:"Back to Port Douglas, with the beach a short walk from the house.",dN:"The typical day described in the programme guide (Monday to Friday), not an exact log of my own days.",
+altD0:"Port Douglas beach in the morning light",altD1:"Alexandre in the park's care room",altD2:"Young koalas at the weigh-in",altD3:"A pond in the park",altD4:"A wallaby at feeding time",altD5:"Four Mile Beach reflecting the clouds",
+k6:"Australia's wildlife",h6:"Face to face <em>with Australia.</em>",p6:"Portraits taken during my weeks in Port Douglas, between shifts and on the job. Tap any photo to see it larger.",
+sKoala:"Koala",sFrog:"Tawny frogmouth",sCrocA:"A young crocodile, under supervision",sCass:"Southern cassowary",sKook:"Kookaburra",sKoala2:"Koala on the move",sNight:"A night-time resident",sBlack:"Black cockatoo",sCroc:"Crocodile",sEmu:"Emu",sPel:"Australian pelicans",sWal:"Wallaby",sFrog2:"Tawny frogmouth, eyes open",sPy:"Green tree python",sCur:"Bush stone-curlews",sAK:"Me, with a koala, under supervision",sCock:"Cockatoo",sKoala3:"Koala at rest",
+k7:"Beyond Port Douglas",h7:"16,000 km <em>from Berlin.</em>",p7:"Luxembourg, Munich, Singapore, then Cairns, the gateway to Tropical North Queensland — and the same way back. Port Douglas is about an hour's drive north.",capTk:"Leaving Singapore for Cairns · my video",worldAria:"Map of the route Luxembourg, Munich, Singapore, Cairns",ausAria:"Map of Australia with the places visited",
+ausK:"Where I went",ausH:"From the reef to the cities.",pReef:"Great Barrier Reef",pForest:"Queensland's rainforest",
+altFM:"Four Mile Beach at low tide, clouds reflected in the wet sand",capFM:"Four Mile Beach, Port Douglas",fmD:"At low tide the wet sand turns into a mirror for the clouds, with the mountains of the coast behind. A few minutes' walk from the volunteer house.",
+reefK:"Coral Sea",altReef:"Turquoise water over the Great Barrier Reef",altReef2:"The reef seen from the boat, under a blue sky",capReef:"The Great Barrier Reef",reefN:"Turquoise water over the reef, seen from the boat.",
+altMM:"Millaa Millaa Falls, a single curtain of water falling into a pool surrounded by rainforest",capMM:"Millaa Millaa Falls",mmD:"A single curtain of water dropping into a rainforest pool, in the uplands south-west of Cairns.",
+forK:"Rainforest & coast",forH:"Where the rainforest meets the reef.",altMoss:"Clear river running over granite boulders in Mossman Gorge",capMoss:"Mossman Gorge",altFig:"The hanging aerial roots of the Curtain Fig Tree",capFig:"Curtain Fig Tree",altCT:"A deserted beach backed by rainforest on the Daintree coast",capCT:"The Daintree coast",capCTs:"Daintree coast",altBF:"Barron Falls in the Barron Gorge, surrounded by forest",capBF:"Barron Falls",
+cK:"One week, three destinations",cH:"Sydney, Brisbane, Hamilton Island.",sydD:"The harbour by day, and lit up at night.",sydD2:"Harbour Bridge and city lights.",briD:"A river city of bridges and towers.",hamD:"Islands and bays of the Whitsundays.",altSyd:"Sydney Opera House under a sky of clouds",capSyd:"Sydney Opera House",altSyd2:"Sydney Harbour Bridge and the city lit up at night",capSyd2:"Sydney Harbour at night",altBri:"Brisbane's towers and a footbridge over the river",capBri:"Brisbane",altHam:"Green hills and islands seen from Hamilton Island",capHam:"Hamilton Island",
+k8:"What I brought back",h8:"Not a souvenir. <em>A way of working.</em>",sk1:"Adaptability",sk2:"Intercultural communication",sk3:"English, for real",sk4:"Teamwork",sk5:"Operational rigour",sk6:"Responsibility",sk7:"Visitor experience",sk8:"Conservation & animal welfare",sk9:"Leaving my comfort zone",
+mkL:"What links it to brand and marketing: three months inside a tourism organisation, on the visitor side.",mk1:"The visitor experience",mk1d:"Seeing first-hand how welcome, contact with animals and small details shape how a visit is remembered.",mk2:"Quality of service",mk2d:"A park only works when the behind-the-scenes routine is reliable — feeding, cleaning, upkeep — every single day.",mk3:"Raising awareness",mk3d:"How a wildlife park turns a visit into a message about Australian species and their protection.",mkN:"An observation from the field: I did not take part in the park's marketing strategy.",
+quote:"Some experiences teach you business. <b>Others teach you the world.</b>",backL:"← Back to the departures board",disc:"Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos and videos are my own."},
+fr:{
+altBeach:"Four Mile Beach à marée basse, les nuages reflétés sur le sable mouillé, les montagnes au fond",altKoala:"Koala sur une branche au Wildlife Habitat",
+k1:"Into the wild",h1a:"Australie.",h1b:"Au-delà des salles de cours.",sub:"Une expérience de volontariat international au Wildlife Habitat, au cœur de la conservation animale et de l'expérience visiteur dans le nord tropical du Queensland.",c1:"Expérience réelle",c2:"Avril – juin 2026",k1b:"Wildlife Habitat · Port Douglas",t2:"Plus de <em>100 espèces australiennes.</em> Un volontaire.",loc:"Four Mile Beach, Port Douglas",
+k2:"Une expérience différente",h2:"Pas de brief. <em>Pas de slides.</em> De vrais animaux.",p2:"Ce portfolio repose surtout sur des marques fictives. Ce chapitre, non. D'avril à juin 2026, j'ai été volontaire au Wildlife Habitat, un parc animalier de Port Douglas, par l'intermédiaire de l'organisme Plan My Gap Year : loin des amphithéâtres, dans une équipe qui travaille en anglais, où la journée suit les besoins des animaux et non un programme de cours.",sw1k:"D'habitude",sw1:"École de commerce à Berlin · stratégie de marque, études de cas",sw2k:"D'avril à juin 2026",sw2:"Parc animalier à Port Douglas · soins aux animaux, visiteurs",sup:"J'étais volontaire, sous la supervision des équipes du parc : ni vétérinaire, ni soigneur diplômé.",altFeed:"Alexandre donne le biberon à un petit marsupial enveloppé dans une couverture, dans la salle de soins du parc",capFeed:"Biberon d'un petit marsupial dans la salle de soins",
+k3:"Explorer le Wildlife Habitat",h3:"Cinq mondes <em>dans un parc.</em>",p3:"Le Wildlife Habitat recrée les écosystèmes du nord tropical du Queensland, pour montrer les espèces australiennes dans des milieux proches des leurs. Le guide du programme compte plus de 100 espèces réparties dans cinq habitats.",hk:"Habitat",
+wetT:"Là où l'eau ralentit.",wetD:"Billabongs, roseaux et oiseaux d'eau. L'habitat Billabong s'étend sous la Stork Tower, qui place les visiteurs à hauteur des yeux du jabiru d'Asie.",wetS1:"Jabiru d'Asie",wetS2:"Oiseaux d'eau",altWater:"Une mare entourée de végétation au Wildlife Habitat",capPark:"Dans le parc · ma photo",
+rainT:"Du sol de la forêt jusqu'à la canopée.",rainD:"Une traversée des étages d'une forêt tropicale, où vivent les casoars du parc, les grands oiseaux coureurs des forêts du Queensland.",rainS1:"Casoar à casque",altCass:"Un casoar à casque marche parmi les fougères",capCass:"Casoar à casque · ma photo",
+savT:"Les grands espaces, en plein soleil.",savD:"La prairie ouverte du parc, où les visiteurs peuvent nourrir kangourous et wallabies à la main, aux côtés des émeus et du dendrolague de Lumholtz.",savS1:"Kangourous",savS2:"Wallabies",savS3:"Émeus",savS4:"Dendrolague de Lumholtz",altWal:"Un wallaby couché sur le sable mange dans une main",capWal:"Wallaby au moment du repas · ma photo",
+nocT:"La nuit, en plein jour.",nocD:"Ouvert en 2019, l'habitat nocturne inverse le jour et la nuit pour montrer des animaux discrets, rarement observés dans la nature, comme le phalanger rayé, les bettongs ou le planeur acajou.",nocS1:"Phalanger rayé",nocS2:"Bettongs",nocS3:"Planeur acajou",altNoc:"Des branches dans la lumière bleu-vert tamisée de la maison nocturne",capNoc:"La pénombre de la maison nocturne · ma photo",
+woodT:"Eucalyptus et chants d'oiseaux.",woodD:"Une forêt claire et sèche d'eucalyptus, réputée pour ses nombreux oiseaux indigènes : le paysage le plus typiquement australien du parc.",woodS1:"Oiseaux indigènes",
+src3:"Les descriptions des habitats résument les informations publiques du Wildlife Habitat et le guide du programme PMGY. Les photos sont les miennes et montrent l'ambiance du parc ; elles ne prétendent pas indiquer où vit chaque animal.",
+k4:"Dans les coulisses",h4:"Le travail <em>que les visiteurs ne voient pas.</em>",roleK:"Mon rôle",m1:"Soutien aux soins animaliers",m2:"Préparation de la nourriture",m3:"Entretien des habitats",m4:"Accueil des visiteurs",m5:"Participation au fonctionnement quotidien du parc",m6:"Collaboration avec les équipes locales",m7:"Communication dans un environnement anglophone",
+altCare:"Alexandre dans la salle de soins, un petit marsupial enveloppé dans une couverture",capCare:"Dans la salle de soins",capCareS:"Salle de soins",altWeigh:"Deux jeunes koalas dans un bac posé sur une balance",capWeigh:"Pesée de jeunes koalas",capWeighS:"Pesée",altBottle:"Un jeune wallaby des rochers boit au biberon",capBottle:"Le biberon d'un jeune wallaby",capBottleS:"Biberon",altKb:"Un jeune koala boit du lait à la seringue",capKb:"Le repas d'un jeune koala",altJoey:"Un jeune marsupial endormi dans un panier",capJoey:"Sieste entre deux biberons",altKs:"Un jeune koala tenu dans la salle de soins",capKs:"Un jeune koala dans la salle de soins",altGl:"Alexandre tend de la nourriture à un petit planeur sur un poteau",capGl:"L'heure du repas",altJ2:"Alexandre sourit, un petit marsupial dans une couverture",capJ2:"Avec un jeune marsupial, salle de soins",
+plH:"Ce que prévoit aussi le programme",plN:"Le guide PMGY liste ces activités pour les volontaires. Les tâches varient selon les besoins du parc : elles montrent le périmètre du programme, pas le relevé de mes propres journées.",g1:"Collecte et distribution de feuilles d'eucalyptus",g2:"Nettoyage et entretien des enclos",g3:"Observation du comportement animal",g4:"Enrichissement des habitats",g5:"Manipulation encadrée de certains animaux",g6:"Activités pédagogiques",g7:"Soutien aux événements et présentations du parc",g8:"Assistance aux soigneurs professionnels",
+k5:"Une journée au parc",d0:"Départ",d0d:"Transport depuis la maison des volontaires jusqu'au parc, à environ un kilomètre.",d1:"Début de journée",d1d:"Présentation des priorités et organisation des tâches avec l'équipe.",d2:"Matinée · soins et entretien",d2d:"Préparation de nourriture, entretien des habitats et soutien aux activités de conservation.",d3:"Midi · pause",d3d:"Le temps de se reposer et de manger avant l'après-midi.",d4:"Après-midi · activités opérationnelles",d4d:"Selon les besoins du parc : entretien, observation, enrichissement, accueil ou activités encadrées.",d5:"Fin de journée",d5d:"Retour à Port Douglas, la plage à quelques minutes à pied de la maison.",dN:"La journée type décrite par le guide du programme (du lundi au vendredi), pas le relevé exact de mes propres journées.",
+altD0:"La plage de Port Douglas dans la lumière du matin",altD1:"Alexandre dans la salle de soins du parc",altD2:"Pesée de jeunes koalas",altD3:"Une mare dans le parc",altD4:"Un wallaby au moment du repas",altD5:"Four Mile Beach qui reflète les nuages",
+k6:"La faune australienne",h6:"Face à face <em>avec l'Australie.</em>",p6:"Des portraits pris pendant mes semaines à Port Douglas, au travail ou entre deux journées. Touchez une photo pour l'agrandir.",
+sKoala:"Koala",sFrog:"Podarge gris",sCrocA:"Un jeune crocodile, sous supervision",sCass:"Casoar à casque",sKook:"Kookaburra",sKoala2:"Koala en mouvement",sNight:"Un habitant de la nuit",sBlack:"Cacatoès noir",sCroc:"Crocodile",sEmu:"Émeu",sPel:"Pélicans australiens",sWal:"Wallaby",sFrog2:"Podarge gris, les yeux ouverts",sPy:"Python vert arboricole",sCur:"Œdicnèmes bridés",sAK:"Moi, avec un koala, sous supervision",sCock:"Cacatoès",sKoala3:"Koala au repos",
+k7:"Au-delà de Port Douglas",h7:"16 000 km <em>de Berlin.</em>",p7:"Luxembourg, Munich, Singapour, puis Cairns, la porte du nord tropical du Queensland, et le même chemin au retour. Port Douglas est à environ une heure de route au nord.",capTk:"Départ de Singapour pour Cairns · ma vidéo",worldAria:"Carte du trajet Luxembourg, Munich, Singapour, Cairns",ausAria:"Carte de l'Australie avec les lieux visités",
+ausK:"Mes découvertes",ausH:"Du récif jusqu'aux villes.",pReef:"Grande Barrière de corail",pForest:"La forêt tropicale du Queensland",
+altFM:"Four Mile Beach à marée basse, les nuages reflétés dans le sable mouillé",capFM:"Four Mile Beach, Port Douglas",fmD:"À marée basse, le sable mouillé devient un miroir pour les nuages, avec les montagnes de la côte au fond. À quelques minutes à pied de la maison des volontaires.",
+reefK:"Mer de Corail",altReef:"Eau turquoise au-dessus de la Grande Barrière de corail",altReef2:"Le récif vu du bateau, sous un ciel bleu",capReef:"La Grande Barrière de corail",reefN:"L'eau turquoise au-dessus du récif, vue du bateau.",
+altMM:"Millaa Millaa Falls, un rideau d'eau qui tombe dans un bassin entouré de forêt tropicale",capMM:"Millaa Millaa Falls",mmD:"Un seul rideau d'eau qui plonge dans un bassin de forêt tropicale, sur les plateaux au sud-ouest de Cairns.",
+forK:"Forêt tropicale et côte",forH:"Là où la forêt tropicale rejoint le récif.",altMoss:"Une rivière claire coule sur des blocs de granite à Mossman Gorge",capMoss:"Mossman Gorge",altFig:"Les racines aériennes du Curtain Fig Tree",capFig:"Curtain Fig Tree",altCT:"Une plage déserte bordée de forêt tropicale sur la côte de la Daintree",capCT:"La côte de la Daintree",capCTs:"Côte de la Daintree",altBF:"Barron Falls dans les gorges de la Barron, entourées de forêt",capBF:"Barron Falls",
+cK:"Une semaine, trois destinations",cH:"Sydney, Brisbane, Hamilton Island.",sydD:"Le port de jour, et illuminé la nuit.",sydD2:"Le Harbour Bridge et les lumières de la ville.",briD:"Une ville-fleuve de ponts et de tours.",hamD:"Les îles et les baies des Whitsundays.",altSyd:"L'opéra de Sydney sous un ciel nuageux",capSyd:"L'opéra de Sydney",altSyd2:"Le Harbour Bridge et la ville illuminés la nuit",capSyd2:"Le port de Sydney la nuit",altBri:"Les tours de Brisbane et une passerelle sur le fleuve",capBri:"Brisbane",altHam:"Collines vertes et îles vues depuis Hamilton Island",capHam:"Hamilton Island",
+k8:"Ce que j'en ai rapporté",h8:"Pas un souvenir. <em>Une façon de travailler.</em>",sk1:"Adaptabilité",sk2:"Communication interculturelle",sk3:"L'anglais, en vrai",sk4:"Travail d'équipe",sk5:"Rigueur opérationnelle",sk6:"Sens des responsabilités",sk7:"Expérience visiteur",sk8:"Conservation et bien-être animal",sk9:"Sortir de ma zone de confort",
+mkL:"Le lien avec la marque et le marketing : trois mois au sein d'une organisation touristique, du côté des visiteurs.",mk1:"L'expérience visiteur",mk1d:"Voir de près comment l'accueil, le contact avec les animaux et les détails façonnent le souvenir d'une visite.",mk2:"La qualité de service",mk2d:"Un parc ne fonctionne que si les coulisses sont fiables : nourriture, nettoyage, entretien, tous les jours.",mk3:"La sensibilisation",mk3d:"Comment un parc animalier transforme une visite en message sur les espèces australiennes et leur protection.",mkN:"Une observation de terrain : je n'ai pas participé à la stratégie marketing du parc.",
+quote:"Certaines expériences vous apprennent le business. <b>D'autres vous apprennent le monde.</b>",backL:"← Retour au tableau des départs",disc:"Portfolio personnel d'Alexandre Graas, sans lien officiel avec le Wildlife Habitat ni Plan My Gap Year. Toutes les photos et vidéos sont les miennes."}};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lang=(()=>{try{return localStorage.getItem('au-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){return 'en'}})();
+const t=k=>T[lang][k]??T.en[k];
+function wordify(el){if(!el.classList.contains('words'))return;el.innerHTML=el.textContent.split(/(\s+)/).map(w=>/^\s*$/.test(w)?w:`<span class="w">${w}</span>`).join('')}
+function applyLang(){document.documentElement.lang=lang;
+  $$('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(v==null)return;if(/<(em|b)>/.test(v))el.innerHTML=v;else el.textContent=v;wordify(el)});
+  $$('[data-i-alt]').forEach(el=>el.alt=t(el.dataset.iAlt));
+  $$('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.iAria)));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  frame()}
+$$('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('au-lang',lang)}catch(e){};applyLang()});
+
+const still=()=>document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=x=>1-Math.pow(1-x,3);
+const prog=el=>{const r=el.getBoundingClientRect(),h=r.height-innerHeight;return h>0?clamp(-r.top/h):clamp((innerHeight-r.top)/(innerHeight+r.height))};
+const wide=()=>innerWidth>=980;
+
+/* étoiles de l'habitat nocturne */
+{const s=$('#stars');for(let i=0;i<70;i++){const b=document.createElement('b');b.style.left=Math.random()*100+'%';b.style.top=Math.random()*70+'%';b.style.animationDelay=(-Math.random()*3)+'s';b.style.opacity=.3+Math.random()*.7;s.appendChild(b)}}
+
+/* cartes */
+fetch('maps.json').then(r=>r.json()).then(M=>{
+  const w=M.world;$('#world').innerHTML=`<svg viewBox="0 0 ${w.W} ${w.H}"><path class="land" d="${w.land}"/>${w.legs.map((d,i)=>`<path class="leg" id="leg${i}" d="${d}"/>`).join('')}${Object.entries(w.pts).map(([k,[x,y]])=>`<g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="3.6"/><text x="${x+(k==='MUC'?8:k==='LUX'?-36:8)}" y="${y+(k==='MUC'?14:-8)}">${k}</text></g>`).join('')}</svg>`;
+  $$('#world .leg').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L});
+  const a=M.aus,P=a.pts,hub=[['Port Douglas','s-fourmile',-118,-6],['Hamilton Island','s-hamilton',12,4],['Brisbane','s-brisbane',12,5],['Sydney','s-sydney',12,5]];
+  $('#ausmap').innerHTML=`<svg viewBox="140 30 660 520"><path class="land" d="${a.land}"/><g class="pt"><circle class="ring" cx="${P['Port Douglas'][0]}" cy="${P['Port Douglas'][1]}" r="4"/></g>${hub.map(([n,id,dx,dy])=>`<g class="apt" data-go="${id}" tabindex="0" role="button" aria-label="${n}"><circle cx="${P[n][0]}" cy="${P[n][1]}" r="6"/><text x="${P[n][0]+dx}" y="${P[n][1]+dy}">${n}</text></g>`).join('')}<text x="${P['Cairns'][0]-150}" y="${P['Cairns'][1]+30}" fill="#93a79d" style="font:500 12px Inter;letter-spacing:.1em">TROPICAL NORTH QLD</text></svg>`;
+  $$('#ausmap .apt').forEach(g=>{const go=()=>document.getElementById(g.dataset.go).scrollIntoView({behavior:still()?'auto':'smooth'});g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter')go()}});
+  frame()}).catch(()=>{});
+$$('#places button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:still()?'auto':'smooth'}));
+
+/* journée type */
+const steps=$$('#dsteps li'),dpics=$$('#dpics img');let dIdx=-1;
+function setDay(i){if(i===dIdx)return;dIdx=i;steps.forEach((s,k)=>s.classList.toggle('on',k<=i&&k===i||k===i));dpics.forEach((p,k)=>p.classList.toggle('on',k===i));$('#dclock').textContent=steps[i].dataset.t;
+  const last=steps[i];$('#dbar').style.height=(last.offsetTop+14)+'px'}
+steps.forEach((s,i)=>s.onclick=()=>{const sec=$('#day'),r=sec.getBoundingClientRect(),h=r.height-innerHeight;scrollTo({top:scrollY+r.top+h*(i+.5)/steps.length,behavior:still()?'auto':'smooth'})});
+
+/* mots, missions, compétences, apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+const obs=()=>{$$('.rise,#missions li,#skills span').forEach((el,i)=>{if(el.closest('#missions,#skills'))el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)*90)+'ms';io.observe(el)})};
+
+/* défilement : une seule boucle */
+const hero=$('#hero'),beach=$('#beach'),koala=$('#koala'),htxt=$('#htxt'),ht2=$('#ht2'),diffph=$('#diffph'),habw=$('#habw'),habt=$('#habt'),reelw=$('#reelw'),reel=$('#reel'),day=$('#day');
+function sizes(){if(wide()){habw.style.setProperty('--th',(habt.children.length*100)+'vh');const extra=reel.scrollWidth-innerWidth;reelw.style.setProperty('--rh',(innerHeight+Math.max(0,extra))+'px')}else{habt.style.transform='';reel.style.transform=''}}
+function frame(){
+  const S=still();
+  // 1. ouverture
+  {const p=prog(hero);const a=clamp(p/0.35),b=clamp((p-.3)/.45),c=clamp((p-.72)/.2);
+   beach.style.transform=S?'':`scale(${1.18-.14*ease(a)}) translateY(${-3*a}%)`;
+   htxt.style.opacity=S?1:1-clamp((p-.18)/.2);htxt.style.transform=S?'':`translateY(${-60*clamp((p-.12)/.3)}px)`;
+   koala.style.clipPath=S?'circle(0% at 72% 52%)':`circle(${(ease(b)*140).toFixed(2)}% at 72% 52%)`;koala.firstElementChild.style.transform=S?'':`scale(${1.2-.2*b})`;
+   ht2.style.opacity=S?0:clamp((p-.55)/.15)*(1-c*.0);ht2.style.transform=`translateY(calc(-50% + ${30*(1-clamp((p-.55)/.2))}px))`}
+  // 2. photo qui se dévoile
+  if(diffph){const r=diffph.getBoundingClientRect(),k=S?1:clamp((innerHeight-r.top)/(innerHeight*.9));diffph.style.clipPath=`inset(${18*(1-k)}% ${12*(1-k)}% ${18*(1-k)}% ${12*(1-k)}% round 22px)`;diffph.firstElementChild.style.transform=`scale(${1.15-.15*k})`}
+  // 3. habitats : défilement horizontal
+  if(wide()){const p=prog(habw);habt.style.transform=`translateX(${-p*(habt.children.length-1)*100}vw)`;
+    // 6. galerie
+    const q=prog(reelw),ex=Math.max(0,reel.scrollWidth-innerWidth);reel.style.transform=`translateX(${-q*ex}px)`}
+  // 5. journée
+  {const p=prog(day);setDay(Math.min(steps.length-1,Math.floor(p*steps.length*0.999)))}
+  // 7. trajet dessiné au fil du défilement
+  {const w=$('#world');if(w){const r=w.getBoundingClientRect(),k=S?1:clamp((innerHeight*.85-r.top)/(r.height*1.1));$$('.leg',w).forEach((l,i)=>{const f=clamp(k*3-i);l.style.strokeDashoffset=l.dataset.l*(1-f)})}}
+  // scènes plein cadre
+  $$('.scene').forEach(sc=>{const p=prog(sc),im=sc.querySelector('img');im.style.transform=S?'':`translateY(${(p-.5)*-8}%) scale(${1.08-.08*p})`});
+  // mots
+  $$('.words').forEach(el=>{const r=el.getBoundingClientRect(),ws=el.querySelectorAll('.w'),k=S?1:clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));const n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))});
+}
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;frame()})}},{passive:true});
+addEventListener('resize',()=>{sizes();frame()});
+$$('#reel img').forEach(i=>i.addEventListener('load',()=>{sizes();frame()}));
+
+/* vidéo : lecture seulement quand elle est visible */
+{const v=$('#takeoff');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still()){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v)}
+
+/* agrandissement */
+const lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);let zs=[],zi=0;
+function openLb(i){zs=$$('img.zoomable');zi=i;const im=zs[zi];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbp.textContent=t(im.dataset.cap)||'';lb.classList.add('on');document.documentElement.style.overflow='hidden';$('.x',lb).focus()}
+function closeLb(){lb.classList.remove('on');document.documentElement.style.overflow=''}
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoomable');if(im){openLb($$('img.zoomable').indexOf(im))}});
+$('.x',lb).onclick=closeLb;$('.pv',lb).onclick=()=>openLb((zi-1+zs.length)%zs.length);$('.nx',lb).onclick=()=>openLb((zi+1)%zs.length);
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('.pv',lb).click();if(e.key==='ArrowRight')$('.nx',lb).click()});
+
+applyLang();sizes();obs();frame();
+</script>
+<script src="../site.js"></script>
+</body>
+</html>
