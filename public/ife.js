@@ -96,7 +96,7 @@
       if (k === 'LUX' || k === 'CNS') { const s = new T.Sprite(new T.SpriteMaterial({ map: ring, transparent: true, depthTest: false })); s.scale.setScalar(0.12); s.position.copy(p); scene.add(s); }
       const d = document.createElement('span'); d.textContent = k === 'MUC' ? '' : k; lbl.appendChild(d); return { p, d, k }; });
     // l'avion : A350 en 3D (modèle d'Alexandre, livrée Singapore Airlines repeinte), axe local : x = ailes, y = nez, z = haut. Repli : silhouette 2D
-    const PL = 0.62;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
+    const PL = el.clientWidth < 600 ? 0.48 : 0.4;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
     const plane = new T.Group(); plane.matrixAutoUpdate = false;
     // scène à part, dessinée par-dessus le globe : les ailes ne s'enfoncent jamais dans la Terre
     const sky = new T.Scene(); sky.add(plane, new T.AmbientLight(0xffffff, 1.5)); const key = new T.DirectionalLight(0xfff4e0, 2); sky.add(key, key.target);
@@ -112,37 +112,41 @@
       m.traverse((c) => { if (c.isMesh) c.material = new T.MeshStandardMaterial({ map: liv, color: 0xffffff, metalness: 0.05, roughness: 0.5, side: T.DoubleSide }); });
       plane.add(piv);
     } catch (e) { plane.add(new T.Mesh(new T.PlaneGeometry(0.4, 0.4), new T.MeshBasicMaterial({ map: planeTex(T), transparent: true, depthWrite: false }))); }
-    const share = [0.14, 0.5, 0.36], names = ['LUX → MUC', 'MUC → SIN', 'SIN → CNS'];
+    const names = ['LUX → MUC', 'MUC → SIN', 'SIN → CNS'];
     const ease = (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     let dist = 3.7; const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       dist = Math.hypot(1, 1 / (Math.tan(17 * Math.PI / 180) * Math.min(0.88, cam.aspect * 0.84)));  /* le globe entier tient toujours à l'écran */ };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let visible = true; const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }); io.observe(el);
     // caméra immobile, centrée entre le départ et l'arrivée (même cadrage que GlobalCareer)
-    const N = new T.Vector3(0, 1, 0), camDir = ll(12, 85).normalize(), BANK = 0.95, head = new T.Vector3(); let lastK = 0, lastT = 0; let first = true, t0 = null;
+    const N = new T.Vector3(0, 1, 0), camDir = ll(12, 85).normalize(), BANK = 0.3; let first = true, t0 = null, track = null;
+    // trajet vu de l'écran : l'avion a toujours la queue et le nez posés sur le trait
+    const FRONT = 0.7, build = () => {
+      cam.position.copy(camDir).multiplyScalar(dist); cam.up.copy(N); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+      const a = []; let s = 0;
+      legs.forEach((L, i) => { for (let j = i ? 1 : 0; j <= 200; j++) { const r = L.curve.getPointAt(j / 200).sub(cam.position), q = r.multiplyScalar((dist - FRONT) / -r.dot(camDir)).add(cam.position); if (a.length) s += q.distanceTo(a[a.length - 1].q); a.push({ q, s, i, f: j / 200 }); } });
+      track = { a, L: s, d: dist };
+    };
+    const on = (s) => { const a = track.a; let n = 1; while (n < a.length - 1 && a[n].s < s) n++; const A = a[n - 1], B = a[n], u = Math.min(1, Math.max(0, (s - A.s) / (B.s - A.s || 1))); return { q: A.q.clone().lerp(B.q, u), i: B.i, f: A.i === B.i ? A.f + (B.f - A.f) * u : B.f * u }; };
     return new Promise((res) => {
       const stop = () => { ro.disconnect(); io.disconnect(); R.dispose(); res(); };
       const step = (t) => {
         if (el.dataset.stop || !el.isConnected) return stop();
         requestAnimationFrame(step); if (!visible && !first) return;
         t0 = t0 ?? t; let k = (t - t0) / ms; if (o.loop) k = k % 1.25; const end = !o.loop && k >= 1; k = Math.min(1, k);
-        cam.position.copy(camDir).multiplyScalar(dist); cam.up.copy(N); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
-        const g = ease(k); let i = 0, acc = 0; while (i < 2 && g > acc + share[i]) { acc += share[i]; i++; }
-        const f = Math.min(1, (g - acc) / share[i]);
-        legs.forEach((L, j) => L.done.geometry.setDrawRange(0, j < i ? L.cnt : j > i ? 0 : Math.floor(L.cnt * f / 6) * 6));
-        const C = legs[i].curve, p = C.getPointAt(Math.min(0.9999, f)), toCam = cam.position.clone().sub(p).normalize(), dir = C.getTangentAt(Math.min(0.9999, f)).projectOnPlane(p.clone().normalize()).projectOnPlane(toCam).normalize();
-        // cap lissé : virage progressif aux escales
-        if (head.lengthSq() < 0.1 || k < lastK) head.copy(dir); else head.lerp(dir, 1 - Math.exp((lastT - t) / 120)); lastK = k; lastT = t;
-        const fw = head.clone().projectOnPlane(toCam).normalize(), x0 = new T.Vector3().crossVectors(fw, toCam);
-        // l'avion est présenté face à l'écran, incliné sur l'aile : on voit le titre et la dérive, pas seulement le toit blanc
-        const u2 = toCam.clone().multiplyScalar(Math.cos(BANK)).addScaledVector(x0, -Math.sin(BANK)), x = new T.Vector3().crossVectors(fw, u2); plane.matrix.makeBasis(x, fw, u2); plane.matrix.setPosition(p);
+        if (!track || track.d !== dist) build();
+        const g = ease(k), c = PL / 2 + g * (track.L - PL), { i, f } = on(g * track.L), mid = on(c), tail = on(c - PL / 2).q, nose = on(c + PL / 2).q;
+        legs.forEach((L, j) => L.done.geometry.setDrawRange(0, j < mid.i ? L.cnt : j > mid.i ? 0 : Math.floor(L.cnt * mid.f / 6) * 6));
+        // vu du dessus, dans l'axe du trajet, à peine incliné pour laisser voir les bandes et le titre
+        const fw = nose.clone().sub(tail).normalize(), x0 = new T.Vector3().crossVectors(fw, camDir), p = nose.clone().add(tail).multiplyScalar(0.5);
+        const u2 = camDir.clone().multiplyScalar(Math.cos(BANK)).addScaledVector(x0, -Math.sin(BANK)), x = new T.Vector3().crossVectors(fw, u2); plane.matrix.makeBasis(x, fw, u2); plane.matrix.setPosition(p);
         const gone = KM.slice(0, i).reduce((s, v) => s + v, 0) + KM[i] * f;
         km.textContent = fmt(TOT - gone) + ' km'; lg.textContent = names[i]; bar.style.width = (gone / TOT * 100) + '%';
          
         sun.position.copy(cam.position).add(new T.Vector3().crossVectors(N, camDir).multiplyScalar(-1.6)).addScaledVector(N, 1.4);
         key.position.copy(sun.position); R.autoClear = true; R.render(scene, cam); R.autoClear = false; R.clearDepth(); R.render(sky, cam); first = false;
         const W = el.clientWidth, H = el.clientHeight, cd = cam.position.clone().normalize();
-        tags.forEach(({ p: q, d }) => { const v = q.clone().project(cam), vis = q.distanceTo(p) > PL * 0.55 && q.clone().normalize().dot(cd) > 0.15 && v.z < 1;
+        tags.forEach(({ p: q, d }) => { const v = q.clone().project(cam), vis = q.clone().normalize().dot(cd) > 0.15 && v.z < 1;
           d.style.opacity = vis ? 1 : 0; d.style.transform = `translate(${(v.x * 0.5 + 0.5) * W + (d.textContent === 'CNS' ? -14 : 8)}px,${(-v.y * 0.5 + 0.5) * H + (d.textContent === 'CNS' ? 22 : -26)}px)`; });
         if (end) { el.dataset.stop = 1; }
       };
