@@ -85,7 +85,7 @@
     // trajet : grands cercles, l'arc monte un peu au-dessus de la surface
     const ll = (la, lo, r = 1) => { const a = (lo + 180) / 360 * Math.PI * 2, t = (90 - la) * Math.PI / 180; return new T.Vector3(-Math.cos(a) * Math.sin(t) * r, Math.cos(t) * r, Math.sin(a) * Math.sin(t) * r); };
     const legs = [0, 1, 2].map((i) => { const A = ll(...APT[ORDER[i]]), B = ll(...APT[ORDER[i + 1]]), w = A.angleTo(B), n = Math.max(24, Math.round(w * 160)), pts = [];
-      for (let j = 0; j <= n; j++) { const t = j / n, s = Math.sin(w), p = A.clone().multiplyScalar(Math.sin((1 - t) * w) / s).add(B.clone().multiplyScalar(Math.sin(t * w) / s)); pts.push(p.normalize().multiplyScalar(1.004 + 0.09 * w * Math.sin(Math.PI * t))); }
+      for (let j = 0; j <= n; j++) { const t = j / n, s = Math.sin(w), p = A.clone().multiplyScalar(Math.sin((1 - t) * w) / s).add(B.clone().multiplyScalar(Math.sin(t * w) / s)); pts.push(p.normalize().multiplyScalar(1.006 + 0.12 * Math.min(1, w) * Math.sin(Math.PI * t))); }
       const curve = new T.CatmullRomCurve3(pts), tube = new T.TubeGeometry(curve, n * 2, 0.0042, 8, false);
       const done = new T.Mesh(tube, new T.MeshBasicMaterial({ color: 0xffd23f })); done.geometry.setDrawRange(0, 0); scene.add(done);
       const rest = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(n * 2)), new T.LineDashedMaterial({ color: 0xe9eefc, dashSize: 0.012, gapSize: 0.012, transparent: true, opacity: 0.55 })); rest.computeLineDistances(); scene.add(rest);
@@ -95,7 +95,7 @@
       const d = document.createElement('span'); d.textContent = k; lbl.appendChild(d); return { p, d, k }; });
     // l'avion : silhouette posée tangente au trajet
     // l'avion : A350 en 3D (modèle d'Alexandre, livrée retirée), axe local : x = ailes, y = nez, z = haut. Repli : silhouette 2D
-    const PL = 0.085;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
+    const PL = 0.27;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
     const plane = new T.Group(); plane.matrixAutoUpdate = false; scene.add(plane);
     try {
       const { GLTFLoader } = await import(BASE + 'vendor/GLTFLoader.js');
@@ -124,7 +124,7 @@
         const f = Math.min(1, (g - acc) / share[i]);
         legs.forEach((L, j) => L.done.geometry.setDrawRange(0, j < i ? L.cnt : j > i ? 0 : Math.floor(L.cnt * f / 6) * 6));
         const C = legs[i].curve, p = C.getPointAt(Math.min(0.9999, f)), up = p.clone().normalize(), fw = C.getTangentAt(Math.min(0.9999, f)).projectOnPlane(up).normalize();
-        const x = new T.Vector3().crossVectors(fw, up); plane.matrix.makeBasis(x, fw, up); plane.matrix.setPosition(p.clone().add(up.clone().multiplyScalar(0.006)));
+        const x = new T.Vector3().crossVectors(fw, up); plane.matrix.makeBasis(x, fw, up); plane.matrix.setPosition(p.clone().add(up.clone().multiplyScalar(0.02)));
         const gone = KM.slice(0, i).reduce((s, v) => s + v, 0) + KM[i] * f;
         km.textContent = fmt(TOT - gone) + ' km'; lg.textContent = names[i]; bar.style.width = (gone / TOT * 100) + '%';
         // caméra : derrière l'avion et au-dessus, recule pendant le long segment, la Terre tourne sous l'avion
@@ -132,7 +132,7 @@
         // direction de vue = moyenne du trajet autour de l'avion (fenêtre glissante) : mouvement régulier, sans à-coup aux escales
         tmp.set(0, 0, 0); for (let d = -0.12; d <= 0.1201; d += 0.02) tmp.add(at(Math.min(1, Math.max(0, g + d))));
         tmp.normalize().addScaledVector(N, 0.16).normalize(); camDir.copy(tmp);
-        cam.position.copy(camDir).multiplyScalar(2.55); cam.up.copy(N); cam.lookAt(0, 0, 0);
+        cam.position.copy(camDir).multiplyScalar(3.35); cam.up.copy(N); cam.lookAt(0, 0, 0);
         sun.position.copy(cam.position).add(new T.Vector3().crossVectors(N, camDir).multiplyScalar(-1.6)).addScaledVector(N, 1.4);
         R.render(scene, cam); first = false;
         const W = el.clientWidth, H = el.clientHeight, cd = cam.position.clone().normalize();
