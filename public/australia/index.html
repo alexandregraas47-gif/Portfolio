@@ -197,7 +197,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.04em;color:#a9b8b0;marg
 .codes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .codes b{font:800 1.5rem var(--disp);letter-spacing:-.02em}
 .codes i{font-style:normal;color:var(--sun)}
-.ifebox{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#050f22;box-shadow:0 30px 70px -30px #000}
+.ifebox{position:relative;width:100%;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#050f22;box-shadow:0 30px 70px -30px #000}
 .aus{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(60px,10vh,120px)}
 .aus .places{list-style:none;margin:0;padding:0}
 .aus .places li{border-top:1px solid #ffffff18}
@@ -456,11 +456,10 @@ body.still .skills span{opacity:1}
     <p class="kick"><b>07</b> · <span data-i="k7">Beyond Port Douglas</span></p>
     <h2 id="h7b" data-i="h7">16,000 km <em>from Berlin.</em></h2>
     <div class="route">
-      <div class="mapbox" id="world" role="img" data-i-aria="worldAria" aria-label="Map of the route Luxembourg, Munich, Singapore, Cairns"></div>
+      <div class="ifebox" id="ifebox" role="img" data-i-aria="worldAria" aria-label="In-flight map of the route Luxembourg, Munich, Singapore, Cairns"></div>
       <div>
         <div class="codes" aria-label="LUX, MUC, SIN, CNS"><b>LUX</b><i>→</i><b>MUC</b><i>→</i><b>SIN</b><i>→</i><b>CNS</b></div>
         <p data-i="p7">Luxembourg, Munich, Singapore, then Cairns, the gateway to Tropical North Queensland — and the same way back. Port Douglas is about an hour's drive north.</p>
-        <div class="ifebox" id="ifebox" aria-label="In-flight map of the route"></div>
       </div>
     </div>
     <div class="aus">
@@ -628,7 +627,7 @@ const wide=()=>innerWidth>=980;
 /* cartes */
 fetch('maps.json').then(r=>r.json()).then(M=>{
   {const box=$('#ifebox');let on=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on&&window.agIFE){on=true;agIFE(box,M.world,{ms:6000,loop:!still()})}}),{threshold:.3}).observe(box)}
-  const w=M.world;$('#world').innerHTML=`<svg viewBox="0 0 ${w.W} ${w.H}"><path class="land" d="${w.land}"/>${w.legs.map((d,i)=>`<path class="leg" id="leg${i}" d="${d}"/>`).join('')}${Object.entries(w.pts).map(([k,[x,y]])=>`<g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="3.6"/><text x="${x+(k==='MUC'?8:k==='LUX'?-36:8)}" y="${y+(k==='MUC'?14:-8)}">${k}</text></g>`).join('')}</svg>`;
+  const w=M.world;if($('#world'))$('#world').innerHTML=`<svg viewBox="0 0 ${w.W} ${w.H}"><path class="land" d="${w.land}"/>${w.legs.map((d,i)=>`<path class="leg" id="leg${i}" d="${d}"/>`).join('')}${Object.entries(w.pts).map(([k,[x,y]])=>`<g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="3.6"/><text x="${x+(k==='MUC'?8:k==='LUX'?-36:8)}" y="${y+(k==='MUC'?14:-8)}">${k}</text></g>`).join('')}</svg>`;
   $$('#world .leg').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L});
   const a=M.aus,P=a.pts,hub=[['Port Douglas','s-fourmile',-118,-6],['Hamilton Island','s-hamilton',12,4],['Brisbane','s-brisbane',12,5],['Sydney','s-sydney',12,5]];
   $('#ausmap').innerHTML=`<svg viewBox="140 30 660 520"><path class="land" d="${a.land}"/><g class="pt"><circle class="ring" cx="${P['Port Douglas'][0]}" cy="${P['Port Douglas'][1]}" r="4"/></g>${hub.map(([n,id,dx,dy])=>`<g class="apt" data-go="${id}" tabindex="0" role="button" aria-label="${n}"><circle cx="${P[n][0]}" cy="${P[n][1]}" r="6"/><text x="${P[n][0]+dx}" y="${P[n][1]+dy}">${n}</text></g>`).join('')}<text x="${P['Cairns'][0]-150}" y="${P['Cairns'][1]+30}" fill="#93a79d" style="font:500 12px Inter;letter-spacing:.1em">TROPICAL NORTH QLD</text></svg>`;

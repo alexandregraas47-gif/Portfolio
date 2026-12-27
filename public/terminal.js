@@ -109,6 +109,7 @@
     const ims = [];
     au.querySelectorAll('[data-bg]').forEach((e) => { const u = port && e.dataset.bgv ? e.dataset.bgv : e.dataset.bg; const im = new Image(); im.src = u; ims.push(im); e.style.backgroundImage = `url("${u}")`; });
     au.querySelectorAll('img[data-src]').forEach((e) => { e.src = e.dataset.src; ims.push(e); });
+    if (window.agIFEPreload) window.agIFEPreload();
     const mp = fetch('australia/maps.json').then((r) => r.json()).then((m) => (auMaps = m)).catch(() => null);
     return (auDone = Promise.all([mp, ...ims.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))]));
   }
