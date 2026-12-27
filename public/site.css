@@ -126,3 +126,6 @@ em,q,cite,.ag-serif,[class*="serif"]{font-style:normal!important;font-family:var
 h1 em,h2 em,h3 em,.ag-disp em,.ag-serif{font-weight:inherit!important;letter-spacing:inherit!important}
 
 button,input,select,textarea{font-family:inherit}
+.ife3 .ife-top,.ife3 .ife-bot{background:none;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.ife3 .ife-bot{display:flex;justify-content:space-between}
+.ife3 small.ife-leg{display:block;margin-top:4px;color:#c7d3ef;font-size:.85em}

@@ -127,7 +127,7 @@
     const phs = [...au.querySelectorAll('.ph')], fw = document.getElementById('ifew');
     au.className = 'au-tr on'; void au.offsetWidth; au.classList.add('v1'); ov.className = 'boarding on s3';
     // séquence 1 : l'écran de vol, l'avion fait le trajet Luxembourg → Cairns
-    if (auMaps && window.agIFE) await window.agIFE(fw, auMaps.world, { ms: 4200 }); else await wait(1500);
+    if (auMaps && window.agIFE) await window.agIFE(fw, auMaps.world, { ms: 5600 }); else await wait(1500);
     await wait(250); if (ov.dataset.skip) return;
     au.className = 'au-tr on v2'; await wait(1900); if (ov.dataset.skip) return;   // Four Mile Beach, en couches
     au.className = 'au-tr on v3'; await wait(1700); if (ov.dataset.skip) return;   // le koala se dévoile

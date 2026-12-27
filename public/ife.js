@@ -1,5 +1,5 @@
 /* Écran de divertissement en vol (IFE) : globe 3D (imagerie satellite NASA Blue Marble avec relief, three.js),
-   un avion long-courrier suit le trajet LUX → MUC → SIN → CNS, la caméra l'accompagne.
+   un A350 suit le trajet LUX → MUC → SIN → CNS, caméra fixe sur le globe entier.
    Sans WebGL : repli sur la carte plane (ife2d).
    Distances réelles (orthodromie) : 431 + 10 057 + 5 007 km. Aucune autre donnée inventée.
    agIFE(conteneur, maps.world, { ms, loop }) → Promise résolue à l'arrivée (sauf en boucle). */
@@ -61,13 +61,13 @@
     const T = await three();
     const ms = o.ms || 4200;
     el.innerHTML = `<div class="ife ife3"><canvas class="ife-gl"></canvas><div class="ife-lbl"></div>
-      <div class="ife-top"><span><b>AG 007</b> · Luxembourg → Cairns</span><span class="ife-live">● Flight map</span></div>
-      <div class="ife-bot"><div><small>Distance to destination</small><b class="ife-km">${fmt(TOT)} km</b></div><div><small>Current leg</small><b class="ife-leg">LUX → MUC</b></div><div><small>Local time in Cairns</small><b>${tz()}</b></div></div>
+      <div class="ife-top"><span><b>AG 007</b> · Luxembourg → Cairns<small class="ife-leg">LUX → MUC</small></span><span class="ife-live">● Flight map</span></div>
+      <div class="ife-bot"><div><small>Distance to destination</small><b class="ife-km">${fmt(TOT)} km</b></div><div><small>Local time in Cairns</small><b>${tz()}</b></div></div>
       <div class="ife-bar"><i></i></div><span class="ife-cr">Imagery: NASA Blue Marble</span></div>`;
     const cv = el.querySelector('canvas'), lbl = el.querySelector('.ife-lbl'), km = el.querySelector('.ife-km'), lg = el.querySelector('.ife-leg'), bar = el.querySelector('.ife-bar i');
     const R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
     R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.outputColorSpace = T.SRGBColorSpace;
-    const scene = new T.Scene(); scene.background = new T.Color(0x030a18);
+    const scene = new T.Scene(); scene.background = new T.Color(0x040a15);
     const cam = new T.PerspectiveCamera(34, 1, 0.01, 50);
     const load = (u, srgb) => texCache[u] || (texCache[u] = new Promise((r) => new T.TextureLoader().load(BASE + u, (t) => { if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); r(t); }, undefined, () => r(null))));
     const [map, nrm, spec] = await Promise.all([load('earth/satellite.webp', true), load('earth/relief-normal.webp'), load('earth/oceans.webp')]);
@@ -77,7 +77,7 @@
     // atmosphère : halo bleu sur le pourtour
     scene.add(new T.Mesh(new T.SphereGeometry(1.03, 96, 64), new T.ShaderMaterial({ side: T.BackSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
       vertexShader: 'varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
-      fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float d=abs(dot(n,v));float f=smoothstep(0.,.45,d)*pow(1.-d,2.2);gl_FragColor=vec4(.38,.64,1.,1.)*f*1.6;}' })));
+      fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float d=abs(dot(n,v));float f=smoothstep(0.,.45,d)*pow(1.-d,2.2);gl_FragColor=vec4(.38,.64,1.,1.)*f*2.8;}' })));
     // étoiles discrètes
     { const g = new T.BufferGeometry(), a = []; for (let i = 0; i < 1400; i++) { const v = new T.Vector3().randomDirection().multiplyScalar(18 + Math.random() * 10); a.push(v.x, v.y, v.z); } g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); scene.add(new T.Points(g, new T.PointsMaterial({ color: 0x9fb4e8, size: 0.035, transparent: true, opacity: 0.7 }))); }
     scene.add(new T.AmbientLight(0xffffff, 0.55));
@@ -85,65 +85,71 @@
     // trajet : grands cercles, l'arc monte un peu au-dessus de la surface
     const ll = (la, lo, r = 1) => { const a = (lo + 180) / 360 * Math.PI * 2, t = (90 - la) * Math.PI / 180; return new T.Vector3(-Math.cos(a) * Math.sin(t) * r, Math.cos(t) * r, Math.sin(a) * Math.sin(t) * r); };
     const legs = [0, 1, 2].map((i) => { const A = ll(...APT[ORDER[i]]), B = ll(...APT[ORDER[i + 1]]), w = A.angleTo(B), n = Math.max(24, Math.round(w * 160)), pts = [];
-      for (let j = 0; j <= n; j++) { const t = j / n, s = Math.sin(w), p = A.clone().multiplyScalar(Math.sin((1 - t) * w) / s).add(B.clone().multiplyScalar(Math.sin(t * w) / s)); pts.push(p.normalize().multiplyScalar(1.006 + 0.12 * Math.min(1, w) * Math.sin(Math.PI * t))); }
-      const curve = new T.CatmullRomCurve3(pts), tube = new T.TubeGeometry(curve, n * 2, 0.0042, 8, false);
-      const done = new T.Mesh(tube, new T.MeshBasicMaterial({ color: 0xffd23f })); done.geometry.setDrawRange(0, 0); scene.add(done);
-      const rest = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(n * 2)), new T.LineDashedMaterial({ color: 0xe9eefc, dashSize: 0.012, gapSize: 0.012, transparent: true, opacity: 0.55 })); rest.computeLineDistances(); scene.add(rest);
+      for (let j = 0; j <= n; j++) { const t = j / n, s = Math.sin(w), p = A.clone().multiplyScalar(Math.sin((1 - t) * w) / s).add(B.clone().multiplyScalar(Math.sin(t * w) / s)); pts.push(p.normalize().multiplyScalar(1.006 + 0.05 * Math.min(1, w) * Math.sin(Math.PI * t))); }
+      const curve = new T.CatmullRomCurve3(pts), tube = new T.TubeGeometry(curve, n * 2, 0.0065, 8, false);
+      const done = new T.Mesh(tube, new T.MeshBasicMaterial({ color: 0xffdc9a })); done.geometry.setDrawRange(0, 0); scene.add(done);
+      const rest = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(n * 2)), new T.LineDashedMaterial({ color: 0xffe6b8, dashSize: 0.03, gapSize: 0.022, transparent: true, opacity: 0.75 })); rest.computeLineDistances(); scene.add(rest);
       return { curve, done, cnt: tube.index.count }; });
     // aéroports : points lumineux + étiquettes
+    const ring = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.strokeStyle = 'rgba(255,226,174,.75)'; x.lineWidth = 9; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.stroke(); x.fillStyle = '#ffe2ae'; x.beginPath(); x.arc(64, 64, 22, 0, 7); x.fill(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
     const tags = ORDER.map((k) => { const p = ll(...APT[k], 1.003), m = new T.Mesh(new T.SphereGeometry(0.008, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff })); m.position.copy(p); scene.add(m);
-      const d = document.createElement('span'); d.textContent = k; lbl.appendChild(d); return { p, d, k }; });
-    // l'avion : silhouette posée tangente au trajet
-    // l'avion : A350 en 3D (modèle d'Alexandre, livrée retirée), axe local : x = ailes, y = nez, z = haut. Repli : silhouette 2D
-    const PL = 0.27;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
-    const plane = new T.Group(); plane.matrixAutoUpdate = false; scene.add(plane);
+      if (k === 'LUX' || k === 'CNS') { const s = new T.Sprite(new T.SpriteMaterial({ map: ring, transparent: true, depthTest: false })); s.scale.setScalar(0.12); s.position.copy(p); scene.add(s); }
+      const d = document.createElement('span'); d.textContent = k === 'MUC' ? '' : k; lbl.appendChild(d); return { p, d, k }; });
+    // l'avion : A350 en 3D (modèle d'Alexandre, livrée Singapore Airlines repeinte), axe local : x = ailes, y = nez, z = haut. Repli : silhouette 2D
+    const PL = 0.62;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
+    const plane = new T.Group(); plane.matrixAutoUpdate = false;
+    // scène à part, dessinée par-dessus le globe : les ailes ne s'enfoncent jamais dans la Terre
+    const sky = new T.Scene(); sky.add(plane, new T.AmbientLight(0xffffff, 1.5)); const key = new T.DirectionalLight(0xfff4e0, 2); sky.add(key, key.target);
     try {
       const { GLTFLoader } = await import(BASE + 'vendor/GLTFLoader.js');
-      const gl = await new GLTFLoader().loadAsync(BASE + 'earth/a350.glb'), m = gl.scene;
+      const [{ default: b64 }, liv] = await Promise.all([import(BASE + 'earth/a350.js'), load('earth/a350-sia.webp', true)]);
+      if (liv) { liv.flipY = false; liv.needsUpdate = true; }
+      const gl = await new GLTFLoader().parseAsync(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer, ''), m = gl.scene;
       const box = new T.Box3().setFromObject(m), sz = box.getSize(new T.Vector3()), ctr = box.getCenter(new T.Vector3());
       m.position.sub(ctr); const piv = new T.Group(); piv.add(m);
       // le modèle arrive nez vers -Z, haut vers +Y : on le tourne dans le repère de l'avion
-      piv.rotation.set(Math.PI / 2, 0, Math.PI); piv.scale.setScalar(PL / Math.max(sz.x, sz.y, sz.z));
-      m.traverse((c) => { if (c.isMesh) c.material = new T.MeshStandardMaterial({ color: 0xf2f4f7, metalness: 0.2, roughness: 0.42 }); });
+      piv.rotation.set(Math.PI / 2, 0, 0); piv.scale.setScalar(PL / Math.max(sz.x, sz.y, sz.z));
+      m.traverse((c) => { if (c.isMesh) c.material = new T.MeshStandardMaterial({ map: liv, color: 0xffffff, metalness: 0.05, roughness: 0.5, side: T.DoubleSide }); });
       plane.add(piv);
-    } catch (e) { plane.add(new T.Mesh(new T.PlaneGeometry(0.075, 0.075), new T.MeshBasicMaterial({ map: planeTex(T), transparent: true, depthWrite: false }))); }
+    } catch (e) { plane.add(new T.Mesh(new T.PlaneGeometry(0.4, 0.4), new T.MeshBasicMaterial({ map: planeTex(T), transparent: true, depthWrite: false }))); }
     const share = [0.14, 0.5, 0.36], names = ['LUX → MUC', 'MUC → SIN', 'SIN → CNS'];
     const ease = (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-    const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    let dist = 3.7; const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      dist = Math.hypot(1, 1 / (Math.tan(17 * Math.PI / 180) * Math.min(0.88, cam.aspect * 0.84)));  /* le globe entier tient toujours à l'écran */ };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let visible = true; const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }); io.observe(el);
-    const at = (gg) => { let i = 0, acc = 0; while (i < 2 && gg > acc + share[i]) { acc += share[i]; i++; } return legs[i].curve.getPointAt(Math.min(0.9999, Math.max(0, (gg - acc) / share[i]))).normalize(); };
-    const camDir = new T.Vector3(), tmp = new T.Vector3(), N = new T.Vector3(0, 1, 0); let first = true, t0 = null;
+    // caméra immobile, centrée entre le départ et l'arrivée (même cadrage que GlobalCareer)
+    const N = new T.Vector3(0, 1, 0), camDir = ll(12, 85).normalize(), BANK = 0.95, head = new T.Vector3(); let lastK = 0, lastT = 0; let first = true, t0 = null;
     return new Promise((res) => {
       const stop = () => { ro.disconnect(); io.disconnect(); R.dispose(); res(); };
       const step = (t) => {
         if (el.dataset.stop || !el.isConnected) return stop();
         requestAnimationFrame(step); if (!visible && !first) return;
         t0 = t0 ?? t; let k = (t - t0) / ms; if (o.loop) k = k % 1.25; const end = !o.loop && k >= 1; k = Math.min(1, k);
+        cam.position.copy(camDir).multiplyScalar(dist); cam.up.copy(N); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
         const g = ease(k); let i = 0, acc = 0; while (i < 2 && g > acc + share[i]) { acc += share[i]; i++; }
         const f = Math.min(1, (g - acc) / share[i]);
         legs.forEach((L, j) => L.done.geometry.setDrawRange(0, j < i ? L.cnt : j > i ? 0 : Math.floor(L.cnt * f / 6) * 6));
-        const C = legs[i].curve, p = C.getPointAt(Math.min(0.9999, f)), up = p.clone().normalize(), fw = C.getTangentAt(Math.min(0.9999, f)).projectOnPlane(up).normalize();
-        const x = new T.Vector3().crossVectors(fw, up); plane.matrix.makeBasis(x, fw, up); plane.matrix.setPosition(p.clone().add(up.clone().multiplyScalar(0.02)));
+        const C = legs[i].curve, p = C.getPointAt(Math.min(0.9999, f)), toCam = cam.position.clone().sub(p).normalize(), dir = C.getTangentAt(Math.min(0.9999, f)).projectOnPlane(p.clone().normalize()).projectOnPlane(toCam).normalize();
+        // cap lissé : virage progressif aux escales
+        if (head.lengthSq() < 0.1 || k < lastK) head.copy(dir); else head.lerp(dir, 1 - Math.exp((lastT - t) / 120)); lastK = k; lastT = t;
+        const fw = head.clone().projectOnPlane(toCam).normalize(), x0 = new T.Vector3().crossVectors(fw, toCam);
+        // l'avion est présenté face à l'écran, incliné sur l'aile : on voit le titre et la dérive, pas seulement le toit blanc
+        const u2 = toCam.clone().multiplyScalar(Math.cos(BANK)).addScaledVector(x0, -Math.sin(BANK)), x = new T.Vector3().crossVectors(fw, u2); plane.matrix.makeBasis(x, fw, u2); plane.matrix.setPosition(p);
         const gone = KM.slice(0, i).reduce((s, v) => s + v, 0) + KM[i] * f;
         km.textContent = fmt(TOT - gone) + ' km'; lg.textContent = names[i]; bar.style.width = (gone / TOT * 100) + '%';
-        // caméra : derrière l'avion et au-dessus, recule pendant le long segment, la Terre tourne sous l'avion
-        // vue fixe façon écran de bord : nord en haut, distance constante, la Terre tourne lentement pour garder l'avion à l'écran
-        // direction de vue = moyenne du trajet autour de l'avion (fenêtre glissante) : mouvement régulier, sans à-coup aux escales
-        tmp.set(0, 0, 0); for (let d = -0.12; d <= 0.1201; d += 0.02) tmp.add(at(Math.min(1, Math.max(0, g + d))));
-        tmp.normalize().addScaledVector(N, 0.16).normalize(); camDir.copy(tmp);
-        cam.position.copy(camDir).multiplyScalar(3.35); cam.up.copy(N); cam.lookAt(0, 0, 0);
+         
         sun.position.copy(cam.position).add(new T.Vector3().crossVectors(N, camDir).multiplyScalar(-1.6)).addScaledVector(N, 1.4);
-        R.render(scene, cam); first = false;
+        key.position.copy(sun.position); R.autoClear = true; R.render(scene, cam); R.autoClear = false; R.clearDepth(); R.render(sky, cam); first = false;
         const W = el.clientWidth, H = el.clientHeight, cd = cam.position.clone().normalize();
-        tags.forEach(({ p: q, d }) => { const v = q.clone().project(cam), vis = q.clone().normalize().dot(cd) > 0.15 && v.z < 1;
-          d.style.opacity = vis ? 1 : 0; d.style.transform = `translate(${(v.x * 0.5 + 0.5) * W + 8}px,${(-v.y * 0.5 + 0.5) * H - 18}px)`; });
+        tags.forEach(({ p: q, d }) => { const v = q.clone().project(cam), vis = q.distanceTo(p) > PL * 0.55 && q.clone().normalize().dot(cd) > 0.15 && v.z < 1;
+          d.style.opacity = vis ? 1 : 0; d.style.transform = `translate(${(v.x * 0.5 + 0.5) * W + (d.textContent === 'CNS' ? -14 : 8)}px,${(-v.y * 0.5 + 0.5) * H + (d.textContent === 'CNS' ? 22 : -26)}px)`; });
         if (end) { el.dataset.stop = 1; }
       };
       requestAnimationFrame(step);
     });
   }
-  window.agIFEPreload = () => { three().catch(() => {}); ['earth/satellite.webp', 'earth/relief-normal.webp', 'earth/oceans.webp'].forEach((u) => { const i = new Image(); i.src = BASE + u; }); };
+  window.agIFEPreload = () => { three().catch(() => {}); ['earth/satellite.webp', 'earth/relief-normal.webp', 'earth/oceans.webp', 'earth/a350-sia.webp'].forEach((u) => { const i = new Image(); i.src = BASE + u; }); };
   window.agIFE = (el, w, o = {}) => {
     delete el.dataset.stop;
     let gl = false; try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
