@@ -3,191 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KSI × Saturn · Alexandre Graas — case study</title>
-<meta name="description" content="KSI × Saturn — Luxury at altitude, grounded in reality. A case study from Alexandre Graas's portfolio.">
+<title>KSI × Saturn · Alexandre Graas</title>
+<meta name="description" content="KSI × Saturn: Alexandre Graas&#x27;s role, the project and the extras.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
-<style>
-/* variables reprises par les modules interactifs */
-:root{--bg:var(--jet);--bg2:var(--jet2);--panel:var(--jet3);--text:var(--pearl);--muted:var(--mute);--accent:var(--gold);--accent2:var(--red);--on:var(--jet);--r:24px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-section{padding:clamp(100px,16vh,180px) 0;position:relative}
-.alt{background:var(--jet2)}
-h2,h3{font-family:var(--disp);letter-spacing:-.04em;margin:0}
-.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.01em;text-transform:none;color:var(--gold);margin:0}
-.lead{color:var(--pearl2);font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:60ch}
-.mt{margin-top:50px}
-.badge{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.01em;text-transform:none;padding:7px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(9,9,11,.55);color:var(--pearl2);backdrop-filter:blur(8px);white-space:nowrap}
-.b-anim{border-color:var(--gold);color:var(--gold2)}
-
-/* 1 · ouverture */
-.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(40px,7vh,80px);overflow:hidden;background:#000}
-.hero .bg{position:absolute;inset:-4%;background:center/cover;animation:kb 30s ease-in-out infinite alternate;will-change:transform}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--jet) 4%,rgba(9,9,11,.55) 45%,rgba(20,32,90,.25) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hero h1{font:800 clamp(3.4rem,12vw,11.5rem)/.86 var(--disp);letter-spacing:-.06em;margin:16px 0 0}
-.hero .tag{font-family:var(--serif);font-style:normal;font-size:clamp(1.6rem,3.4vw,3rem);margin:14px 0 0;line-height:1.1}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(30px,6vh,60px);padding-top:22px;border-top:1px solid var(--line)}
-.meta b{display:block;font:600 11px var(--sans);letter-spacing:.01em;text-transform:none;color:var(--mute);margin-bottom:6px}
-.meta span{font-size:15px}
-.hero .badge{position:absolute;right:clamp(20px,4vw,48px);top:84px;z-index:3}
-@media(max-width:760px){.meta{grid-template-columns:1fr 1fr}}
-
-/* 2 · contexte */
-.intro{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(30px,6vw,90px)}
-.intro h2{font:800 clamp(2.8rem,7vw,6.4rem)/.92 var(--disp);letter-spacing:-.05em}
-.intro .txt{font:400 clamp(1.25rem,2.2vw,1.9rem)/1.35 var(--sans);letter-spacing:-.015em;margin:36px 0 0}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(70px,12vh,120px);border-top:1px solid var(--line)}
-.nums div{padding:26px 16px 0 0}
-.nums b{display:block;font:800 clamp(2.8rem,6vw,5.4rem)/1 var(--disp);letter-spacing:-.05em}
-.nums span{color:var(--mute);font-size:14px}
-@media(max-width:760px){.intro{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr;row-gap:28px}}
-
-/* 3 · plein écran */
-.xp .cap .badge{margin-bottom:12px}
-
-/* 4 · points forts : lignes numérotées */
-.hl{margin-top:clamp(50px,8vh,90px)}
-.row{display:grid;grid-template-columns:90px 1.1fr 1.4fr;gap:clamp(16px,3vw,40px);padding:clamp(28px,4vh,44px) 0;border-top:1px solid var(--line);position:relative}
-.row:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
-.row.on:before{transform:scaleX(1)}
-.row i{font:400 14px var(--sans);font-style:normal;color:var(--gold2);padding-top:10px}
-.row h3{font:600 clamp(1.6rem,3vw,2.6rem)/1.05 var(--disp);letter-spacing:-.035em}
-.row p{color:var(--pearl2);margin:6px 0 0;font-size:clamp(1rem,1.3vw,1.12rem)}
-.row p b{color:var(--pearl)}
-@media(max-width:760px){.row{grid-template-columns:1fr}.row i{padding:0}}
-.big{font:800 clamp(2.8rem,8vw,7rem)/.9 var(--disp);letter-spacing:-.05em}
-
-/* 6 · galerie qui glisse */
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px clamp(20px,4vw,48px) 10px;scrollbar-width:none;cursor:grab}
-.rail::-webkit-scrollbar{display:none}
-.rail.drag{cursor:grabbing;scroll-snap-type:none}
-.shot{flex:0 0 auto;width:min(720px,82vw);margin:0;scroll-snap-align:center}
-.shot .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:var(--jet3)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.shot:hover img{transform:scale(1.05)}
-.shot .badge{position:absolute;left:16px;top:16px}
-.shot figcaption{color:var(--mute);font-size:14px;margin-top:14px;max-width:56ch}
-.hint{color:var(--mute);font-size:13px;margin-top:18px}
-
-/* 7 · rôle et apprentissages */
-.quote{font:400 clamp(1.6rem,3.4vw,3rem)/1.2 var(--disp);letter-spacing:-.03em;max-width:24ch;margin:30px 0 0}
-.learn{font-family:var(--serif);font-style:normal;font-size:clamp(2.6rem,7vw,6rem);line-height:1;margin:22px 0 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.two p{color:var(--pearl2)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:26px 0 0}
-.tools li{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;transition:border-color .4s,color .4s}
-.tools li:hover{border-color:var(--gold);color:var(--gold2)}
-.note{margin-top:70px;color:var(--mute);font-size:13px;max-width:80ch;border-left:2px solid var(--red);padding-left:16px}
-.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-
-.lb{position:fixed;inset:0;z-index:99;background:rgba(9,9,11,.94);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
-.lb.on{display:flex}.lb img{max-height:90vh;border-radius:14px}
-
-/* modules interactifs (repris, harmonisés) */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
-.tabs button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:99px;padding:9px 16px;font:400 14px Inter;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.fleet svg{width:100%;max-width:820px}.fus{fill:#ffffff0d;stroke:#ffffff40}
-.fleet rect{transition:fill .4s}.cls{color:var(--muted);margin-top:10px}.cls b{color:var(--text)}
-.hz{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
-.card{aspect-ratio:1.6;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cg,linear-gradient(135deg,#d9dde3,#8d939c));color:#111;box-shadow:0 20px 50px #0007;transition:background .5s,color .5s}
-.card span{font:600 11px Inter;letter-spacing:.01em}.card b{font:600 2rem var(--disp)}.card small{opacity:.7;font-size:11px}
-.houses{display:grid;gap:10px;margin-top:28px}
-.houses details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--panel)}
-.houses summary{cursor:pointer;font:600 1.15rem var(--disp);display:flex;align-items:center;gap:14px;flex-wrap:wrap;list-style:none}
-.houses summary i{width:14px;height:14px;border-radius:50%;background:var(--h)}.houses summary small{font:400 14px Inter;color:var(--muted)}
-.houses details[open]{border-color:var(--h)}.houses p{margin:12px 0 0 28px}
-.conv{margin-top:36px;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:linear-gradient(120deg,#d4af6a14,#2f7d5b1a)}
-.conv input{width:100%;accent-color:var(--accent)}.out{font-size:1.1rem}
-@media(max-width:760px){.hz{grid-template-columns:1fr}}
-#try h2,#values h2,#term h2,#fleet h2,#saturn h2,#lights h2,#status h2{font:800 clamp(2.4rem,6vw,5rem)/.95 var(--disp);letter-spacing:-.05em;margin:14px 0 18px}
-</style>
+<link rel="stylesheet" href="../hub.css">
 </head>
-<body data-root="../">
-
-<section class="hero" style="padding-top:0">
-  <div class="bg" style="background-image:url(img/ksi-visuel-avion.webp)" role="img" aria-label="KSI × Saturn key visual"></div>
-  <span class="badge">AI-generated visual</span>
-  <div class="wrap">
-    <p class="eyebrow ag-up">Case study · Business school competition · Fictional brands · 2026</p>
-    <h1 data-split style="font-size:clamp(3rem,12.0vw,11.5rem)">KSI × Saturn</h1>
-    <p class="tag ag-gold ag-up">Luxury at altitude, grounded in reality.</p>
-    <div class="meta ag-up"><div><b>Role</b><span>Creative direction · Brand strategy</span></div><div><b>Year</b><span>2026</span></div><div><b>Status</b><span>Two working demo websites · 9 languages</span></div><div><b>Flight</b><span>AG 001 · Gate A10</span></div></div>
+<body data-root="../" data-dest="ksi-saturn">
+<main class="hb">
+  <div class="bg" style="background-image:url(img/ksi-saturn-salle.webp)"></div>
+  <div class="ag-wrap">
+    <div class="hb-top"><div><p class="kind">Business school competition · Fictional brands · 2026</p><h1>KSI × Saturn</h1></div><p class="tag">A fictional premium airline and its hotel group, built as two complete brands with working demo websites.</p></div>
+    <ul class="hb-b">
+    <li><a class="bub" data-b="role" href="role.html" data-cur="Open"><span class="o"><img src="img/ksi-visuel-cabine.webp" alt="" style=""><span class="ck" aria-hidden="true">✓</span></span><b>My role</b><small>My responsibilities and the skills behind them</small><span class="st">Open</span></a></li>
+    <li><a class="bub" data-b="project" href="project.html" data-cur="Open"><span class="o"><img src="img/ksi-visuel-avion.webp" alt="" style=""><span class="ck" aria-hidden="true">✓</span></span><b>The project</b><small>The competition, the airline and the hotel group</small><span class="st">Open</span></a></li>
+    <li><a class="bub" data-b="extras" href="extras.html" data-cur="Open"><span class="o"><img src="img/saturn-visuel.webp" alt="" style=""><span class="ck" aria-hidden="true">✓</span></span><b>The extras</b><small>Explore the cabins, the hotels and the gallery</small><span class="st">Open</span></a></li>
+    </ul>
+    <div class="hb-f"><span class="cnt" aria-live="polite">Three bubbles to open</span><a href="../index.html">← Departures board</a><a class="ag-btn nx" href="../fashion-lab/index.html">Next destination: Fashion Lab →</a></div>
   </div>
-</section>
-
-<section id="overview"><div class="wrap">
-  <div class="intro"><p class="eyebrow ag-up">Context</p>
-  <div><h2 data-split>Credible, by design.</h2><p class="txt" data-words>For a business school competition, I created KSI Airlines, a fictional airline positioned at the very top of the market, and Saturn Hospitality Group, its hotel group on the ground. My guiding principle was credibility: no “private jet” fantasy, but real airliner cabins, comparable to those of the major competitors. The goal was to build complete brands, from the fleet to the loyalty programme, and make them tangible through fully working demonstration websites.</p></div></div>
-  <div class="nums" data-stagger><div><b data-count="4">4</b><span>aircraft types</span></div><div><b data-count="5">5</b><span>hotel brands</span></div><div><b data-count="45">45</b><span>hotels</span></div><div><b data-count="9">9</b><span>languages</span></div></div>
-</div></section>
-
-<div class="xp"><div class="pin"><div class="card"><img src="img/ksi-site.webp" alt="KSI Airlines home page: “Beyond First Class”."><div class="cap"><span class="badge">Real screenshot</span><h3>KSI × Saturn.</h3><p>KSI Airlines home page: “Beyond First Class”.</p></div></div></div></div>
-
-<section id="highlights"><div class="wrap">
-  <p class="eyebrow ag-up">Highlights</p><h2 class="big" data-split>What we built.</h2>
-  <div class="hl"><div class="row ag-up"><i>01</i><h3>A consistent, documented fleet</h3><p>A350-900, A350-900 ULR and 787 in three classes, A321 in two. Each aircraft has its own images and a seat map faithful to its interior.</p></div><div class="row ag-up"><i>02</i><h3>A network designed like a real airline’s</h3><p>One hub per continent, realistic destinations for each aircraft type, and an interactive world map. KSI is a fictional SkyTeam member, with partner lounges.</p></div><div class="row ag-up"><i>03</i><h3>A complete experience</h3><p>Booking with price estimates (Saver and Flex fares), lounge pages, “KSI Sky” in-flight entertainment with 2D and 3D flight maps, and Kai, an in-house assistant.</p></div><div class="row ag-up"><i>04</i><h3>Saturn: five houses, one art of hospitality</h3><p>5 brands and 45 hotels, each with its own colour and promise, and a loyalty account shared with the airline.</p></div><div class="row ag-up"><i>05</i><h3>A global brand</h3><p>Both sites in 9 languages, including Arabic (right-to-left) and Chinese; imagined partnerships with FC Barcelona, Charles Leclerc, American Express and Accor — see the note on partners below.</p></div></div>
-</div></section>
-<section class="alt" id="partners"><div class="wrap two"><div><p class="eyebrow ag-up">About the partners</p><h2 class="big" data-split>Real names.<br><span class="ag-gold">Imagined deals.</span></h2></div>
-<div><ul class="tools" data-stagger style="margin-top:0"><li>FC Barcelona</li><li>Pedri · Gavi · Raphinha</li><li>Charles Leclerc</li><li>SkyTeam</li><li>American Express</li><li>Accor</li></ul><p class="ag-up" style="margin-top:26px;color:var(--pearl2)">KSI Airlines and Saturn Hospitality Group are fictional brands created for a business school competition. The partners that appear in this concept — FC Barcelona and its players Pedri, Gavi and Raphinha, Charles Leclerc, SkyTeam, American Express and Accor — are real organisations and people. These partnerships are entirely imagined for a student project: there is no affiliation, sponsorship or endorsement, none of them was contacted, and all trademarks belong to their owners.</p></div></div></section>
-
-<section class="alt" id="fleet"><div class="wrap">
-  <p class="eyebrow">KSI Airlines · the fleet</p><h2>Real cabins, real aircraft.</h2>
-  <div class="tabs" role="tablist" data-g="fleet"><button role="tab" aria-selected="true" data-i="0">A350-900</button><button role="tab" aria-selected="false" data-i="1">A350-900 ULR</button><button role="tab" aria-selected="false" data-i="2">787</button><button role="tab" aria-selected="false" data-i="3">A321</button></div>
-  <div class="fleet"><svg viewBox="0 0 600 140" aria-hidden="true"><path class="fus" d="M30 70 Q40 48 90 46 L520 46 Q575 50 590 70 Q575 90 520 94 L90 94 Q40 92 30 70Z"/><g id="seats"></g></svg>
-    <p class="cls" id="cls"></p></div>
-  <p class="eyebrow mt">KSI Horizon · loyalty</p>
-  <div class="hz"><div class="card" id="card"><span>KSI HORIZON</span><b id="tier">Silver</b><small>Fictional membership card</small></div>
-    <div class="tabs" role="tablist" data-g="tier"><button role="tab" aria-selected="true" data-i="0">Silver</button><button role="tab" aria-selected="false" data-i="1">Gold</button><button role="tab" aria-selected="false" data-i="2">Midnight</button><button role="tab" aria-selected="false" data-i="3">Onyx</button></div></div>
-</div></section>
-<section id="saturn"><div class="wrap">
-  <p class="eyebrow" style="color:#5fb58c">Saturn Hospitality Group</p><h2>Five houses, one art of hospitality.</h2>
-  <div class="houses"><details style="--h:#2f7d5b"><summary><i></i>Saturn Palace<small>25 urban palaces in every KSI hub</small></summary><p>Paris · New York · Tokyo · Dubai · London · Sydney…</p></details><details style="--h:#7f9bb3"><summary><i></i>Saturn Summit<small>6 mountain retreats</small></summary><p>Courchevel · St. Moritz · Aspen · Zermatt · Verbier · Whistler</p></details><details style="--h:#3fa7b5"><summary><i></i>Saturn Atoll<small>6 island resorts</small></summary><p>Baa Atoll · Mahé · Mauritius · Saint-Barthélemy · Bora Bora · Zanzibar</p></details><details style="--h:#7a1f33"><summary><i></i>Solenne<small>5 premium collection hotels</small></summary><p>Cap-Ferrat · Amalfi · Mykonos · Marbella · Geneva</p></details><details style="--h:#c0673f"><summary><i></i>Aurelia<small>3 lifestyle boutique hotels</small></summary><p>Barcelona · Berlin · Lisbon</p></details></div>
-  <div class="conv"><p><b>Saturn Circle ⇄ KSI Horizon</b> · one shared account. 1 mile = 1 point · 2 points = 1 mile.</p>
-    <label>Miles <input type="range" id="mi" min="0" max="100000" step="1000" value="20000"></label>
-    <p class="out"><span id="miv"></span> miles → <b id="pt"></b> Saturn points → back to <b id="mb"></b> miles</p></div>
-</div></section>
-<section id="gallery" style="padding-bottom:90px"><div class="wrap"><p class="eyebrow ag-up">Gallery</p><h2 class="big" data-split>Up close.</h2>
-<p class="hint ag-up">Drag or scroll sideways. Every visual is labelled: real screenshots, photos, AI-generated visuals and in-engine captures are kept apart.</p></div>
-<div class="rail" id="rail"><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/ksi-site.webp" alt="KSI Airlines home page: “Beyond First Class”." draggable="false"><span class="badge">Real screenshot</span></div><figcaption>KSI Airlines home page: “Beyond First Class”.</figcaption></figure><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/ksi-visuel-avion.webp" alt="KSI aircraft visual." draggable="false"><span class="badge">AI-generated visual</span></div><figcaption>KSI aircraft visual.</figcaption></figure><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/ksi-visuel-cabine.webp" alt="Business class cabin, modelled on real airliner interiors." draggable="false"><span class="badge">AI-generated visual</span></div><figcaption>Business class cabin, modelled on real airliner interiors.</figcaption></figure><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/saturn-visuel.webp" alt="A Saturn Palace lobby." draggable="false"><span class="badge">AI-generated visual</span></div><figcaption>A Saturn Palace lobby.</figcaption></figure><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/ksi-visuel-residence.webp" alt="Premium cabin visual." draggable="false"><span class="badge">AI-generated visual</span></div><figcaption>Premium cabin visual.</figcaption></figure><figure class="shot"><div class="ph" data-cur="View"><img loading="lazy" src="img/ksi-partenariat-barca.webp" alt="Imagined FC Barcelona partnership jersey: a fictional concept, not an official product." draggable="false"><span class="badge">AI-generated visual</span></div><figcaption>Imagined FC Barcelona partnership jersey: a fictional concept, not an official product.</figcaption></figure></div>
-<div class="wrap"><div class="links"><a class="ag-btn" href="https://headless-bpzjnqknsqt-alexandregraas47-1410.wix-site-host.com" target="_blank" rel="noopener">Visit KSI Airlines <span class="ar">↗</span></a><a class="ag-btn" href="https://headless-zxsgqqtegvi-alexandregraas47-1410.wix-site-host.com" target="_blank" rel="noopener">Visit Saturn <span class="ar">↗</span></a></div></div>
-</section>
-
-<section class="alt"><div class="wrap two">
-  <div><p class="eyebrow ag-up">My role</p><p class="quote" data-words>Creative direction, brand strategy and architecture, and AI-assisted product leadership: I defined the positioning, the offer architecture, the visual identities and every product decision. The code was written with Claude and the images were generated by AI, under my direction.</p></div>
-  <div><p class="eyebrow ag-up">What I learned</p><p class="learn ag-gold" data-split>Rigour as much as imagination.</p><p class="ag-up" style="margin-top:24px">Building a credible brand takes as much rigour as imagination: every promise — a cabin, a route, a loyalty tier — had to hold up against the reality of the industry. Managing a brand portfolio forces you to think in systems: each brand must stand apart, yet all must speak the same language.</p>
-  <ul class="tools" data-stagger><li>Wix Headless (hosting)</li><li>Claude (code)</li><li>AI image generation</li><li>Brand strategy</li><li>Brand architecture</li><li>Loyalty design</li><li>AI product leadership</li></ul></div>
-</div><div class="wrap"><p class="note ag-up">KSI Airlines and Saturn Hospitality Group are fictional brands created for a business school competition. The partners that appear in this concept — FC Barcelona and its players Pedri, Gavi and Raphinha, Charles Leclerc, SkyTeam, American Express and Accor — are real organisations and people. These partnerships are entirely imagined for a student project: there is no affiliation, sponsorship or endorsement, none of them was contacted, and all trademarks belong to their owners.</p></div></section>
-
-<a class="ag-next" href="../fashion-lab/index.html" data-cur="Next"><div class="wrap"><span class="ag-label">Next project</span><h2>Fashion Lab →</h2></div><div class="pv"><img src="../fashion-lab/img/fashion-lab-site.webp" alt=""></div></a>
-<footer class="ag-foot"><a href="../index.html">← All work</a><span>KSI × Saturn · Alexandre Graas · ICN Business School, Berlin</span></footer>
-<div class="lb" id="lb"><img alt=""></div>
+</main>
+<footer class="ag-foot"><span>KSI Airlines and Saturn Hospitality Group are fictional brands created for a business school competition. Partnerships shown in the concept are imagined: no affiliation, sponsorship or endorsement.</span></footer>
+<script src="../hub.js"></script>
 <script src="../site.js"></script>
-<script src="../anim.js"></script>
-<script>
-(()=>{const still=()=>document.body.classList.contains('still');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now();if(still()||isNaN(end))return;const s=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)}),{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(n=>io.observe(n));
-/* galerie : glisser à la souris */
-const r=document.getElementById('rail');let down=false,sx=0,sl=0,moved=0;
-r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=r.scrollLeft;r.classList.add('drag')});
-addEventListener('pointerup',()=>{down=false;r.classList.remove('drag')});
-r.addEventListener('pointermove',e=>{if(!down)return;moved+=Math.abs(e.movementX);r.scrollLeft=sl-(e.clientX-sx)});
-const lb=document.getElementById('lb');document.querySelectorAll('.shot .ph').forEach(f=>f.onclick=()=>{if(moved>6)return;const i=f.querySelector('img');lb.firstChild.src=i.src;lb.firstChild.alt=i.alt;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
-(()=>{const F=[{c:[['Business',8,'#d4af6a'],['Premium Economy',10,'#8aa0c8'],['Economy',26,'#46597e']],t:'Three classes: Business, Premium Economy, Economy.'},{c:[['Business',10,'#d4af6a'],['Premium Economy',12,'#8aa0c8'],['Economy',14,'#46597e']],t:'Ultra-long-range version, three classes.'},{c:[['Business',8,'#d4af6a'],['Premium Economy',8,'#8aa0c8'],['Economy',24,'#46597e']],t:'Three classes on the 787.'},{c:[['Business',8,'#d4af6a'],['Economy',30,'#46597e']],t:'Two classes on the A321.'}];
-const g=document.getElementById('seats'),cl=document.getElementById('cls');
-function fleet(i){const f=F[i],n=f.c.reduce((a,c)=>a+c[1],0);let x=100,h='';const w=410/n;f.c.forEach(([_,k,col])=>{for(let j=0;j<k;j++){h+='<rect x="'+(x+1)+'" y="56" width="'+(w-2)+'" height="12" rx="2" fill="'+col+'"/><rect x="'+(x+1)+'" y="72" width="'+(w-2)+'" height="12" rx="2" fill="'+col+'"/>';x+=w}});g.innerHTML=h;
-cl.innerHTML=f.c.map(c=>'<span style="color:'+c[2]+'">■</span> '+c[0]).join('   ')+'<br><b>'+f.t+'</b> Seat map illustrative (portfolio animation).'}
-const T=[['Silver','linear-gradient(135deg,#e6e9ee,#8d939c)','#111'],['Gold','linear-gradient(135deg,#f3dc9b,#b88a3a)','#1a1205'],['Midnight','linear-gradient(135deg,#1b2a55,#070b18)','#e8dcc0'],['Onyx','linear-gradient(135deg,#2a2a2a,#000)','#d4af6a']];
-const card=document.getElementById('card'),tier=document.getElementById('tier');
-document.querySelectorAll('.tabs').forEach(tb=>{const bs=[...tb.children];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));const i=+b.dataset.i;
-if(tb.dataset.g==='fleet')fleet(i);else{card.style.setProperty('--cg',T[i][1]);card.style.color=T[i][2];tier.textContent=T[i][0]}})});fleet(0);
-const mi=document.getElementById('mi'),f=n=>n.toLocaleString('en-US');const cv=()=>{const m=+mi.value;miv.textContent=f(m);pt.textContent=f(m);mb.textContent=f(Math.floor(m/2))};mi.oninput=cv;cv();})();
-</script>
 </body>
 </html>
