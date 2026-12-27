@@ -73,3 +73,20 @@ section.rl{padding:clamp(70px,11vh,130px) 0;background:var(--jet);color:var(--pe
 /* captures d'écran GlobalCareer : recadrées sur le globe pour ne pas montrer leur interface en fond */
 [data-dest=globalcareer] .hb .bg,[data-dest=globalcareer] .cs .bg{background-size:auto 165%;background-position:50% 45%}
 [data-dest=australia] .wrap.pad{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+/* bulle ouverte : elle s'agrandit en cercle jusqu'à remplir l'écran, avec le résumé court */
+.sm{position:fixed;inset:0;z-index:95;background:var(--jet);color:var(--pearl);overflow:auto;visibility:hidden;clip-path:circle(var(--r0,0px) at var(--x,50%) var(--y,50%));transition:clip-path .75s var(--ease),visibility 0s .75s}
+.sm.on{visibility:visible;clip-path:circle(150vmax at var(--x,50%) var(--y,50%));transition:clip-path .9s var(--ease),visibility 0s}
+.sm-in{min-height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.sm-ph{background:center/cover;min-height:100svh}
+.sm-tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,70px) clamp(22px,5vw,84px)}
+.sm-tx .k{font-size:14px;color:var(--gold2);margin:0}
+.sm h2{font:800 clamp(2.4rem,5vw,4.4rem)/.95 var(--disp);letter-spacing:-.05em;margin:10px 0 0;color:var(--pearl)}
+.sm .l{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.45;color:var(--pearl);margin:20px 0 0;max-width:44ch}
+.sm ul{list-style:none;margin:24px 0 0;padding:0;max-width:620px}
+.sm li{padding:13px 0;border-top:1px solid var(--line);line-height:1.45;color:var(--pearl2)}
+.sm li b{display:block;font-weight:600;color:var(--pearl);font-size:1.08rem}
+.sm-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sm-b button{background:none;cursor:pointer;color:var(--pearl)}.sm-b .ag-btn{font:600 14px/1.2 var(--sans)}
+.sm .in{opacity:0;transform:translateY(18px);transition:opacity .5s .3s,transform .6s .3s var(--ease)}.sm.on .in{opacity:1;transform:none}
+@media(max-width:760px){.sm-in{grid-template-columns:1fr;align-content:start}.sm-ph{min-height:0;height:17svh}.sm-tx{justify-content:flex-start;padding-top:20px;padding-bottom:20px}.sm .l{margin-top:14px}.sm li{padding:10px 0}.sm ul{margin-top:14px}.sm-b{gap:10px;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.sm,.sm.on,.sm .in{transition:none}}
