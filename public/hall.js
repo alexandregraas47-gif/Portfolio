@@ -1,4 +1,4 @@
-/* Hall 3D de l'accueil : séquence d'images pilotée par le défilement (on traverse le terminal),
+/* Hall 3D de l'accueil : séquence d'images jouée au clic (on traverse le terminal jusqu'à l'écran des départs),
    et l'écran des départs DE LA SCÈNE est vivant : l'écran HTML est posé dessus en perspective
    (homographie à partir des 4 coins exportés par Blender pour chaque image), cliquable et animé. */
 (async () => {
@@ -17,7 +17,13 @@
 
   const still = () => document.body.classList.contains('still');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  let W = 0, H = 0, dpr = 1, last = -1, lastP = -1, ps = -1;
+  let W = 0, H = 0, dpr = 1, last = -1, lastP = -1, ps = -1, mv = null;
+  const STOP = 84 / 105 * 0.85;   // arrêt sur l'image 85 / 106 : l'écran est lisible et cliquable, sans coller au tableau
+  const go = (b, ms) => new Promise((res) => { if (still()) ms = 1; mv = { a: Math.max(0, ps), b, t0: performance.now(), ms, res }; });
+  const btn = document.getElementById('walkbtn');
+  if (btn) btn.addEventListener('click', () => { btn.disabled = true; go(STOP, 3400); });
+  // avant l'embarquement, on finit la marche jusqu'au point de départ des séquences de porte
+  window.agHall = { toEnd: () => go(0.85, 700) };
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; last = -1; lastP = -1; };
   addEventListener('resize', size); size();
   const near = (i) => { for (let d = 0; d < N; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (j >= 1 && j <= N && im && im.complete && im.naturalWidth) return j; } return 0; };
@@ -55,9 +61,10 @@
   }
 
   function frame() {
-    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-    const target = still() ? 1 : clamp(-r.top / span);
-    ps = Math.abs(target - ps) < 0.0004 || ps < 0 ? target : ps + (target - ps) * 0.14;   // caméra lissée : elle suit la molette sans à-coups
+    // plus de défilement : la caméra avance au clic (bouton « Click here »), en douceur, et s'arrête à distance de l'écran
+    const now = performance.now(), k = mv ? clamp((now - mv.t0) / mv.ms) : 1, e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    ps = mv ? mv.a + (mv.b - mv.a) * e : ps < 0 ? 0 : ps;
+    if (mv && k >= 1) { const r = mv.res; mv = null; r && r(); }
     const p = ps;
     const walk = clamp(p / 0.85), x = 1 + walk * (N - 1), i0 = Math.floor(x), ok = (j) => { const im = imgs[j]; return im && im.complete && im.naturalWidth; };
     const i = ok(i0) ? i0 : near(i0), j = Math.min(N, i0 + 1), b = i === i0 && ok(j) ? x - i0 : 0;   // fondu entre deux images voisines
@@ -82,11 +89,11 @@
           live.style.opacity = 1;
         }
       }
-      const end = walk > 0.97;
-      live.classList.toggle('on', walk > 0.55);
+      const end = p >= STOP - 0.002;
+      live.classList.toggle('on', end);
       hint.classList.toggle('on', end);
-      intro.style.opacity = 1 - clamp(p / 0.14); intro.style.transform = `translateY(${-clamp(p / 0.14) * 40}px)`;
-      intro.style.visibility = p > 0.15 ? 'hidden' : 'visible';
+      intro.style.opacity = 1 - clamp(p / 0.1); intro.style.transform = `translateY(${-clamp(p / 0.1) * 40}px)`;
+      intro.style.visibility = p > 0.11 ? 'hidden' : 'visible';
     }
     requestAnimationFrame(frame);
   }

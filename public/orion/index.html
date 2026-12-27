@@ -6,7 +6,7 @@
 <title>ORION · Alexandre Graas</title>
 <meta name="description" content="ORION — prototype d'assistant personnel Windows : IA locale, voix et automatisation. Étude de cas du portfolio d'Alexandre Graas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="../site.css">
 <style>
 :root{
@@ -21,8 +21,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,sys
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.eyebrow{font:600 12px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.eyebrow{font:600 12px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:14px 0 18px}
 h3{font-size:1.2rem}
 p{color:#cfd3df;margin:0 0 14px}
@@ -32,7 +32,7 @@ section{padding:clamp(80px,12vh,150px) 0;position:relative}
 
 /* barre du haut */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#05060ae6,#05060a00)}
-.top .brand{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.35em}
+.top .brand{font:600 13px var(--sans);letter-spacing:.35em}
 .top nav{display:flex;gap:8px;align-items:center}
 .btn{border:1px solid var(--line);background:#ffffff0d;color:var(--text);border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn:hover{border-color:#ffffff44}
@@ -57,7 +57,7 @@ section{padding:clamp(80px,12vh,150px) 0;position:relative}
 .hero .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);margin:16px auto 18px;color:#dfe3f0;max-width:30ch}
 .status{display:inline-flex;gap:8px;align-items:center;font:500 13px Inter;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--exp);box-shadow:0 0 10px var(--exp)}
-.state{font:600 11px 'Space Grotesk';letter-spacing:.3em;color:var(--gold);margin-top:6px;min-height:1em}
+.state{font:600 11px var(--sans);letter-spacing:.3em;color:var(--gold);margin-top:6px;min-height:1em}
 .scroll{margin-top:40px;font-size:12px;color:var(--muted);letter-spacing:.2em}
 
 /* badges */
@@ -88,7 +88,7 @@ figcaption{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 
 .node{cursor:pointer}
 .node rect{fill:#0b0e18;stroke:#ffffff26;stroke-width:1.2;transition:all .25s}
 .node text{fill:#dfe3f0;font:500 13px Inter;pointer-events:none}
-.node .k{fill:var(--gold);font:600 10px 'Space Grotesk';letter-spacing:.15em}
+.node .k{fill:var(--gold);font:600 10px var(--sans);letter-spacing:.15em}
 .node:hover rect,.node:focus rect{stroke:var(--blue2)}
 .node.on rect{stroke:var(--gold);fill:#151a2a;filter:drop-shadow(0 0 10px #f0c27a55)}
 .node:focus{outline:none}
@@ -97,7 +97,7 @@ figcaption{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 
 .detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;min-height:100%}
 .detail h3{font-size:1.5rem;margin:12px 0 10px}
 .detail ul{margin:10px 0 0;padding-left:18px;color:#cfd3df;font-size:15px}
-.detail .tech{margin-top:14px;font:500 13px 'Space Grotesk';color:var(--blue2);letter-spacing:.04em}
+.detail .tech{margin-top:14px;font:500 13px var(--sans);color:var(--blue2);letter-spacing:.04em}
 .note{font-size:13px;color:#8d93a6;margin-top:14px}
 
 /* démo double clap */
@@ -105,7 +105,7 @@ figcaption{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 
 .mini{width:150px;height:150px}
 .mini .ring{transition:opacity .4s,filter .4s;opacity:.25}
 .mini.awake .ring{opacity:1;filter:drop-shadow(0 0 12px #2f6bffaa)}
-.clap{font:600 12px 'Space Grotesk';letter-spacing:.25em;color:var(--gold);height:1.4em}
+.clap{font:600 12px var(--sans);letter-spacing:.25em;color:var(--gold);height:1.4em}
 
 /* chat réel */
 .example{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
@@ -172,7 +172,7 @@ h1,h2,h3{font-family:var(--disp)!important;letter-spacing:-.045em!important}
           <circle cx="200" cy="200" r="166" fill="none" stroke="#f0c27a" stroke-width="2.2"/>
           <circle cx="200" cy="200" r="118" fill="none" stroke="#f0c27a" stroke-width="3"/>
           <circle cx="200" cy="200" r="112" fill="url(#gDisc)"/>
-          <text x="200" y="226" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="88" fill="#f0c27a" filter="url(#glow)">O</text>
+          <text x="200" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="88" fill="#f0c27a" filter="url(#glow)">O</text>
         </g>
         <g id="ticks"></g>
       </svg>
@@ -266,7 +266,7 @@ h1,h2,h3{font-family:var(--disp)!important;letter-spacing:-.045em!important}
         <circle cx="75" cy="75" r="68" fill="none" stroke="#f0c27a" stroke-opacity=".4" stroke-width="1.5"/>
         <g class="ring"><circle cx="75" cy="75" r="58" fill="none" stroke="#2f6bff" stroke-width="9" stroke-dasharray="14.2 4" style="clip-path:inset(0 0 50% 0)"/><circle cx="75" cy="75" r="58" fill="none" stroke="#c4123a" stroke-width="9" stroke-dasharray="14.2 4" style="clip-path:inset(50% 0 0 0)"/></g>
         <circle cx="75" cy="75" r="40" fill="#0b0f1f" stroke="#f0c27a" stroke-width="2"/>
-        <text x="75" y="88" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="600" fill="#f0c27a">O</text>
+        <text x="75" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="36" font-weight="600" fill="#f0c27a">O</text>
       </svg>
       <div>
         <span class="badge b-exp" data-i="simBadge">Simulation de design · fonction non validée</span>

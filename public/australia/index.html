@@ -197,8 +197,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.04em;color:#a9b8b0;marg
 .codes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .codes b{font:800 1.5rem var(--disp);letter-spacing:-.02em}
 .codes i{font-style:normal;color:var(--sun)}
-.takeoff{border-radius:20px;overflow:hidden;width:min(100%,300px);aspect-ratio:9/16;background:#000;box-shadow:0 30px 70px -30px #000}
-.takeoff video{width:100%;height:100%;object-fit:cover;display:block}
+.ifebox{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#050f22;box-shadow:0 30px 70px -30px #000}
 .aus{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(60px,10vh,120px)}
 .aus .places{list-style:none;margin:0;padding:0}
 .aus .places li{border-top:1px solid #ffffff18}
@@ -231,7 +230,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.04em;color:#a9b8b0;marg
 .city img{border-radius:18px;width:100%;object-fit:cover}
 .city .t .n{font:800 clamp(2.4rem,5vw,4rem)/.9 var(--disp);letter-spacing:-.04em}
 .city .p2{grid-column:9/13;margin-top:-18%}
-@media(max-width:860px){.route,.aus,.falls{grid-template-columns:1fr}.takeoff{margin:auto}.reef .duo .a,.reef .duo .b,.forest .duo>*{grid-column:1/13}.city .t,.city .p1,.city.r .t,.city.r .p1,.city .p2{grid-column:1/13;grid-row:auto;margin:0}.falls figure img{max-height:70vh}}
+@media(max-width:860px){.route,.aus,.falls{grid-template-columns:1fr}.reef .duo .a,.reef .duo .b,.forest .duo>*{grid-column:1/13}.city .t,.city .p1,.city.r .t,.city.r .p1,.city .p2{grid-column:1/13;grid-row:auto;margin:0}.falls figure img{max-height:70vh}}
 
 /* ---------- 8. brought back ---------- */
 .back{background:linear-gradient(180deg,var(--night),var(--forest) 50%,#020c08)}
@@ -461,8 +460,7 @@ body.still .skills span{opacity:1}
       <div>
         <div class="codes" aria-label="LUX, MUC, SIN, CNS"><b>LUX</b><i>→</i><b>MUC</b><i>→</i><b>SIN</b><i>→</i><b>CNS</b></div>
         <p data-i="p7">Luxembourg, Munich, Singapore, then Cairns, the gateway to Tropical North Queensland — and the same way back. Port Douglas is about an hour's drive north.</p>
-        <figure class="takeoff"><video id="takeoff" src="decollage.mp4" poster="img/decollage-poster.webp" muted playsinline loop preload="none" aria-label="Take-off from Singapore, filmed from the window"></video></figure>
-        <figcaption data-i="capTk">Leaving Singapore for Cairns · my video</figcaption>
+        <div class="ifebox" id="ifebox" aria-label="In-flight map of the route"></div>
       </div>
     </div>
     <div class="aus">
@@ -542,7 +540,7 @@ body.still .skills span{opacity:1}
   <div class="close wrap"><q data-i="quote">Some experiences teach you business. <b>Others teach you the world.</b></q></div>
   <div class="wrap foot">
     <a class="btn" href="../index.html#work" data-i="backL">← Back to the departures board</a>
-    <p class="note" style="margin:0" data-i="disc">Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos and videos are my own.</p>
+    <p class="note" style="margin:0" data-i="disc">Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos are my own.</p>
   </div>
 </section>
 </main>
@@ -577,7 +575,7 @@ forK:"Rainforest & coast",forH:"Where the rainforest meets the reef.",altMoss:"C
 cK:"One week, three destinations",cH:"Sydney, Brisbane, Hamilton Island.",sydD:"The harbour by day, and lit up at night.",sydD2:"Harbour Bridge and city lights.",briD:"A river city of bridges and towers.",hamD:"Islands and bays of the Whitsundays.",altSyd:"Sydney Opera House under a sky of clouds",capSyd:"Sydney Opera House",altSyd2:"Sydney Harbour Bridge and the city lit up at night",capSyd2:"Sydney Harbour at night",altBri:"Brisbane's towers and a footbridge over the river",capBri:"Brisbane",altHam:"Green hills and islands seen from Hamilton Island",capHam:"Hamilton Island",
 k8:"What I brought back",h8:"Not a souvenir. <em>A way of working.</em>",sk1:"Adaptability",sk2:"Intercultural communication",sk3:"English, for real",sk4:"Teamwork",sk5:"Operational rigour",sk6:"Responsibility",sk7:"Visitor experience",sk8:"Conservation & animal welfare",sk9:"Leaving my comfort zone",
 mkL:"What links it to brand and marketing: three months inside a tourism organisation, on the visitor side.",mk1:"The visitor experience",mk1d:"Seeing first-hand how welcome, contact with animals and small details shape how a visit is remembered.",mk2:"Quality of service",mk2d:"A park only works when the behind-the-scenes routine is reliable — feeding, cleaning, upkeep — every single day.",mk3:"Raising awareness",mk3d:"How a wildlife park turns a visit into a message about Australian species and their protection.",mkN:"An observation from the field: I did not take part in the park's marketing strategy.",
-quote:"Some experiences teach you business. <b>Others teach you the world.</b>",backL:"← Back to the departures board",disc:"Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos and videos are my own."},
+quote:"Some experiences teach you business. <b>Others teach you the world.</b>",backL:"← Back to the departures board",disc:"Personal portfolio of Alexandre Graas — not an official website of Wildlife Habitat or Plan My Gap Year. All photos are my own."},
 fr:{
 altBeach:"Four Mile Beach à marée basse, les nuages reflétés sur le sable mouillé, les montagnes au fond",altKoala:"Koala sur une branche au Wildlife Habitat",
 k1:"Into the wild",h1a:"Australie.",h1b:"Au-delà des salles de cours.",sub:"Une expérience de volontariat international au Wildlife Habitat, au cœur de la conservation animale et de l'expérience visiteur dans le nord tropical du Queensland.",c1:"Expérience réelle",c2:"Avril – juin 2026",k1b:"Wildlife Habitat · Port Douglas",t2:"Plus de <em>100 espèces australiennes.</em> Un volontaire.",loc:"Four Mile Beach, Port Douglas",
@@ -605,7 +603,7 @@ forK:"Forêt tropicale et côte",forH:"Là où la forêt tropicale rejoint le r�
 cK:"Une semaine, trois destinations",cH:"Sydney, Brisbane, Hamilton Island.",sydD:"Le port de jour, et illuminé la nuit.",sydD2:"Le Harbour Bridge et les lumières de la ville.",briD:"Une ville-fleuve de ponts et de tours.",hamD:"Les îles et les baies des Whitsundays.",altSyd:"L'opéra de Sydney sous un ciel nuageux",capSyd:"L'opéra de Sydney",altSyd2:"Le Harbour Bridge et la ville illuminés la nuit",capSyd2:"Le port de Sydney la nuit",altBri:"Les tours de Brisbane et une passerelle sur le fleuve",capBri:"Brisbane",altHam:"Collines vertes et îles vues depuis Hamilton Island",capHam:"Hamilton Island",
 k8:"Ce que j'en ai rapporté",h8:"Pas un souvenir. <em>Une façon de travailler.</em>",sk1:"Adaptabilité",sk2:"Communication interculturelle",sk3:"L'anglais, en vrai",sk4:"Travail d'équipe",sk5:"Rigueur opérationnelle",sk6:"Sens des responsabilités",sk7:"Expérience visiteur",sk8:"Conservation et bien-être animal",sk9:"Sortir de ma zone de confort",
 mkL:"Le lien avec la marque et le marketing : trois mois au sein d'une organisation touristique, du côté des visiteurs.",mk1:"L'expérience visiteur",mk1d:"Voir de près comment l'accueil, le contact avec les animaux et les détails façonnent le souvenir d'une visite.",mk2:"La qualité de service",mk2d:"Un parc ne fonctionne que si les coulisses sont fiables : nourriture, nettoyage, entretien, tous les jours.",mk3:"La sensibilisation",mk3d:"Comment un parc animalier transforme une visite en message sur les espèces australiennes et leur protection.",mkN:"Une observation de terrain : je n'ai pas participé à la stratégie marketing du parc.",
-quote:"Certaines expériences vous apprennent le business. <b>D'autres vous apprennent le monde.</b>",backL:"← Retour au tableau des départs",disc:"Portfolio personnel d'Alexandre Graas, sans lien officiel avec le Wildlife Habitat ni Plan My Gap Year. Toutes les photos et vidéos sont les miennes."}};
+quote:"Certaines expériences vous apprennent le business. <b>D'autres vous apprennent le monde.</b>",backL:"← Retour au tableau des départs",disc:"Portfolio personnel d'Alexandre Graas, sans lien officiel avec le Wildlife Habitat ni Plan My Gap Year. Toutes les photos sont les miennes."}};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let lang=(()=>{try{return localStorage.getItem('au-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){return 'en'}})();
@@ -629,6 +627,7 @@ const wide=()=>innerWidth>=980;
 
 /* cartes */
 fetch('maps.json').then(r=>r.json()).then(M=>{
+  {const box=$('#ifebox');let on=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on&&window.agIFE){on=true;agIFE(box,M.world,{ms:6000,loop:!still()})}}),{threshold:.3}).observe(box)}
   const w=M.world;$('#world').innerHTML=`<svg viewBox="0 0 ${w.W} ${w.H}"><path class="land" d="${w.land}"/>${w.legs.map((d,i)=>`<path class="leg" id="leg${i}" d="${d}"/>`).join('')}${Object.entries(w.pts).map(([k,[x,y]])=>`<g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="3.6"/><text x="${x+(k==='MUC'?8:k==='LUX'?-36:8)}" y="${y+(k==='MUC'?14:-8)}">${k}</text></g>`).join('')}</svg>`;
   $$('#world .leg').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L});
   const a=M.aus,P=a.pts,hub=[['Port Douglas','s-fourmile',-118,-6],['Hamilton Island','s-hamilton',12,4],['Brisbane','s-brisbane',12,5],['Sydney','s-sydney',12,5]];
@@ -677,8 +676,6 @@ let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;reque
 addEventListener('resize',()=>{sizes();frame()});
 $$('#reel img').forEach(i=>i.addEventListener('load',()=>{sizes();frame()}));
 
-/* vidéo : lecture seulement quand elle est visible */
-{const v=$('#takeoff');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still()){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v)}
 
 /* agrandissement */
 const lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);let zs=[],zi=0;
@@ -691,6 +688,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 
 applyLang();sizes();obs();frame();
 </script>
+<script src="../ife.js"></script>
 <script src="../site.js"></script>
 </body>
 </html>

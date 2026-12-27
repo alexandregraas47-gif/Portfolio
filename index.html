@@ -25,7 +25,7 @@
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* hall 3D épinglé : on avance jusqu'à l'écran, qui devient l'écran cliquable */
-.hall{position:relative;height:420vh}
+.hall{position:relative;height:100vh;height:100svh}
 .hall .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #hallc{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;will-change:transform,filter}
 .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(9,9,11,.15),rgba(9,9,11,.85));opacity:0;pointer-events:none}
@@ -33,6 +33,12 @@
 .intro h1{font:800 clamp(2.4rem,6.4vw,6.2rem)/.92 var(--disp);letter-spacing:-.05em;margin:12px 0 0;color:#fff}
 .intro p{color:#f3efe7;margin:14px 0 0;max-width:46ch;font-size:clamp(1rem,1.4vw,1.2rem)}
 .intro:before{content:"";position:absolute;inset:-40vh -10vw -10vh;background:linear-gradient(0deg,rgba(9,9,11,.85),transparent 70%);z-index:-1}
+.walk{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 22px;border-radius:999px;border:1px solid rgba(232,207,150,.55);background:rgba(10,10,12,.45);backdrop-filter:blur(8px);color:#f3efe7;font:500 15px var(--sans);cursor:pointer;transition:background .3s,border-color .3s}
+.walk span{color:#ffd23f;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.walk{font-size:14px;padding:12px 18px;text-align:left}}
+.walk svg{width:20px;height:20px;color:#ffd23f;animation:cue2 1.8s var(--ease) infinite}
+.walk:hover{background:rgba(255,210,63,.14);border-color:#ffd23f}
+@keyframes cue2{50%{transform:translateY(5px)}}
 .hint{display:flex;align-items:center;gap:12px;margin-top:22px;color:#e8cf96;font-size:13px;letter-spacing:.04em}
 .hint i{width:1px;height:36px;background:linear-gradient(var(--gold),transparent);animation:cue 2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -111,10 +117,6 @@ body.still .fl{clip-path:none;animation:none}
 .au-tr{position:absolute;inset:0;z-index:5;display:none;background:#03110c;overflow:hidden;color:#f7f4ec;font-family:var(--sans)}
 .au-tr.on{display:block}
 .au-tr .vid,.au-tr .sc{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
-.au-tr video{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
-.au-tr .vid:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55))}
-.au-tr .vtag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:600 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 14px #000}
-.au-tr .vtag b{color:#f6d796}
 .au-tr.v1 .vid{opacity:1}
 .au-tr .beach{position:absolute;inset:-4%;background:center/cover no-repeat;transform:scale(1.16);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
 .au-tr .haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,17,12,.45),rgba(3,17,12,0) 40%,rgba(3,17,12,.75));transform:translateY(6%);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
@@ -156,7 +158,7 @@ body.still .fl{clip-path:none;animation:none}
 .bp .ag-label{color:#8a6a2a}
 .bp b{display:block;font:800 clamp(1.4rem,3.6vw,2.4rem)/1.05 var(--disp);letter-spacing:-.04em;margin:12px 0 18px}
 @media(max-width:600px){.bp{grid-template-columns:1fr 84px}.bp-l{padding:20px 18px}.bp b{font-size:5.4vw}.bp-g{grid-template-columns:repeat(3,auto);font-size:12px}.bp-r{padding:12px}}
-.bp-g{display:grid;grid-template-columns:repeat(5,auto);gap:12px 18px;font:700 14px ui-monospace,Menlo,monospace}
+.bp-g{display:grid;grid-template-columns:repeat(5,auto);gap:12px 18px;font:700 14px var(--sans);font-variant-numeric:tabular-nums}
 .bp-g small{display:block;font:600 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7d776d;margin-bottom:4px}
 .bp-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:#ebe5d8}
 .code{width:100%;height:90px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
@@ -207,7 +209,7 @@ body.still .fl{clip-path:none;animation:none}
       <h1 data-split>Alexandre Graas <span class="ag-gold">International</span></h1>
       <p class="ag-up">Brand &amp; Marketing · ICN Business School. Every project is a destination.</p>
       <div class="clk ag-up"><i></i><span>Berlin</span><b id="clock">--:--</b></div>
-      <div class="hint ag-up"><i></i>Scroll to walk to the departures board</div>
+      <button class="walk ag-up" id="walkbtn" type="button"><span>Click here</span> to walk to the departures board <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="live" id="board" aria-label="Departures board">
       <div class="lv-top"><span class="dep">✈&nbsp; <span id="depw">Departures</span></span><span class="tz">Local time <b id="clock2">--:--</b></span></div>
@@ -224,7 +226,7 @@ body.still .fl{clip-path:none;animation:none}
   <div class="gatescr" id="gatescr"><div class="gs-top"><span>Gate</span><b data-k="gate">A10</b></div><div class="gs-mid"><small>Flight <span data-k="flight">AG 001</span> · <span data-k="time">09:05</span></small><b data-k="dest">KSI × SATURN</b></div><div class="gs-bot"><span class="gs-board">BOARDING</span><span>Alexandre Graas International</span></div></div>
   <div class="bp"><div class="bp-l"><span class="ag-label">Boarding pass · AG Airways</span><b data-k="dest">—</b><div class="bp-g"><div><small>Passenger</small>VISITOR</div><div><small>Flight</small><span data-k="flight">—</span></div><div><small>Gate</small><span data-k="gate">—</span></div><div><small>Time</small><span data-k="time">—</span></div><div><small>Seat</small>1A</div></div></div><div class="bp-r"><div class="code"></div><span class="ok">Boarding ✓</span></div><i class="scan"></i></div>
   <div class="au-tr" id="autr" aria-hidden="true">
-    <div class="vid"><video muted playsinline preload="none" data-src="australia/decollage.mp4" poster="australia/img/decollage-poster.webp"></video><span class="vtag">AG 007 · LUX <b>→</b> MUC <b>→</b> SIN <b>→</b> CNS</span></div>
+    <div class="vid"><div class="ife-wrap" id="ifew"></div></div>
     <div class="sc s1"><div class="beach" data-bg="australia/img/four-mile-reflets.webp" data-bgv="australia/img/four-mile-reflets-v.webp"></div><div class="haze"></div><div class="koa" data-bg="australia/img/koala-branche.webp"></div>
       <div class="ttl"><small>Port Douglas · Tropical North Queensland</small><b>Australia.</b><em>Beyond the classroom.</em></div></div>
     <div class="sc s2"><div class="ph p0"><img alt="" data-src="australia/img/alex-biberon.webp"></div><div class="ph p1"><img alt="" data-src="australia/img/habitat-eau.webp"></div><div class="ph p2"><img alt="" data-src="australia/img/koala-pesee.webp"></div><div class="ph p3"><img alt="" data-src="australia/img/frogmouth.webp"></div><div class="ph p4"><img alt="" data-src="australia/img/wallaby-nourri.webp"></div>
@@ -262,6 +264,7 @@ body.still .fl{clip-path:none;animation:none}
 <script src="./site.js"></script>
 <script src="./anim.js"></script>
 <script src="./hall.js"></script>
+<script src="./ife.js"></script>
 <script src="./terminal.js"></script>
 <script>
 (() => {

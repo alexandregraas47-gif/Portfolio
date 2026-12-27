@@ -87,6 +87,7 @@
     delete ov.dataset.skip; ov.className = 'boarding on s1 fresh'; void ov.offsetWidth;   // fondu enchaîné depuis le hall
     ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
     document.documentElement.style.overflow = 'hidden';
+    if (window.agHall) await window.agHall.toEnd();
     const g = seq('gate' + r.dataset.k, NG), br = seq('bridge' + r.dataset.k, NB);
     await ready(g); const meta = await g.meta;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove('fresh')));
@@ -98,18 +99,18 @@
     location.href = href;
   }
 
-  // vol AG 007 : pas de porte 3D. Carte scannée → séquence 1 « Australia » (décollage filmé, Four Mile Beach en couches, koala)
+  // vol AG 007 : pas de porte 3D. Carte scannée → séquence 1 « Australia » (écran de vol : l'avion fait le trajet, puis Four Mile Beach en couches, koala)
   // → séquence 2 « Wildlife Habitat » (photos de terrain) → page. Uniquement des photos et vidéos réelles.
   const au = document.getElementById('autr');
-  let auDone = null;
+  let auDone = null, auMaps = null;
   function auLoad() {
     if (auDone || !au) return auDone;
     const port = innerHeight > innerWidth;
     const ims = [];
     au.querySelectorAll('[data-bg]').forEach((e) => { const u = port && e.dataset.bgv ? e.dataset.bgv : e.dataset.bg; const im = new Image(); im.src = u; ims.push(im); e.style.backgroundImage = `url("${u}")`; });
     au.querySelectorAll('img[data-src]').forEach((e) => { e.src = e.dataset.src; ims.push(e); });
-    const v = au.querySelector('video'); v.src = v.dataset.src; v.preload = 'auto';
-    return (auDone = Promise.all(ims.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+    const mp = fetch('australia/maps.json').then((r) => r.json()).then((m) => (auMaps = m)).catch(() => null);
+    return (auDone = Promise.all([mp, ...ims.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))]));
   }
   async function goPhoto(r, href) {
     ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
@@ -122,11 +123,12 @@
     const ld = auLoad();
     ov.className = 'boarding on s2'; await Promise.all([wait(1700), Promise.race([ld, wait(2500)])]);   // carte scannée
     if (ov.dataset.skip) return;
-    const v = au.querySelector('video'), phs = [...au.querySelectorAll('.ph')];
-    try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {});
+    const phs = [...au.querySelectorAll('.ph')], fw = document.getElementById('ifew');
     au.className = 'au-tr on'; void au.offsetWidth; au.classList.add('v1'); ov.className = 'boarding on s3';
-    await wait(2700); if (ov.dataset.skip) return;                                  // séquence 1 : le décollage
-    au.className = 'au-tr on v2'; await wait(1900); v.pause(); if (ov.dataset.skip) return;   // Four Mile Beach, en couches
+    // séquence 1 : l'écran de vol, l'avion fait le trajet Luxembourg → Cairns
+    if (auMaps && window.agIFE) await window.agIFE(fw, auMaps.world, { ms: 4200 }); else await wait(1500);
+    await wait(250); if (ov.dataset.skip) return;
+    au.className = 'au-tr on v2'; await wait(1900); if (ov.dataset.skip) return;   // Four Mile Beach, en couches
     au.className = 'au-tr on v3'; await wait(1700); if (ov.dataset.skip) return;   // le koala se dévoile
     au.className = 'au-tr on v4'; phs.forEach((p, i) => setTimeout(() => p.classList.add('on'), 150 + i * 170));   // séquence 2 : Wildlife Habitat
     await wait(2500); if (ov.dataset.skip) return;
