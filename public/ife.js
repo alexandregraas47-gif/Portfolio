@@ -94,13 +94,26 @@
     const tags = ORDER.map((k) => { const p = ll(...APT[k], 1.003), m = new T.Mesh(new T.SphereGeometry(0.008, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff })); m.position.copy(p); scene.add(m);
       const d = document.createElement('span'); d.textContent = k; lbl.appendChild(d); return { p, d, k }; });
     // l'avion : silhouette posée tangente au trajet
-    const plane = new T.Mesh(new T.PlaneGeometry(0.075, 0.075), new T.MeshBasicMaterial({ map: planeTex(T), transparent: true, depthWrite: false })); scene.add(plane);
+    // l'avion : A350 en 3D (modèle d'Alexandre, livrée retirée), axe local : x = ailes, y = nez, z = haut. Repli : silhouette 2D
+    const PL = 0.085;   // longueur affichée (agrandie pour rester lisible à l'échelle de la Terre)
+    const plane = new T.Group(); plane.matrixAutoUpdate = false; scene.add(plane);
+    try {
+      const { GLTFLoader } = await import(BASE + 'vendor/GLTFLoader.js');
+      const gl = await new GLTFLoader().loadAsync(BASE + 'earth/a350.glb'), m = gl.scene;
+      const box = new T.Box3().setFromObject(m), sz = box.getSize(new T.Vector3()), ctr = box.getCenter(new T.Vector3());
+      m.position.sub(ctr); const piv = new T.Group(); piv.add(m);
+      // le modèle arrive nez vers -Z, haut vers +Y : on le tourne dans le repère de l'avion
+      piv.rotation.set(Math.PI / 2, 0, Math.PI); piv.scale.setScalar(PL / Math.max(sz.x, sz.y, sz.z));
+      m.traverse((c) => { if (c.isMesh) c.material = new T.MeshStandardMaterial({ color: 0xf2f4f7, metalness: 0.2, roughness: 0.42 }); });
+      plane.add(piv);
+    } catch (e) { plane.add(new T.Mesh(new T.PlaneGeometry(0.075, 0.075), new T.MeshBasicMaterial({ map: planeTex(T), transparent: true, depthWrite: false }))); }
     const share = [0.14, 0.5, 0.36], names = ['LUX → MUC', 'MUC → SIN', 'SIN → CNS'];
     const ease = (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(el); size();
     let visible = true; const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }); io.observe(el);
-    const camPos = new T.Vector3(), look = new T.Vector3(), tmp = new T.Vector3(); let first = true, t0 = null;
+    const at = (gg) => { let i = 0, acc = 0; while (i < 2 && gg > acc + share[i]) { acc += share[i]; i++; } return legs[i].curve.getPointAt(Math.min(0.9999, Math.max(0, (gg - acc) / share[i]))).normalize(); };
+    const camDir = new T.Vector3(), tmp = new T.Vector3(), N = new T.Vector3(0, 1, 0); let first = true, t0 = null;
     return new Promise((res) => {
       const stop = () => { ro.disconnect(); io.disconnect(); R.dispose(); res(); };
       const step = (t) => {
@@ -108,17 +121,19 @@
         requestAnimationFrame(step); if (!visible && !first) return;
         t0 = t0 ?? t; let k = (t - t0) / ms; if (o.loop) k = k % 1.25; const end = !o.loop && k >= 1; k = Math.min(1, k);
         const g = ease(k); let i = 0, acc = 0; while (i < 2 && g > acc + share[i]) { acc += share[i]; i++; }
-        const f = Math.min(1, (g - acc) / share[i]), dist = 0.6 + 1.35 * Math.sin(Math.PI * g);
+        const f = Math.min(1, (g - acc) / share[i]);
         legs.forEach((L, j) => L.done.geometry.setDrawRange(0, j < i ? L.cnt : j > i ? 0 : Math.floor(L.cnt * f / 6) * 6));
         const C = legs[i].curve, p = C.getPointAt(Math.min(0.9999, f)), up = p.clone().normalize(), fw = C.getTangentAt(Math.min(0.9999, f)).projectOnPlane(up).normalize();
-        const x = new T.Vector3().crossVectors(fw, up); const sc = 0.55 + 0.45 * dist; x.multiplyScalar(sc); plane.matrix.makeBasis(x, fw.clone().multiplyScalar(sc), up); plane.matrix.setPosition(p.clone().add(up.clone().multiplyScalar(0.004))); plane.matrixAutoUpdate = false;
+        const x = new T.Vector3().crossVectors(fw, up); plane.matrix.makeBasis(x, fw, up); plane.matrix.setPosition(p.clone().add(up.clone().multiplyScalar(0.006)));
         const gone = KM.slice(0, i).reduce((s, v) => s + v, 0) + KM[i] * f;
         km.textContent = fmt(TOT - gone) + ' km'; lg.textContent = names[i]; bar.style.width = (gone / TOT * 100) + '%';
         // caméra : derrière l'avion et au-dessus, recule pendant le long segment, la Terre tourne sous l'avion
-        tmp.copy(up).multiplyScalar(1 + dist).addScaledVector(fw, -0.32 * dist).addScaledVector(new T.Vector3(0, 1, 0), 0.0);
-        if (first) { camPos.copy(tmp); look.copy(p).addScaledVector(fw, 0.1 + 0.14 * dist); } else { camPos.lerp(tmp, 0.2); look.lerp(p.clone().addScaledVector(fw, 0.1 + 0.14 * dist), 0.25); }
-        cam.position.copy(camPos); cam.up.copy(up.clone().add(fw).normalize()); cam.lookAt(look);
-        sun.position.copy(camPos).add(new T.Vector3().crossVectors(up, fw).multiplyScalar(1.5)).add(up.clone().multiplyScalar(2));
+        // vue fixe façon écran de bord : nord en haut, distance constante, la Terre tourne lentement pour garder l'avion à l'écran
+        // direction de vue = moyenne du trajet autour de l'avion (fenêtre glissante) : mouvement régulier, sans à-coup aux escales
+        tmp.set(0, 0, 0); for (let d = -0.12; d <= 0.1201; d += 0.02) tmp.add(at(Math.min(1, Math.max(0, g + d))));
+        tmp.normalize().addScaledVector(N, 0.16).normalize(); camDir.copy(tmp);
+        cam.position.copy(camDir).multiplyScalar(2.55); cam.up.copy(N); cam.lookAt(0, 0, 0);
+        sun.position.copy(cam.position).add(new T.Vector3().crossVectors(N, camDir).multiplyScalar(-1.6)).addScaledVector(N, 1.4);
         R.render(scene, cam); first = false;
         const W = el.clientWidth, H = el.clientHeight, cd = cam.position.clone().normalize();
         tags.forEach(({ p: q, d }) => { const v = q.clone().project(cam), vis = q.clone().normalize().dot(cd) > 0.15 && v.z < 1;
