@@ -148,8 +148,6 @@ body.still .fl{clip-path:none;animation:none}
 .scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--red);box-shadow:0 0 18px var(--red);opacity:0}
 .s2 .scan{animation:scan 1s .2s ease-in-out}
 @keyframes scan{0%{top:0;opacity:1}100%{top:100%;opacity:.8}}
-.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,#f6e7bf 40%,rgba(246,231,191,0) 75%);opacity:0;transition:opacity .6s}
-.s5 .flash{opacity:1}
 .skip{position:absolute;right:24px;bottom:24px;z-index:7;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--pearl2);border-radius:99px;padding:10px 18px;font:400 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
 .skip:hover{border-color:var(--gold);color:var(--gold2)}
 
@@ -206,7 +204,6 @@ body.still .fl{clip-path:none;animation:none}
   <canvas id="tripc"></canvas>
   <div class="gatescr" id="gatescr"><div class="gs-top"><span>Gate</span><b data-k="gate">A10</b></div><div class="gs-mid"><small>Flight <span data-k="flight">AG 001</span> · <span data-k="time">09:05</span></small><b data-k="dest">KSI × SATURN</b></div><div class="gs-bot"><span class="gs-board">BOARDING</span><span>Alexandre Graas International</span></div></div>
   <div class="bp"><div class="bp-l"><span class="ag-label">Boarding pass · AG Airways</span><b data-k="dest">—</b><div class="bp-g"><div><small>Passenger</small>VISITOR</div><div><small>Flight</small><span data-k="flight">—</span></div><div><small>Gate</small><span data-k="gate">—</span></div><div><small>Time</small><span data-k="time">—</span></div><div><small>Seat</small>1A</div></div></div><div class="bp-r"><div class="code"></div><span class="ok">Boarding ✓</span></div><i class="scan"></i></div>
-  <div class="flash"></div>
   <button class="skip" type="button">Skip ›</button>
 </div>
 

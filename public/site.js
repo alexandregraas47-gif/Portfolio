@@ -18,7 +18,10 @@
   const cu = document.createElement('div'); cu.className = 'ag-curtain'; cu.innerHTML = '<em>AG</em>';
   document.body.prepend(bar, prog, grain, cur, cu);
   bar.querySelector('.ag-still').onclick = (e) => { still = !still; document.body.classList.toggle('still', still); e.target.textContent = still ? 'Motion on' : 'Less motion'; try { localStorage.setItem(K, still ? '1' : ''); } catch (er) {} };
-  requestAnimationFrame(() => requestAnimationFrame(() => cu.classList.add('out')));
+  // on arrive de la passerelle : le décor est déjà là, pas de rideau
+  let arr = false; try { arr = sessionStorage.getItem('ag-arr') === '1'; sessionStorage.removeItem('ag-arr'); } catch (e) {}
+  if (arr) { cu.style.transition = 'none'; cu.classList.add('out'); document.body.classList.add('arr'); setTimeout(() => (cu.style.transition = ''), 100); }
+  else requestAnimationFrame(() => requestAnimationFrame(() => cu.classList.add('out')));
   addEventListener('pageshow', (e) => { if (e.persisted) cu.classList.add('out'); });
   // rideau à la sortie vers une page du site
   document.addEventListener('click', (e) => {
