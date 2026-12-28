@@ -2,7 +2,7 @@
 Lancer : python3 tools/pages.py   ·   textes : tools/hubs.py (bulles, résumés) et tools/content.py (pages)"""
 import html, os
 from hubs import *
-from content import C, BG
+from content import C, BG, LEAD
 P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','')
 FILES=['role','project','extras']
 esc=lambda s:html.escape(s,quote=True)
@@ -18,20 +18,26 @@ def langs(d,c): return f'<div class="{c}" role="group" aria-label="Language / La
 def write(p,t): open(P+p,'w').write(t)
 def hub(d,nxt):
     f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); li=sm=''
+    def skip(b):   # visiteur pressé : résumé suivant sans repasser par les bulles
+        i=FILES.index(b)
+        if i==2: return f'<button type="button" class="ag-btn sm-n">{T(("I have seen enough, go back","J’ai tout vu, retour"))}</button>'
+        k=FILES[i+1]; return f'<button type="button" class="ag-btn sm-n" data-to="{k}">{T(("In a hurry? Next summary","Pressé ? Résumé suivant"))} ({i+2}/3)</button>'
     for b in FILES:
         x=d['bub'][b]; q=SUM[d['slug']][b]; name=T(x[1] or BN[b]); st=x[3] if len(x)>3 else ''
-        li+=f'    <li><a class="bub" data-b="{b}" href="{b}.html" data-cur="Open"><span class="o"><img src="{x[0]}" alt="" style="{st}"><span class="ck" aria-hidden="true">✓</span></span><b>{name}</b><small>{T(x[2])}</small><span class="st">Short summary</span></a></li>\n'
+        li+=f'    <li><a class="bub" data-b="{b}" href="{b}.html" data-cur="Open"><span class="o"><img src="{x[0]}" alt="" style="{st}"><span class="no-b" aria-hidden="true">{FILES.index(b)+1}</span></span><b>{name}</b><small>{T(x[2])}</small><span class="st">Click here</span></a></li>\n'
         pts=''.join(f'<li><b>{T(u)}</b>{T(v)}</li>' for u,v in q[1])
-        sm+=f'<section class="sm" id="sm-{b}" role="dialog" aria-modal="true" aria-labelledby="t-{b}"><button type="button" class="bk sm-x">{ARROW}{T(("Back","Retour"))}</button><div class="sm-in"><div class="sm-ph" style="background-image:url({x[0]});{st.replace("object","background")}"></div><div class="sm-tx"><div class="in"><p class="k">{T(d["h1"])} · {T(("In short","En bref"))}</p><h2 id="t-{b}" tabindex="-1" style="outline:none">{name}</h2><p class="l">{T(q[0])}</p><ul>{pts}</ul><div class="sm-b"><a class="ag-btn solid" href="{b}.html">{T(("More details →","Plus de détails →"))}</a></div></div></div></div></section>\n'
+        sm+=f'<section class="sm" id="sm-{b}" role="dialog" aria-modal="true" aria-labelledby="t-{b}"><button type="button" class="bk sm-x">{ARROW}{T(("Back","Retour"))}</button><div class="sm-in"><div class="sm-ph" style="background-image:url({x[0]});{st.replace("object","background")}"></div><div class="sm-tx"><div class="in"><p class="k">{T(d["h1"])} · {T(("In short","En bref"))}</p><h2 id="t-{b}" tabindex="-1" style="outline:none">{name}</h2><p class="l">{T(q[0])}</p><ul>{pts}</ul><div class="sm-b"><a class="ag-btn solid" href="{b}.html">{T(("Read the full story →","Lire en détail →"))}</a>{skip(b)}</div></div></div></div></section>\n'
     write(d['slug']+'/index.html',head(d['name'],d['desc'],['dst.css','hub.css'])+body(d)+langs(d,'hb-lang')+f'''
 <a class="bk bk-top" href="../index.html#flights">{ARROW}{T(("Departures","Départs"))}</a>
 <main class="hb">
   <div class="bg" style="background-image:url({d['bg']})"></div>
   <div class="ag-wrap">
     <div class="hb-top"><div><p class="kind">{T(d['kind'])}</p><h1>{T(d['h1'])}</h1></div><p class="tag">{T(d['tag'])}</p></div>
+    <p class="gd" aria-live="polite"></p>
     <ul class="hb-b">
-{li}    </ul>
-    <div class="hb-f"><span class="cnt" aria-live="polite">Three bubbles to open</span><a class="ag-btn nx" href="../{nxt['slug']}/index.html">{T(('Next destination: ','Prochaine destination : '))}{nxt['name']} →</a></div>
+{li}    <li class="rte" aria-hidden="true"><i></i><i class="d"></i><span class="pl2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></li>
+    </ul>
+    <div class="hb-f"><span class="cnt"></span><a class="ag-btn nx" href="../{nxt['slug']}/index.html">{T(('Next destination: ','Prochaine destination : '))}{nxt['name']} →</a></div>
   </div>
 </main>
 {sm}<footer class="ag-foot"><span>{T(d['foot'])}</span></footer>
@@ -46,16 +52,16 @@ def bgu(t): a=t.split('|'); return '|'.join([f'img/{a[0]}.webp']+a[1:])
 PLANE='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>'
 def page(d,b):
     f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); x=d['bub'][b]; c=C[d['slug']][b]
-    nav=''.join(f'<a href="{k}.html" data-b="{k}"'+(' aria-current="page"' if k==b else '')+f'>{T(NAV[d["slug"]].get(k) or BN[k])}</a>' for k in FILES)
+    nav=''.join(f'<a href="{k}.html" data-b="{k}"'+(' aria-current="page"' if k==b else '')+f'><i>{FILES.index(k)+1}</i>{T(NAV[d["slug"]].get(k) or BN[k])}</a>' for k in FILES)
     tb=''.join(f'<button role="tab" id="tb{i}" aria-controls="pn{i}" aria-selected="{"true" if i==0 else "false"}">{T(t[0])}</button>' for i,t in enumerate(c['tabs']))
-    pn=''.join(f'<section class="pn{" st" if t[0][0]=="What I learned" else ""}" id="pn{i}" role="tabpanel" aria-labelledby="tb{i}" data-bg="{bgu(BG[d["slug"]][b][i])}"{"" if i==0 else " hidden"}>\n{t[1](T)}\n</section>\n' for i,t in enumerate(c['tabs']))
+    pn=''.join(f'<section class="pn{" st" if t[0][0]=="What I learned" else ""}" id="pn{i}" role="tabpanel" aria-labelledby="tb{i}" data-bg="{bgu(BG[d["slug"]][b][i])}"{"" if i==0 else " hidden"}>\n<p class="ld">{T(LEAD[d["slug"]][b][i])}</p>\n{t[1](T)}\n</section>\n' for i,t in enumerate(c['tabs']))
     js=''.join(f'<script src="{s}"></script>\n' for s in c.get('js',[])+['../hub.js','../dst.js','../site.js'])
     write(f'{d["slug"]}/{b}.html',head(en(x[1] or BN[b])+' · '+d['name'],en(c['sub']),['dst.css'])+body(d,b)+f'''<header class="nv"><a class="bk" href="index.html">{ARROW}{T(d['h1'])}</a><nav class="nv-b" aria-label="{esc(d['name'])}">{nav}</nav><div class="nv-r"><a href="../index.html#contact">Contact</a>{langs(d,'lang')}</div></header>
 <main class="dp">
 <aside><div class="tk"><div class="tk-h"><span>{FL[d['slug']][0]}</span><span>{T(('Gate','Porte'))} {FL[d['slug']][1]}</span></div><div class="tk-b"><h1>{T(x[1] or BN[b])}</h1><p>{T(c['sub'])}</p></div><div class="pf"></div><div class="tb" role="tablist">{tb}{PLANE}</div><div class="bar" aria-hidden="true"></div></div></aside>
 <div class="rt"><div class="pns">
 {pn}</div>
-<div class="ft"><button type="button" class="ag-btn" id="nx"></button><a class="ag-btn solid" id="end" href="index.html" hidden>{T(('← Back to the 3 bubbles','← Retour aux 3 bulles'))}</a></div></div>
+<div class="ft"><span class="wh" aria-live="polite"></span><button type="button" class="ag-btn" id="nx"></button><a class="ag-btn solid" id="end" href="index.html" hidden>{T(('Done. Back to the bubbles →','Terminé. Retour aux bulles →'))}</a></div></div>
 </main>
 <div class="lx" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="bk">{ARROW}{T(('Back','Retour'))}</button><div><button type="button" class="ar a" aria-label="Previous">‹</button><img alt=""><button type="button" class="ar b" aria-label="Next">›</button></div><p></p></div>
 {js}</body>

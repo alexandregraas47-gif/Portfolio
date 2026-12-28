@@ -8,8 +8,8 @@
   let lang = 'en';
   if (b.langKey) { try { lang = localStorage.getItem(b.langKey) || (b.langKey === 'au-lang' && (navigator.language || '').startsWith('fr') ? 'fr' : 'en'); } catch (e) {} }
   const L = {
-    en: { open: 'Short summary', seen: 'Opened · read again', left: (n) => n === 3 ? 'Three bubbles to open' : n ? `${3 - n} of 3 opened` : 'All three opened' },
-    fr: { open: 'Résumé court', seen: 'Ouverte · relire', left: (n) => n === 3 ? 'Trois bulles à ouvrir' : n ? `${3 - n} sur 3 ouverte${n === 1 ? 's' : ''}` : 'Les trois sont ouvertes' }
+    en: { open: 'Stop', here: ['Start here', 'Now click here', 'Last one, click here'], seen: 'Seen · open again', left: (n) => `${3 - n} of 3 done`, gd: ['Three stops. Start with number 1.', 'Stop 1 done. Your next stop is lit up.', 'One stop left.', 'You have seen everything here. Ready for the next flight?'] },
+    fr: { open: 'Étape', here: ['Commencer ici', 'Maintenant, cliquez ici', 'La dernière, cliquez ici'], seen: 'Vue · rouvrir', left: (n) => `${3 - n} sur 3`, gd: ['Trois étapes. Commencez par la 1.', 'Une étape faite. La suivante est allumée.', 'Plus qu’une étape.', 'Vous avez tout vu ici. Prêt pour le prochain vol ?'] }
   };
   document.querySelectorAll('[data-fr]').forEach((e) => (e.dataset.en = e.innerHTML));
   function paint() {
@@ -18,8 +18,8 @@
     if (b.langKey) document.documentElement.lang = lang;
     document.querySelectorAll('[data-fr]').forEach((e) => (e.innerHTML = lang === 'fr' ? e.dataset.fr : e.dataset.en));
     document.querySelectorAll('.hb-lang button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.lang === lang));
-    document.querySelectorAll('.bub').forEach((x) => { const s = mine.includes(x.dataset.b); x.classList.toggle('seen', s); x.classList.toggle('next', x.dataset.b === left[0]); x.querySelector('.st').textContent = s ? t.seen : t.open; });
-    const hb = document.querySelector('.hb'); if (hb) { hb.classList.toggle('done', !left.length); hb.querySelector('.cnt').textContent = t.left(left.length); }
+    document.querySelectorAll('.bub').forEach((x) => { const s = mine.includes(x.dataset.b); x.classList.toggle('seen', s); x.classList.toggle('next', x.dataset.b === left[0]); x.querySelector('.st').textContent = s ? t.seen : x.dataset.b === left[0] ? t.here[3 - left.length] : t.open + ' ' + (ALL.indexOf(x.dataset.b) + 1); x.querySelector('.no-b').textContent = s ? '✓' : ALL.indexOf(x.dataset.b) + 1; });
+    const hb = document.querySelector('.hb'); if (hb) { hb.classList.toggle('done', !left.length); hb.querySelector('.cnt').textContent = t.left(left.length); hb.querySelector('.gd').textContent = t.gd[3 - left.length]; const at = left.length ? ALL.indexOf(left[0]) : 2; requestAnimationFrame(() => requestAnimationFrame(() => hb.querySelector('.rte').style.setProperty('--p', at / 2))); }
   }
   /* clic sur une bulle : elle s'agrandit sur son résumé ; lire le résumé suffit à la cocher */
   let from = null;
@@ -36,6 +36,7 @@
     const s = new Set(seen[b.dest] || []); s.add(x.dataset.b); seen[b.dest] = [...s]; try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (_) {}
     setTimeout(paint, 700);
   }));
+  document.querySelectorAll('.sm-n').forEach((x) => x.addEventListener('click', () => { shut(); if (x.dataset.to) setTimeout(() => document.querySelector(`.bub[data-b=${x.dataset.to}]`).click(), 520); }));
   document.querySelectorAll('.sm-x').forEach((x) => x.addEventListener('click', shut));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   document.querySelectorAll('.hb-lang button,.lang button').forEach((x) => x.addEventListener('click', () => { lang = x.dataset.lang; try { localStorage.setItem(b.langKey, lang); } catch (e) {} paint(); }));

@@ -110,3 +110,16 @@ BG={
 'child-n-fun':dict(role=['childnfun-salle','childnfun-salle|15% 60%|1.5','childnfun-salle|85% 40%|1.5'],project=['childnfun-salle','childnfun-salle|50% 70%|1.6','childnfun-salle|85% 40%|1.5'],extras=['childnfun-salle|20% 40%|1.4','childnfun-salle']),
 'globalcareer':dict(role=['ui_flight|50% 45%|1.7','ui_home|50% 25%|1.7','ui_flight|60% 60%|2'],project=['ui_home|50% 25%|1.7','ui_flight|50% 45%|1.7','ui_flight|35% 40%|2.2','ui_home|60% 20%|2'],extras=['ui_flight|50% 45%|1.8','ui_home|50% 25%|1.8','ui_flight|60% 50%|2']),
 'australia':dict(role=['habitat-eau','four-mile-reflets','four-mile-flagstaff','pelicans','habitat-mare'],project=['habitat-passerelle','daintree-belvedere','mangrove'],extras=['recif','habitat-mare','rex-lookout','sydney-skyline'])}
+
+# Fil conducteur : la phrase au-dessus du titre de chaque onglet, qui le relie au précédent
+SK3=['First, the work itself.','That work built these skills.','And this is what I keep from it.']
+LEAD={
+'ksi-saturn':dict(role=SK3,project=['First, the idea.','Now, what I put inside it.','One thing to know before you go on.'],extras=['Start on board: pick an aircraft.','You have flown. Now use your miles.','Your points open the doors of the hotels.','To finish, the two brands in pictures.']),
+'fashion-lab':dict(role=SK3,project=['First, the idea.','Here is how the app does it.','And how it could earn money.'],extras=['Start by trying it yourself.','You tried it. Here is what students said.','To finish, the real prototype.']),
+'child-n-fun':dict(role=SK3,project=['First, who we are.','These values guided every action.','And these are the people behind it.'],extras=['The term, step by step.','To finish, the pictures.']),
+'globalcareer':dict(role=[("First, the work itself.","D'abord, le travail."),("That work built these skills.","Ce travail a créé ces compétences."),("And here is the result so far.","Et voici le résultat à ce jour.")],
+  project=[("First, the idea.","D'abord, l'idée."),("Behind the globe, six steps run every day.","Derrière le globe, six étapes tournent chaque jour."),("An offer looks good? Time to apply.","Une offre intéressante ? Il faut postuler."),("The tool works for me. What about others?","L'outil marche pour moi. Et pour les autres ?")],
+  extras=[("Start by watching a flight.","Pour commencer, regardez un vol."),("Why it looks like this.","Pourquoi ce style."),("To finish, the real screens.","Pour finir, les vrais écrans.")]),
+'australia':dict(role=[("First, the work itself.","D'abord, le travail."),("That work built these skills.","Ce travail a créé ces compétences."),("What a day looks like there.","À quoi ressemble une journée là-bas."),("So what does it have to do with marketing?","Quel rapport avec le marketing ?"),("To finish, in pictures.","Pour finir, en images.")],
+  project=[("First, where I was.","D'abord, où j'étais."),("Now, walk through the park.","Maintenant, on visite le parc."),("And this is what volunteers can do there.","Et voici ce que les volontaires peuvent y faire.")],
+  extras=[("It starts with a long flight.","Tout commence par un long vol."),("First encounters: the animals.","Premières rencontres : les animaux."),("Outside the park, the rainforest and the reef.","Hors du parc, la forêt et le récif."),("To finish, the cities.","Pour finir, les villes.")])}

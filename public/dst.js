@@ -20,7 +20,7 @@
   }, { passive: true });
   $$('.g,.pc,.ph,.ho').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   const fr = () => document.documentElement.lang === 'fr';
-  const label = () => { const last = cur === tabs.length - 1; nx.hidden = last; end.hidden = !last; if (!last) nx.textContent = (fr() ? 'Suite : ' : 'Next: ') + tabs[cur + 1].textContent + ' →'; };
+  const label = () => { const last = cur === tabs.length - 1; nx.hidden = last; end.hidden = !last; if (!last) nx.textContent = (fr() ? 'Continuer : ' : 'Continue: ') + tabs[cur + 1].textContent + ' →'; $('.wh').textContent = fr() ? `Étape ${cur + 1} sur ${tabs.length}` : `Step ${cur + 1} of ${tabs.length}`; };
   function show(i, jump) {
     cur = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); pns.forEach((p, k) => (p.hidden = k !== i)); label();
     bgs.forEach((b, k) => b.classList.toggle('on', k === i)); route(); if (!document.body.classList.contains('still')) $$('.nb b', pns[i]).forEach(count);
