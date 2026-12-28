@@ -3,16 +3,33 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const tabs = $$('.tb button'), pns = $$('.pn'), nx = $('#nx'), end = $('#end'), wide = matchMedia('(min-width:861px)');
   let cur = 0;
+  // décor : une image par étape
+  const bx = document.createElement('div'); bx.className = 'bgx'; bx.setAttribute('aria-hidden', 'true');
+  const bgs = pns.map((p) => { const i = document.createElement('i'), [u, pos, z] = p.dataset.bg.split('|'); i.style.backgroundImage = `url("${u}")`; if (pos) i.style.backgroundPosition = pos; if (z) { i.style.setProperty('--z', z); i.style.transformOrigin = pos; } bx.append(i); return i; });
+  document.body.prepend(bx);
+  // l'avion avance d'étape en étape sur la carte d'embarquement
+  const tb = $('.tb'), mid = (t) => t.offsetTop + t.offsetHeight / 2;
+  const route = () => { const a = mid(tabs[0]), z = mid(tabs[tabs.length - 1]), c = mid(tabs[cur]); tb.style.setProperty('--y0', a + 'px'); tb.style.setProperty('--len', z - a + 'px'); tb.style.setProperty('--go', c - a + 'px'); tb.style.setProperty('--at', c - 16 + 'px'); tabs.forEach((t, k) => t.classList.toggle('dn', k < cur)); };
+  addEventListener('resize', route); document.fonts?.ready.then(route);
+  // chiffres qui montent
+  const count = (b) => { const full = b.dataset.n || (b.dataset.n = b.textContent), end = parseInt(full), t0 = performance.now(); const f = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = k < 1 ? Math.round(end * (1 - (1 - k) ** 3)) : full; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  // lumière qui suit la souris sur les cartes, écrans qui s'inclinent
+  if (matchMedia('(hover:hover)').matches) addEventListener('mousemove', (e) => {
+    const li = e.target.closest?.('.g li'); if (li) { const q = li.getBoundingClientRect(); li.style.setProperty('--mx', e.clientX - q.left + 'px'); li.style.setProperty('--my', e.clientY - q.top + 'px'); }
+    const fg = $('.pn:not([hidden]) .sp figure'); if (fg && !document.body.classList.contains('still')) { fg.style.setProperty('--rx', (e.clientX / innerWidth - .5) * 2); fg.style.setProperty('--ry', (e.clientY / innerHeight - .5) * 2); }
+  }, { passive: true });
+  $$('.g,.pc,.ph,.ho').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   const fr = () => document.documentElement.lang === 'fr';
   const label = () => { const last = cur === tabs.length - 1; nx.hidden = last; end.hidden = !last; if (!last) nx.textContent = (fr() ? 'Suite : ' : 'Next: ') + tabs[cur + 1].textContent + ' →'; };
   function show(i, jump) {
     cur = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); pns.forEach((p, k) => (p.hidden = k !== i)); label();
+    bgs.forEach((b, k) => b.classList.toggle('on', k === i)); route(); if (!document.body.classList.contains('still')) $$('.nb b', pns[i]).forEach(count);
     $('.pns').scrollTop = 0; if (jump && !wide.matches) scrollTo({ top: 0, behavior: 'instant' });
     pns[i].dispatchEvent(new Event('show'));
   }
   tabs.forEach((t, i) => { t.onclick = () => show(i, true); t.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); } }; });
   nx.onclick = () => { show(cur + 1, true); tabs[cur].focus({ preventScroll: true }); };
-  $$('.lang button').forEach((b) => b.addEventListener('click', label));
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => { label(); route(); }));
   try { const s = JSON.parse(localStorage.getItem('ag-seen')) || {}; $$('.nv-b a').forEach((a) => a.classList.toggle('seen', (s[document.body.dataset.dest] || []).includes(a.dataset.b))); } catch (e) {}
 
   // photos

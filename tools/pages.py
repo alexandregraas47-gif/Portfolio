@@ -2,7 +2,7 @@
 Lancer : python3 tools/pages.py   ·   textes : tools/hubs.py (bulles, résumés) et tools/content.py (pages)"""
 import html, os
 from hubs import *
-from content import C
+from content import C, BG
 P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','')
 FILES=['role','project','extras']
 esc=lambda s:html.escape(s,quote=True)
@@ -40,15 +40,19 @@ def hub(d,nxt):
 </body>
 </html>
 ''')
+# vol et porte de chaque destination, comme sur le tableau des départs
+FL={'ksi-saturn':('AG 001','A10'),'fashion-lab':('AG 002','A09'),'globalcareer':('AG 003','A08'),'child-n-fun':('AG 005','A11'),'australia':('AG 007','B01')}
+def bgu(t): a=t.split('|'); return '|'.join([f'img/{a[0]}.webp']+a[1:])
+PLANE='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>'
 def page(d,b):
     f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); x=d['bub'][b]; c=C[d['slug']][b]
     nav=''.join(f'<a href="{k}.html" data-b="{k}"'+(' aria-current="page"' if k==b else '')+f'>{T(NAV[d["slug"]].get(k) or BN[k])}</a>' for k in FILES)
     tb=''.join(f'<button role="tab" id="tb{i}" aria-controls="pn{i}" aria-selected="{"true" if i==0 else "false"}">{T(t[0])}</button>' for i,t in enumerate(c['tabs']))
-    pn=''.join(f'<section class="pn" id="pn{i}" role="tabpanel" aria-labelledby="tb{i}"{"" if i==0 else " hidden"}>\n{t[1](T)}\n</section>\n' for i,t in enumerate(c['tabs']))
+    pn=''.join(f'<section class="pn{" st" if t[0][0]=="What I learned" else ""}" id="pn{i}" role="tabpanel" aria-labelledby="tb{i}" data-bg="{bgu(BG[d["slug"]][b][i])}"{"" if i==0 else " hidden"}>\n{t[1](T)}\n</section>\n' for i,t in enumerate(c['tabs']))
     js=''.join(f'<script src="{s}"></script>\n' for s in c.get('js',[])+['../hub.js','../dst.js','../site.js'])
     write(f'{d["slug"]}/{b}.html',head(en(x[1] or BN[b])+' · '+d['name'],en(c['sub']),['dst.css'])+body(d,b)+f'''<header class="nv"><a class="bk" href="index.html">{ARROW}{T(d['h1'])}</a><nav class="nv-b" aria-label="{esc(d['name'])}">{nav}</nav><div class="nv-r"><a href="../index.html#contact">Contact</a>{langs(d,'lang')}</div></header>
 <main class="dp">
-<aside><h1>{T(x[1] or BN[b])}</h1><p>{T(c['sub'])}</p><div class="tb" role="tablist">{tb}</div></aside>
+<aside><div class="tk"><div class="tk-h"><span>{FL[d['slug']][0]}</span><span>{T(('Gate','Porte'))} {FL[d['slug']][1]}</span></div><div class="tk-b"><h1>{T(x[1] or BN[b])}</h1><p>{T(c['sub'])}</p></div><div class="pf"></div><div class="tb" role="tablist">{tb}{PLANE}</div><div class="bar" aria-hidden="true"></div></div></aside>
 <div class="rt"><div class="pns">
 {pn}</div>
 <div class="ft"><button type="button" class="ag-btn" id="nx"></button><a class="ag-btn solid" id="end" href="index.html" hidden>{T(('← Back to the 3 bubbles','← Retour aux 3 bulles'))}</a></div></div>
