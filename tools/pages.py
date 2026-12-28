@@ -68,7 +68,7 @@ def page(d,b):
 {js}</body>
 </html>
 ''')
-NAV={'ksi-saturn':{},'fashion-lab':{},'globalcareer':{'extras':('The results','Les résultats')},'child-n-fun':{'project':'Charity'},'australia':{}}
+NAV={'ksi-saturn':{},'fashion-lab':{},'globalcareer':{'extras':('The results','Les résultats')},'child-n-fun':{'project':'Charity','extras':'The results'},'australia':{}}
 if __name__=='__main__':
     for i,d in enumerate(D):
         hub(d,D[(i+1)%len(D)])
