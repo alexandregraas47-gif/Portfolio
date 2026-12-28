@@ -1,6 +1,6 @@
 /* Terminal (page d'accueil) : écran des départs vivant + embarquement dans la 3D.
    Clic sur un vol → marche accélérée jusqu'à SA porte (séquence rendue, l'écran de porte affiche le vol)
-   → carte d'embarquement scannée → passerelle : la destination est visible au bout, on la traverse → page. */
+   → carte d'embarquement scannée → passerelle qui s'assombrit → la destination apparaît en plein écran → page. */
 (() => {
   const board = document.getElementById('board'); if (!board) return;
   const still = () => document.body.classList.contains('still');
@@ -72,33 +72,32 @@
       draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
-  // Passerelle (la même pour tous les vols). L'avion du rendu est remplacé par la vue de la destination :
-  // position de l'ouverture [gauche, haut, droite, bas] sur l'image 1280×720, mesurée sur le rendu puis interpolée.
-  const DOOR = [[0, 629, 312, 669, 391], [8, 629, 312, 670, 392], [16, 629, 309, 676, 400], [20, 629, 306, 682, 410], [24, 626, 302, 692, 422], [28, 619, 296, 704, 438], [32, 605, 285, 729, 467], [35, 586, 271, 770, 501]];
+  // Passerelle (la même pour tous les vols) : on avance, le couloir s'assombrit, la destination apparaît en plein écran.
   const VIEW = { 'ksi-saturn': 'ksi-saturn-salle', 'fashion-lab': 'fashion-lab-salle', globalcareer: 'ui_globe', 'child-n-fun': 'childnfun-salle', australia: 'four-mile-reflets' };
   const views = {}, view = (r) => { const d = r.dataset.href.split('/')[0]; if (!views[d]) { views[d] = new Image(); views[d].src = `./${d}/img/${VIEW[d]}.webp`; } return views[d]; };
-  const door = (x) => { let i = 0; while (i < DOOR.length - 2 && x > DOOR[i + 1][0]) i++; const p = DOOR[i], q = DOOR[i + 1], k = Math.min(1, (x - p[0]) / (q[0] - p[0])); return [1, 2, 3, 4].map((j) => p[j] + (q[j] - p[j]) * k); };
-  function drawB(sq, x, z, vw, fade) {   // x : image de la séquence ; z : 0 → 1, traversée de l'ouverture
+  const sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  function drawB(sq, e, vw, gc) {   // e : temps écoulé en ms
     const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
-    const i = Math.min(sq.n - 1, Math.floor(x)), j = Math.min(sq.n - 1, i + 1), a = x - i, s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) / 2, oy = (H - 720 * s) / 2;
-    let [l, t, r, b] = door(x); l = ox + l * s; r = ox + r * s; t = oy + t * s; b = oy + b * s;
-    const cx = (l + r) / 2, cy = (t + b) / 2, Q = Math.pow(Math.max(W / (r - l), H / (b - t)) * 1.03, z), X = cx + (W / 2 - cx) * z, Y = cy + (H / 2 - cy) * z;
-    const blit = (f) => { const w = f.im.naturalWidth / 2, h = f.im.naturalHeight / 2; ctx.drawImage(f.im, (f.c & 1) * w, (f.c >> 1) * h, w, h, ox, oy, 1280 * s, 720 * s); };
-    ctx.setTransform(dpr * Q, 0, 0, dpr * Q, dpr * (X - cx * Q), dpr * (Y - cy * Q));
-    ctx.globalAlpha = fade; blit(sq.imgs[i]); if (a > 0.01) { ctx.globalAlpha = a * fade; blit(sq.imgs[j]); } ctx.globalAlpha = fade;
-    const w = (r - l) * Q, h = (b - t) * Q, L = X - w / 2, T = Y - h / 2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.save(); ctx.beginPath(); ctx.rect(L, T, w, h); ctx.clip();
-    if (vw.naturalWidth) { const k = Math.max(w / vw.naturalWidth, h / vw.naturalHeight), iw = vw.naturalWidth * k, ih = vw.naturalHeight * k; ctx.drawImage(vw, X - iw / 2, Y - ih / 2, iw, ih); }
-    else { ctx.fillStyle = '#12141c'; ctx.fillRect(L, T, w, h); }
-    // même voile sombre que la page d'arrivée, pour enchaîner sans coupure
-    const g = ctx.createLinearGradient(0, H, 0, 0); g.addColorStop(0, `rgba(9,9,11,${.97 * z})`); g.addColorStop(.55, `rgba(9,9,11,${.8 * z})`); g.addColorStop(1, `rgba(9,9,11,${.6 * z})`); ctx.fillStyle = g; ctx.fillRect(L, T, w, h);
-    ctx.restore(); ctx.strokeStyle = '#23252b'; ctx.lineWidth = Math.max(2, w * .035); ctx.strokeRect(L, T, w, h); ctx.globalAlpha = 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+    const p = e / WALK, x = Math.min(1, .55 * p + .3 * p * p) * (sq.n - 1), i = Math.min(sq.n - 1, Math.floor(x)), j = Math.min(sq.n - 1, i + 1);
+    const s = Math.max(W / 1280, H / 720) * (1 + .5 * p * p), cx = 650, cy = 355;   // on accélère vers le fond du couloir
+    const blit = (f, o) => { const w = f.im.naturalWidth / 2, h = f.im.naturalHeight / 2; ctx.globalAlpha = o; ctx.drawImage(f.im, (f.c & 1) * w, (f.c >> 1) * h, w, h, W / 2 - 640 * s + (640 - cx) * (s - s / (1 + .5 * p * p)), H / 2 - 360 * s + (360 - cy) * (s - s / (1 + .5 * p * p)), 1280 * s, 720 * s); };
+    const o = Math.min(1, e / 260), dark = sm((e - 500) / 1000), v = sm((e - 1350) / 1050);
+    if (dark < 1) { blit(sq.imgs[i], o); if (x - i > .01) blit(sq.imgs[j], (x - i) * o); }
+    ctx.globalAlpha = dark; ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, W, H);
+    if (v > 0 && vw.naturalWidth) {   // même cadrage et même voile que la page d'arrivée
+      const z = 1.14 - .14 * sm((e - 1350) / (WALK - 1350)), k = gc ? H * 1.65 / vw.naturalHeight : Math.max(W / vw.naturalWidth, H / vw.naturalHeight), w = vw.naturalWidth * k, h = vw.naturalHeight * k, l = (W - w) * (gc ? .45 : .5), t = (H - h) * (gc ? 1 : .5);
+      ctx.globalAlpha = v; ctx.drawImage(vw, W / 2 + (l - W / 2) * z, H / 2 + (t - H / 2) * z, w * z, h * z);
+      const q = sm((e - 1900) / (WALK - 1900)), g = ctx.createLinearGradient(0, H, 0, 0); g.addColorStop(0, `rgba(9,9,11,${.97 * q})`); g.addColorStop(.55, `rgba(9,9,11,${.8 * q})`); g.addColorStop(1, `rgba(9,9,11,${.6 * q})`);
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalAlpha = 1;
   }
-  const walk = (sq, vw) => new Promise((res) => {
-    const t0 = performance.now(), A = 1700, B = 800;
-    const f = (t) => { if (ov.dataset.skip) return res(); const e = Math.max(0, t - t0), z = Math.min(1, Math.max(0, (e - A) / B));
-      drawB(sq, Math.min(1, e / A) * (sq.n - 1), z * z * (2 - z), vw, Math.min(1, e / 260)); if (z < 1) requestAnimationFrame(f); else res(); };
+  const WALK = 2700;
+  const walk = (sq, vw, gc) => new Promise((res) => {
+    const t0 = performance.now();
+    const f = (t) => { if (ov.dataset.skip) return res(); const e = Math.min(WALK, Math.max(0, t - t0)); drawB(sq, e, vw, gc); if (e < WALK) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -123,7 +122,7 @@
     ov.className = 'boarding on s2'; await wait(1700);                                                     // carte scannée
     if (ov.dataset.skip) return;
     await ready(br); ov.className = 'boarding on s3'; gs.style.opacity = 0; if (lb) lb.style.opacity = 0;
-    await walk(br, vw); if (ov.dataset.skip) return;
+    await walk(br, vw, href.startsWith('globalcareer')); if (ov.dataset.skip) return;
     try { sessionStorage.setItem('ag-arr', '1'); } catch (e) {}   // la page d'arrivée s'ouvre sans rideau
     location.href = href;
   }
