@@ -94,5 +94,3 @@ body.still .hb *{animation:none!important}
 /* fenêtre étroite ou en hauteur : image entière en haut, texte dessous */
 @media(max-width:1000px),(max-aspect-ratio:11/10){.sm-in{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sm-ph{padding:66px 20px 18px}.sm-ph .ct{max-height:28svh}.sm-tx{justify-content:flex-start;padding-top:26px;padding-bottom:22px}.sm ul{margin-top:16px}.sm .l{margin-top:14px}}
 @media(max-width:760px){.sm-ph{padding:66px 16px 14px}.sm-ph .ct{max-height:15svh;border-radius:12px}.sm-tx{padding-top:16px!important;padding-bottom:14px!important}}
-/* mobile : « Next destination » reste collé en bas, « Back to menu » reste visible au-dessus en fin de page */
-@media(max-width:760px){.hb.done{padding-bottom:92px}}
