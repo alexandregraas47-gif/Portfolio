@@ -99,5 +99,6 @@
     }
     requestAnimationFrame(frame);
   }
+  if (location.hash === '#flights') { ps = STOP; mv = null; }   // retour d'une destination : on arrive directement devant le tableau
   frame();
 })();

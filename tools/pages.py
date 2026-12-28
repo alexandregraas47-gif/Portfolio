@@ -1,0 +1,64 @@
+"""Génère les pages des destinations (public/<slug>/{index,role,project,extras}.html).
+Lancer : python3 tools/pages.py   ·   textes : tools/hubs.py (bulles, résumés) et tools/content.py (pages)"""
+import html, os
+from hubs import *
+from content import C
+P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','')
+FILES=['role','project','extras']
+esc=lambda s:html.escape(s,quote=True)
+L=lambda t:t if isinstance(t,str) else '<span data-fr="%s">%s</span>'%(esc(t[1]),t[0])
+en=lambda t:t if isinstance(t,str) else t[0]
+ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m0 0 7-7m-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def head(title,desc,css):
+    links=''.join(f'<link rel="stylesheet" href="../{c}">\n' for c in ['site.css']+css)
+    return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{esc(title)} · Alexandre Graas</title>\n<meta name="description" content="{esc(html.unescape(desc))}">\n<meta name="color-scheme" content="dark">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n{links}</head>\n'
+def body(d,b=None):
+    return f'<body data-root="../" data-dest="{d["slug"]}"'+(f' class="sub" data-bubble="{b}"' if b else '')+(f' data-lang-key="{d["lang"]}"' if d.get('lang') else '')+'>\n'
+def langs(d,c): return f'<div class="{c}" role="group" aria-label="Language / Langue"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>' if d.get('lang') else ''
+def write(p,t): open(P+p,'w').write(t)
+def hub(d,nxt):
+    f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); li=sm=''
+    for b in FILES:
+        x=d['bub'][b]; q=SUM[d['slug']][b]; name=T(x[1] or BN[b]); st=x[3] if len(x)>3 else ''
+        li+=f'    <li><a class="bub" data-b="{b}" href="{b}.html" data-cur="Open"><span class="o"><img src="{x[0]}" alt="" style="{st}"><span class="ck" aria-hidden="true">✓</span></span><b>{name}</b><small>{T(x[2])}</small><span class="st">Short summary</span></a></li>\n'
+        pts=''.join(f'<li><b>{T(u)}</b>{T(v)}</li>' for u,v in q[1])
+        sm+=f'<section class="sm" id="sm-{b}" role="dialog" aria-modal="true" aria-labelledby="t-{b}"><button type="button" class="bk sm-x">{ARROW}{T(("Back","Retour"))}</button><div class="sm-in"><div class="sm-ph" style="background-image:url({x[0]});{st.replace("object","background")}"></div><div class="sm-tx"><div class="in"><p class="k">{T(d["h1"])} · {T(("In short","En bref"))}</p><h2 id="t-{b}" tabindex="-1" style="outline:none">{name}</h2><p class="l">{T(q[0])}</p><ul>{pts}</ul><div class="sm-b"><a class="ag-btn solid" href="{b}.html">{T(("More details →","Plus de détails →"))}</a></div></div></div></div></section>\n'
+    write(d['slug']+'/index.html',head(d['name'],d['desc'],['dst.css','hub.css'])+body(d)+langs(d,'hb-lang')+f'''
+<a class="bk bk-top" href="../index.html#flights">{ARROW}{T(("Departures","Départs"))}</a>
+<main class="hb">
+  <div class="bg" style="background-image:url({d['bg']})"></div>
+  <div class="ag-wrap">
+    <div class="hb-top"><div><p class="kind">{T(d['kind'])}</p><h1>{T(d['h1'])}</h1></div><p class="tag">{T(d['tag'])}</p></div>
+    <ul class="hb-b">
+{li}    </ul>
+    <div class="hb-f"><span class="cnt" aria-live="polite">Three bubbles to open</span><a class="ag-btn nx" href="../{nxt['slug']}/index.html">{T(('Next destination: ','Prochaine destination : '))}{nxt['name']} →</a></div>
+  </div>
+</main>
+{sm}<footer class="ag-foot"><span>{T(d['foot'])}</span></footer>
+<script src="../hub.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
+''')
+def page(d,b):
+    f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); x=d['bub'][b]; c=C[d['slug']][b]
+    nav=''.join(f'<a href="{k}.html" data-b="{k}"'+(' aria-current="page"' if k==b else '')+f'>{T(NAV[d["slug"]].get(k) or BN[k])}</a>' for k in FILES)
+    tb=''.join(f'<button role="tab" id="tb{i}" aria-controls="pn{i}" aria-selected="{"true" if i==0 else "false"}">{T(t[0])}</button>' for i,t in enumerate(c['tabs']))
+    pn=''.join(f'<section class="pn" id="pn{i}" role="tabpanel" aria-labelledby="tb{i}"{"" if i==0 else " hidden"}>\n{t[1](T)}\n</section>\n' for i,t in enumerate(c['tabs']))
+    js=''.join(f'<script src="{s}"></script>\n' for s in c.get('js',[])+['../hub.js','../dst.js','../site.js'])
+    write(f'{d["slug"]}/{b}.html',head(en(x[1] or BN[b])+' · '+d['name'],en(c['sub']),['dst.css'])+body(d,b)+f'''<header class="nv"><a class="bk" href="index.html">{ARROW}{T(d['h1'])}</a><nav class="nv-b" aria-label="{esc(d['name'])}">{nav}</nav><div class="nv-r"><a href="../index.html#contact">Contact</a>{langs(d,'lang')}</div></header>
+<main class="dp">
+<aside><h1>{T(x[1] or BN[b])}</h1><p>{T(c['sub'])}</p><div class="tb" role="tablist">{tb}</div></aside>
+<div class="rt"><div class="pns">
+{pn}</div>
+<div class="ft"><button type="button" class="ag-btn" id="nx"></button><a class="ag-btn solid" id="end" href="index.html" hidden>{T(('← Back to the 3 bubbles','← Retour aux 3 bulles'))}</a></div></div>
+</main>
+<div class="lx" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="bk">{ARROW}{T(('Back','Retour'))}</button><div><button type="button" class="ar a" aria-label="Previous">‹</button><img alt=""><button type="button" class="ar b" aria-label="Next">›</button></div><p></p></div>
+{js}</body>
+</html>
+''')
+NAV={'ksi-saturn':{},'fashion-lab':{},'globalcareer':{},'child-n-fun':{'project':'Charity'},'australia':{}}
+if __name__=='__main__':
+    for i,d in enumerate(D):
+        hub(d,D[(i+1)%len(D)])
+        for b in FILES: page(d,b)
