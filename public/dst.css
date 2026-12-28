@@ -61,7 +61,7 @@
 .fx div{background:var(--gb);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:8px 15px}.fx dt{font-size:13px;line-height:1.3;color:var(--ac)}.fx dd{margin:0;font-weight:600;font-size:16px;line-height:1.3}
 .nb{display:flex;flex-wrap:wrap;gap:12px clamp(22px,2.8vw,46px);margin:clamp(14px,3vh,30px) 0 4px}.nb b{display:block;font:800 clamp(2.8rem,5.6vw,5.4rem)/.95 var(--disp);letter-spacing:-.06em;color:var(--ac)}.nb span{font-size:16px;color:#fff}
 .sp{display:grid;grid-template-columns:1.15fr minmax(0,1fr);gap:clamp(22px,3vw,48px);flex:1;min-height:0;align-items:center}
-.sp>div{align-self:center}.sp h2{font-size:clamp(1.9rem,3.2vw,3.2rem)}
+.sp>div{align-self:center}.sp h2{font-size:clamp(1.9rem,3vw,3rem)}
 .sp .g,.sp .g.n{--c:1;display:block;max-height:none;margin-top:16px;border-radius:20px;background:var(--gb);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.13);padding:4px 22px}
 .sp .g li{display:block;background:none;border:0;border-radius:0;backdrop-filter:none;padding:clamp(8px,1.5vh,14px) 0;translate:none!important;font-size:clamp(16px,2vh,17.5px)}.sp .g li+li{border-top:1px solid rgba(255,255,255,.14)}
 .sp .g:not(.n):not(.k8) li{font-size:clamp(16px,2vh,17.5px)}.sp .g b,.sp .g:not(.n):not(.k8) b{line-height:1.25;font-size:clamp(1.1rem,2.4vh,1.32rem);margin:0}.sp .g.n li{padding-left:40px}.sp .g.n b{padding:0}.sp .g.n li:before{left:0;right:auto;top:clamp(8px,1.5vh,14px);font-size:clamp(1.1rem,2.4vh,1.32rem);line-height:1.1}
@@ -79,6 +79,10 @@
 .lx{position:fixed;inset:0;z-index:98;background:rgba(9,9,11,.97);display:none;grid-template-rows:auto 1fr auto;padding:14px clamp(16px,3vw,40px)}.lx.on{display:grid}
 .lx>div{display:flex;align-items:center;justify-content:center;min-height:0;gap:14px}.lx img{max-height:100%;max-width:100%;object-fit:contain;border-radius:12px}
 .lx p{text-align:center;margin:12px 0 0;color:var(--pearl)}.lx .ar{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--jet3);color:var(--pearl);font:600 22px var(--sans);cursor:pointer}
+/* captures et affiches : entières, posées sur elles-mêmes floutées */
+.pc img.bl,.ph img.bl{filter:blur(22px) brightness(.55);transform:scale(1.2)!important}.pc img.ct,.ph img.ct{z-index:1;object-fit:contain;object-position:50% 50%}
+.pc li.sc img.ct{height:50%;object-position:50% 0}.pc li.sc:after{background:linear-gradient(0deg,rgba(var(--tn),.97),rgba(var(--tn),.8) 42%,transparent 62%)}.pc li.sc>span{z-index:2}.ph span{z-index:2}
+@media(min-width:861px){.pc.wd li>span{max-width:46%}.pc.wd li.sc img.ct{left:auto;right:14px;top:14px;width:calc(50% - 14px);height:calc(100% - 28px);object-position:100% 50%}.pc.wd li:after,.pc.wd li.sc:after{background:linear-gradient(90deg,rgba(var(--tn),.95),rgba(var(--tn),.8) 45%,transparent 62%)}.pc.wd li.sc img.ct{z-index:2}}
 /* parcours : fil conducteur, numéro d'étape, un seul bouton doré */
 .ld{margin:0 0 8px;font:600 clamp(16px,2.2vh,20px)/1.3 var(--sans);color:var(--ac);animation:up .6s var(--ease) both}.sp>div>.ld{margin-bottom:8px}
 .ft{align-items:center;gap:20px}.wh{font:600 15px var(--sans);color:#fff;opacity:.85}
