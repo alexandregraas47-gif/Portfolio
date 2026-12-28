@@ -18,7 +18,7 @@
     const li = e.target.closest?.('.g li'); if (li) { const q = li.getBoundingClientRect(); li.style.setProperty('--mx', e.clientX - q.left + 'px'); li.style.setProperty('--my', e.clientY - q.top + 'px'); }
     const fg = $('.pn:not([hidden]) .sp figure'); if (fg && !document.body.classList.contains('still')) { fg.style.setProperty('--rx', (e.clientX / innerWidth - .5) * 2); fg.style.setProperty('--ry', (e.clientY / innerHeight - .5) * 2); }
   }, { passive: true });
-  $$('.g,.pc,.ph,.ho').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  $$('.g,.pc,.ph,.ho,.ho2,.srt').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   const fr = () => document.documentElement.lang === 'fr';
   const label = () => { const last = cur === tabs.length - 1; nx.hidden = last; end.hidden = !last; if (!last) nx.textContent = (fr() ? 'Continuer : ' : 'Continue: ') + tabs[cur + 1].textContent + ' →'; $('.wh').textContent = fr() ? `Étape ${cur + 1} sur ${tabs.length}` : `Step ${cur + 1} of ${tabs.length}`; };
   function show(i, jump) {
@@ -51,6 +51,13 @@
     const T = [['Silver', '#e6e9ee,#8d939c', '#111'], ['Gold', '#f3dc9b,#b88a3a', '#1a1205'], ['Midnight', '#1b2a55,#070b18', '#e8dcc0'], ['Onyx', '#2a2a2a,#000', '#d4af6a']];
     $('#sw-t').addEventListener('pick', (e) => { const [n, g, c] = T[e.detail], k = $('.crd'); k.style.setProperty('--cg', `linear-gradient(135deg,${g})`); k.style.color = c; $('b', k).textContent = n; });
     const m = $('#mi'), f = (n) => n.toLocaleString('en-US'), go = () => { $('#miv').textContent = f(+m.value); $('#pt').textContent = f(+m.value); $('#mb').textContent = f(Math.floor(m.value / 2)); }; m.oninput = go; go();
+  }
+  // GlobalCareer : tri des offres
+  const ofs = $$('.of');
+  if (ofs.length) {
+    const score = () => { const d = ofs.filter((o) => o.dataset.v), n = d.filter((o) => o.dataset.v === o.dataset.ok).length; $('.sc-r').textContent = d.length < ofs.length ? '' : fr() ? `Même choix que l'outil : ${n} sur ${ofs.length}.` : `Same choice as the tool: ${n} of ${ofs.length}.`; };
+    ofs.forEach((o) => $$('.yn button', o).forEach((b) => (b.onclick = () => { o.dataset.v = b.dataset.v; $$('.yn button', o).forEach((x) => x.classList.toggle('on', x === b)); o.classList.toggle('ok', b.dataset.v === o.dataset.ok); o.classList.toggle('no', b.dataset.v !== o.dataset.ok); score(); })));
+    $$('.lang button').forEach((b) => b.addEventListener('click', score));
   }
   // Fashion Lab : tenue du jour
   if ($('#outfit')) {

@@ -1,11 +1,11 @@
 /* Terminal (page d'accueil) : écran des départs vivant + embarquement dans la 3D.
    Clic sur un vol → marche accélérée jusqu'à SA porte (séquence rendue, l'écran de porte affiche le vol)
-   → carte d'embarquement scannée → on avance dans la passerelle jusqu'à la porte de l'avion → page du projet. */
+   → carte d'embarquement scannée → page de la destination. */
 (() => {
   const board = document.getElementById('board'); if (!board) return;
   const still = () => document.body.classList.contains('still');
   const rows = [...board.querySelectorAll('.fl')];
-  const F = './frames/', NG = 52, NB = 70;
+  const F = './frames/', NG = 52;
 
   // horloge de Berlin + titre trilingue
   const fmt = (o) => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', ...o }).format(new Date()); } catch (e) { return ''; } };
@@ -20,13 +20,13 @@
   // les images sont regroupées par 4 (planche 2×2) : une image = { im: planche, c: case 0..3 }
   const seq = (name, n) => { if (cache[name]) return cache[name];
     const at = Array.from({ length: Math.ceil(n / 4) }, (_, a) => { const im = new Image(); im.decoding = 'async'; im.src = `${F}${name}/a${String(a + 1).padStart(2, '0')}.webp`; return im; });
-    return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: name.startsWith('bridge') ? Promise.resolve(null) : fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
+    return (cache[name] = { n, name, at, imgs: Array.from({ length: n }, (_, i) => ({ im: at[i >> 2], c: i & 3 })), meta: fetch(`${F}${name}/board.json`).then((r) => r.json()).catch(() => null) }); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-  idle(() => rows.forEach((r) => { if (!r.dataset.mode) seq('gate' + r.dataset.k, NG); }));   // la passerelle de chaque vol se charge pendant la marche vers sa porte
+  idle(() => rows.forEach((r) => seq('gate' + r.dataset.k, NG)));
 
   rows.forEach((r) => {
     const rem = r.querySelector('.rem');
-    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); if (r.dataset.mode) auLoad(); else seq('gate' + r.dataset.k, NG); });
+    r.addEventListener('mouseenter', () => { rem.textContent = 'GO TO GATE'; rem.classList.add('go'); seq('gate' + r.dataset.k, NG); });
     r.addEventListener('mouseleave', () => { rem.textContent = rem.dataset.base; rem.classList.remove('go'); });
     r.addEventListener('click', (e) => { e.preventDefault(); go(r); });
     r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(r); } });
@@ -69,7 +69,7 @@
   const play = (sq, quads, ms) => new Promise((res) => {
     const t0 = performance.now();
     const f = (t) => { if (ov.dataset.skip) return res(); const k = Math.min(1, (t - t0) / ms), x = k * (sq.n - 1), i = Math.min(sq.n - 1, Math.floor(x)), j = Math.min(sq.n - 1, i + 1), a = x - i;
-      draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], sq.name.startsWith('bridge') ? 99 : x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
+      draw(sq.imgs[i], quads && lerpQ(quads[i], quads[j], a), x / (sq.n - 1), quads && quads[sq.n - 1], x, sq.imgs[j], a); if (k < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,7 +78,6 @@
   async function go(r) {
     const href = r.dataset.href;
     if (still()) { location.href = href; return; }
-    if (r.dataset.mode === 'photo') return goPhoto(r, href);
     ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
     ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
     ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
@@ -88,53 +87,14 @@
     ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
     document.documentElement.style.overflow = 'hidden';
     if (window.agHall) await window.agHall.toEnd();
-    const g = seq('gate' + r.dataset.k, NG), br = seq('bridge' + r.dataset.k, NB);
+    const g = seq('gate' + r.dataset.k, NG);
     await ready(g); const meta = await g.meta;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove('fresh')));
     await play(g, meta && meta.gate, 2600);   // on presse le pas puis on s'arrête à la porte
     ov.className = 'boarding on s2'; await wait(1700);                                                     // carte scannée
-    ov.className = 'boarding on s3'; await ready(br); gs.style.opacity = 0; if (lb) lb.style.opacity = 0;
-    await play(br, null, 2800);                                                // la passerelle
-    ov.className = 'boarding on s3 s5'; await wait(550);
+    ov.className = 'boarding on s2 s5'; await wait(550);
     location.href = href;
   }
 
-  // vol AG 007 : pas de porte 3D. Carte scannée → séquence 1 « Australia » (écran de vol : l'avion fait le trajet, puis Four Mile Beach en couches, koala)
-  // → séquence 2 « Wildlife Habitat » (photos de terrain) → page. Uniquement des photos et vidéos réelles.
-  const au = document.getElementById('autr');
-  let auDone = null, auMaps = null;
-  function auLoad() {
-    if (auDone || !au) return auDone;
-    const port = innerHeight > innerWidth;
-    const ims = [];
-    au.querySelectorAll('[data-bg]').forEach((e) => { const u = port && e.dataset.bgv ? e.dataset.bgv : e.dataset.bg; const im = new Image(); im.src = u; ims.push(im); e.style.backgroundImage = `url("${u}")`; });
-    au.querySelectorAll('img[data-src]').forEach((e) => { e.src = e.dataset.src; ims.push(e); });
-    if (window.agIFEPreload) window.agIFEPreload();
-    const mp = fetch('australia/maps.json').then((r) => r.json()).then((m) => (auMaps = m)).catch(() => null);
-    return (auDone = Promise.all([mp, ...ims.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))]));
-  }
-  async function goPhoto(r, href) {
-    ov.querySelectorAll('[data-k=dest]').forEach((e) => (e.textContent = r.dataset.dest));
-    ov.querySelectorAll('[data-k=flight]').forEach((e) => (e.textContent = r.dataset.flight));
-    ov.querySelectorAll('[data-k=gate]').forEach((e) => (e.textContent = r.dataset.gate));
-    ov.querySelectorAll('[data-k=time]').forEach((e) => (e.textContent = r.dataset.time));
-    delete ov.dataset.skip; ov.className = 'boarding on s1 fresh'; void ov.offsetWidth;
-    ov.querySelector('.skip').onclick = () => { ov.dataset.skip = 1; location.href = href; };
-    document.documentElement.style.overflow = 'hidden'; gs.style.opacity = 0;
-    const ld = auLoad();
-    ov.className = 'boarding on s2'; await Promise.all([wait(1700), Promise.race([ld, wait(2500)])]);   // carte scannée
-    if (ov.dataset.skip) return;
-    const phs = [...au.querySelectorAll('.ph')], fw = document.getElementById('ifew');
-    au.className = 'au-tr on'; void au.offsetWidth; au.classList.add('v1'); ov.className = 'boarding on s3';
-    // séquence 1 : l'écran de vol, l'avion fait le trajet Luxembourg → Cairns
-    if (auMaps && window.agIFE) await window.agIFE(fw, auMaps.world, { ms: 5600 }); else await wait(1500);
-    await wait(250); if (ov.dataset.skip) return;
-    au.className = 'au-tr on v2'; await wait(1900); if (ov.dataset.skip) return;   // Four Mile Beach, en couches
-    au.className = 'au-tr on v3'; await wait(1700); if (ov.dataset.skip) return;   // le koala se dévoile
-    au.className = 'au-tr on v4'; phs.forEach((p, i) => setTimeout(() => p.classList.add('on'), 150 + i * 170));   // séquence 2 : Wildlife Habitat
-    await wait(2500); if (ov.dataset.skip) return;
-    au.className = 'au-tr on v4 v5'; ov.className = 'boarding on s3 s5'; await wait(550);
-    location.href = href;
-  }
-  addEventListener('pageshow', (e) => { if (e.persisted) { ov.className = 'boarding'; if (au) { au.className = 'au-tr'; au.querySelectorAll('.ph').forEach((p) => p.classList.remove('on')); } document.documentElement.style.overflow = ''; } });
+  addEventListener('pageshow', (e) => { if (e.persisted) { ov.className = 'boarding'; document.documentElement.style.overflow = ''; } });
 })();

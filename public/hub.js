@@ -19,7 +19,7 @@
     document.querySelectorAll('[data-fr]').forEach((e) => (e.innerHTML = lang === 'fr' ? e.dataset.fr : e.dataset.en));
     document.querySelectorAll('.hb-lang button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.lang === lang));
     document.querySelectorAll('.bub').forEach((x) => { const s = mine.includes(x.dataset.b); x.classList.toggle('seen', s); x.classList.toggle('next', x.dataset.b === left[0]); x.querySelector('.st').textContent = s ? t.seen : x.dataset.b === left[0] ? t.here[3 - left.length] : t.open + ' ' + (ALL.indexOf(x.dataset.b) + 1); x.querySelector('.no-b').textContent = s ? '✓' : ALL.indexOf(x.dataset.b) + 1; });
-    const hb = document.querySelector('.hb'); if (hb) { hb.classList.toggle('done', !left.length); hb.querySelector('.cnt').textContent = t.left(left.length); hb.querySelector('.gd').textContent = t.gd[3 - left.length]; const at = left.length ? ALL.indexOf(left[0]) : 2; requestAnimationFrame(() => requestAnimationFrame(() => hb.querySelector('.rte').style.setProperty('--p', at / 2))); }
+    const hb = document.querySelector('.hb'); if (hb) { hb.classList.toggle('done', !left.length);  hb.querySelector('.gd').textContent = t.gd[3 - left.length]; const at = left.length ? ALL.indexOf(left[0]) : 2; requestAnimationFrame(() => requestAnimationFrame(() => hb.querySelector('.rte').style.setProperty('--p', at / 2))); }
   }
   /* clic sur une bulle : elle s'agrandit sur son résumé ; lire le résumé suffit à la cocher */
   let from = null;
@@ -41,6 +41,10 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   document.querySelectorAll('.hb-lang button,.lang button').forEach((x) => x.addEventListener('click', () => { lang = x.dataset.lang; try { localStorage.setItem(b.langKey, lang); } catch (e) {} paint(); }));
   addEventListener('pageshow', (e) => { if (e.persisted) { shut(); paint(); } });
+
+  // Australie : petit globe, le vol Luxembourg → Cairns tourne en boucle
+  const mini = document.getElementById('mini');
+  if (mini && window.agIFE) addEventListener('load', () => fetch('maps.json').then((r) => r.json()).then((M) => agIFE(mini, M.world, { ms: 7000, loop: !document.body.classList.contains('still') })).catch(() => {}));
 
   paint();
 })();

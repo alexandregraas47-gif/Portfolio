@@ -16,6 +16,7 @@ def body(d,b=None):
     return f'<body data-root="../" data-dest="{d["slug"]}"'+(f' class="sub" data-bubble="{b}"' if b else '')+(f' data-lang-key="{d["lang"]}"' if d.get('lang') else '')+'>\n'
 def langs(d,c): return f'<div class="{c}" role="group" aria-label="Language / Langue"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div>' if d.get('lang') else ''
 def write(p,t): open(P+p,'w').write(t)
+MINI='<figure class="mini"><div id="mini" role="img" aria-label="Globe: the flight from Luxembourg to Cairns via Munich and Singapore"></div><figcaption>Luxembourg → Cairns</figcaption></figure>'
 def hub(d,nxt):
     f=bool(d.get('lang')); T=lambda t:L(t) if f else en(t); li=sm=''
     def skip(b):   # visiteur pressé : résumé suivant sans repasser par les bulles
@@ -32,22 +33,22 @@ def hub(d,nxt):
 <main class="hb">
   <div class="bg" style="background-image:url({d['bg']})"></div>
   <div class="ag-wrap">
-    <div class="hb-top"><div><p class="kind">{T(d['kind'])}</p><h1>{T(d['h1'])}</h1></div><p class="tag">{T(d['tag'])}</p></div>
+    <div class="hb-top"><div><p class="kind">{T(d['kind'])}</p><h1>{T(d['h1'])}</h1></div><p class="tag">{T(d['tag'])}</p></div>{MINI if d['slug']=='australia' else ''}
     <p class="gd" aria-live="polite"></p>
     <ul class="hb-b">
 {li}    <li class="rte" aria-hidden="true"><i></i><i class="d"></i><span class="pl2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></li>
     </ul>
-    <div class="hb-f"><span class="cnt"></span><a class="ag-btn nx" href="../{nxt['slug']}/index.html">{T(('Next destination: ','Prochaine destination : '))}{nxt['name']} →</a></div>
+    <div class="hb-f"><a class="ag-btn mn" href="../index.html#flights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{T(("Back to menu","Retour au menu"))}</a><a class="ag-btn nx" href="../{nxt['slug']}/index.html">{T(('Next destination: ','Prochaine destination : '))}{nxt['name']} →</a></div>
   </div>
 </main>
 {sm}<footer class="ag-foot"><span>{T(d['foot'])}</span></footer>
-<script src="../hub.js"></script>
+{'<script src="../ife.js"></script>' if d['slug']=='australia' else ''}<script src="../hub.js"></script>
 <script src="../site.js"></script>
 </body>
 </html>
 ''')
 # vol et porte de chaque destination, comme sur le tableau des départs
-FL={'ksi-saturn':('AG 001','A10'),'fashion-lab':('AG 002','A09'),'globalcareer':('AG 003','A08'),'child-n-fun':('AG 005','A11'),'australia':('AG 007','B01')}
+FL={'ksi-saturn':('AG 001','A10'),'fashion-lab':('AG 002','A09'),'globalcareer':('AG 003','A08'),'child-n-fun':('AG 005','A11'),'australia':('AG 007','A07')}
 def bgu(t): a=t.split('|'); return '|'.join([f'img/{a[0]}.webp']+a[1:])
 PLANE='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>'
 def page(d,b):
